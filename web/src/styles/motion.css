@@ -1,0 +1,220 @@
+/* Global motion tokens, transitions, and accessible reduced-motion rules */
+:root {
+  --dur-fast: 140ms;
+  --dur-mid: 220ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-std: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Global interactive micro-feedback */
+.primary-button,
+.secondary-button,
+.icon-button,
+.text-button,
+.step-link,
+.selection-count,
+.task-badge,
+.nav-dot {
+  transition:
+    background-color var(--dur-fast) var(--ease-std),
+    border-color var(--dur-fast) var(--ease-std),
+    color var(--dur-fast) var(--ease-std),
+    box-shadow var(--dur-fast) var(--ease-std),
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-std);
+}
+
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled),
+.icon-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Route page CSS entrance (safe for multi-root & KeepAlive pages) */
+.workspace-page,
+.community-page {
+  animation: page-enter var(--dur-mid) var(--ease-out);
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Panel / tab content transition */
+.panel-fade-enter-active {
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+.panel-fade-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-in);
+}
+.panel-fade-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.panel-fade-leave-to {
+  opacity: 0;
+}
+
+/* Subtle pop / badge transition */
+.pop-fade-enter-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+.pop-fade-leave-active {
+  transition:
+    opacity 110ms var(--ease-in),
+    transform 110ms var(--ease-in);
+}
+.pop-fade-enter-from,
+.pop-fade-leave-to {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+/* List item transitions (TaskDrawer, lists, cards) */
+.list-item-enter-active {
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+.list-item-leave-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-in),
+    transform var(--dur-fast) var(--ease-in);
+}
+.list-item-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.list-item-leave-to {
+  opacity: 0;
+  transform: translateX(10px);
+}
+.list-item-move {
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+/* Native <dialog> centered modal & drawer transitions */
+dialog.common-prompt-dialog,
+dialog.answer-dialog,
+dialog.answer-progress-dialog,
+dialog.listening-dialog {
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out),
+    display var(--dur-mid) allow-discrete,
+    overlay var(--dur-mid) allow-discrete;
+}
+dialog.common-prompt-dialog[open],
+dialog.answer-dialog[open],
+dialog.answer-progress-dialog[open],
+dialog.listening-dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+@starting-style {
+  dialog.common-prompt-dialog[open],
+  dialog.answer-dialog[open],
+  dialog.answer-progress-dialog[open],
+  dialog.listening-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+
+dialog.task-drawer {
+  opacity: 0;
+  transform: translateX(28px);
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out),
+    display var(--dur-slow) allow-discrete,
+    overlay var(--dur-slow) allow-discrete;
+}
+dialog.task-drawer[open] {
+  opacity: 1;
+  transform: translateX(0);
+}
+@starting-style {
+  dialog.task-drawer[open] {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+dialog.common-prompt-dialog::backdrop,
+dialog.task-drawer::backdrop,
+dialog.answer-dialog::backdrop,
+dialog.answer-progress-dialog::backdrop,
+dialog.listening-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    display var(--dur-mid) allow-discrete,
+    overlay var(--dur-mid) allow-discrete;
+}
+dialog.common-prompt-dialog[open]::backdrop,
+dialog.task-drawer[open]::backdrop,
+dialog.answer-dialog[open]::backdrop,
+dialog.answer-progress-dialog[open]::backdrop,
+dialog.listening-dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  dialog.common-prompt-dialog[open]::backdrop,
+  dialog.task-drawer[open]::backdrop,
+  dialog.answer-dialog[open]::backdrop,
+  dialog.answer-progress-dialog[open]::backdrop,
+  dialog.listening-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Accessible reduced-motion: remove spatial movement while preserving meaningful opacity/color feedback */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 90ms;
+    --dur-mid: 120ms;
+    --dur-slow: 120ms;
+  }
+  .workspace-page,
+  .community-page {
+    animation: none;
+  }
+  .panel-fade-enter-from,
+  .pop-fade-enter-from,
+  .pop-fade-leave-to,
+  .list-item-enter-from,
+  .list-item-leave-to,
+  dialog.common-prompt-dialog,
+  dialog.answer-dialog,
+  dialog.answer-progress-dialog,
+  dialog.listening-dialog,
+  dialog.task-drawer {
+    transform: none !important;
+  }
+  .primary-button:active:not(:disabled),
+  .secondary-button:active:not(:disabled),
+  .icon-button:active:not(:disabled) {
+    transform: none !important;
+  }
+  .list-item-move {
+    transition: none !important;
+  }
+  .spinner {
+    animation-duration: 1.6s;
+  }
+}

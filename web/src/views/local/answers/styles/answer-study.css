@@ -1,0 +1,51 @@
+/* Green groups reference text with its paired translation; gray marks standalone Chinese meanings. */
+.answer-bilingual {padding:12px 16px;background:var(--answer-source-surface);border-radius:4px;overflow-wrap:anywhere}
+.answer-bilingual-part+.answer-bilingual-part {margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.answer-bilingual .answer-bilingual-part>h4 {margin:0 0 4px;font-size:13px;font-weight:400;color:var(--muted)}
+.answer-bilingual-english,.answer-study-english {font:18px/1.75 'Times New Roman',serif;white-space:pre-wrap}
+.answer-bilingual-chinese {font-size:16px;line-height:1.85;white-space:pre-wrap}
+.answer-study-hint {margin:-4px 0 20px;font-size:13px;color:var(--muted)}
+.answer-reference-study>.answer-reference-paragraph {margin-top:24px}
+.answer-reference-study .answer-study-paragraph-label {font-size:14px;font-weight:600;margin:0 0 8px}
+.answer-reference-english {display:block;margin:0;white-space:pre-wrap}
+.answer-reference-sentence {display:inline;padding:0;border:0;border-radius:2px;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:left;white-space:normal;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.answer-reference-sentence:hover {background:var(--paper);text-decoration-color:var(--green)}
+.answer-reference-sentence:focus-visible {outline:2px solid var(--green);outline-offset:2px}
+.answer-sentence-learning>.answer-bilingual {margin-bottom:24px}
+.answer-study-section {margin-top:24px}
+.answer-study-section:first-child {margin-top:0}
+.answer-study-section>h3,.answer-study-section>h4 {margin:0 0 8px;font-size:15px;font-weight:600}
+.answer-study-section>p,.answer-study-note>p {font-size:16px;line-height:1.85}
+.answer-study-note {margin-top:16px}
+.answer-study-note>h5 {margin:0 0 4px;font-size:14px;font-weight:600}
+.answer-study-note>p+p {margin-top:8px}
+.answer-study-note .answer-study-english {font:18px/1.75 'Times New Roman',serif}
+.answer-study-translation {padding:12px 16px;border-radius:4px;background:var(--answer-translation-surface);font-size:16px;line-height:1.85;white-space:pre-wrap}
+.answer-study-correspondence {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:8px}
+.answer-study-correspondence dt,.answer-study-word-notes dt {font-size:12px;color:var(--muted);margin-bottom:4px}
+.answer-study-correspondence dd {margin:0;font-size:16px;line-height:1.75}
+.answer-study-correspondence dd[lang=en] {font-family:'Times New Roman',serif;font-size:18px}
+.answer-study-details {margin-top:24px;border-top:1px solid var(--line)}
+.answer-study-details>summary {min-height:44px;padding:12px 0;cursor:pointer;font-size:14px;font-weight:600}
+.answer-study-details>summary>span {margin-left:12px;font-size:12px;font-weight:400;color:var(--muted)}
+.answer-study-details>summary:focus-visible {outline:2px solid var(--green);outline-offset:2px}
+.answer-study-details>.answer-study-note {margin:4px 0 16px}
+.answer-vocabulary-scope {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.answer-vocabulary-scope button {min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--muted);font-size:13px}
+.answer-vocabulary-scope button[aria-pressed=true] {border-color:var(--green);color:var(--green);background:var(--answer-source-surface)}
+.answer-vocabulary-scope button:focus-visible {outline:2px solid var(--green);outline-offset:2px}
+.answer-study-word header {align-items:baseline}
+.answer-study-word header>h4 {font:20px/1.5 'Times New Roman',serif;margin:0}
+.answer-study-word-notes {margin-top:12px}
+.answer-study-word-notes dd {margin:0 0 12px;font-size:15px;line-height:1.8}
+.answer-study-collocation {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:14px;line-height:1.8}
+.answer-study-collocation>span[lang=en] {font-family:'Times New Roman',serif;font-size:16px}
+.answer-study-requirement {margin-top:12px;color:var(--green)}
+.answer-writing-guide .answer-outline-card>h4 {font-size:15px;margin-bottom:8px}
+
+@media(max-width:700px) {
+ .answer-bilingual,.answer-study-translation {padding:12px}
+ .answer-study-correspondence {grid-template-columns:minmax(0,1fr);gap:8px}
+ .answer-study-section {margin-top:20px}
+ .answer-vocabulary-scope button {min-height:44px}
+}

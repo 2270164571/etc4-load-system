@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict'
+import {mkdir,writeFile} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+const {chromium}=await import(pathToFileURL('C:/Users/xhx/AppData/Local/ms-playwright-go/1.57.0/package/index.mjs').href)
+const base='http://127.0.0.1:8765',key='cet4-2025-06-1',out=resolve('output/workbench-qa/answers-20261014')
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
+const page=await browser.newPage({viewport:{width:1440,height:900}}),checks=[],errors=[]
+page.on('pageerror',error=>errors.push(error.message))
+const check=(condition,message)=>{assert(condition,message);checks.push(message)}
+const visible=()=>page.locator('.answer-carousel-slide[aria-hidden="false"]')
+const workspace=async()=>await(await page.request.get(`${base}/api/exams/${key}/answers`)).json()
+const unit=async(name)=>{await page.getByRole('button',{name,exact:true}).click()}
+try{
+ const saved=await workspace()
+ const examTitle=saved.exam.title
+ await page.goto(base+'/#/',{waitUntil:'domcontentloaded'})
+ await page.getByRole('button',{name:`查看 ${examTitle} 的试卷答案`,exact:true}).click()
+ await page.waitForURL('**/#/answers/'+key)
+ await page.locator('.answer-source-paper').waitFor()
+ check(true,'Library answer button opens the correct real exam')
+ await page.reload({waitUntil:'networkidle'})
+ check(await page.locator('#answers-exam').inputValue()===key,'Direct reload preserves the correct exam selection')
+ check(await page.locator('.answer-unit-buttons button').count()===6,'All six real materials are available')
+ await unit('选词填空')
+ check(await page.locator('.answer-question-nav>div>button').count()===10,'All ten real blanks are selectable')
+ if(saved.documents.reading_a){
+  check(await page.locator('.answer-result-label').count()===1,'Saved real word-bank answer displays')
+  await page.getByRole('button',{name:'显示全部词库释义',exact:true}).click()
+  check(await visible().locator('.answer-word-card').count()===15,'All fifteen original word-bank choices have definitions')
+  await page.getByRole('button',{name:'显示材料译文',exact:true}).click()
+  check(await visible().locator('.answer-translated-paragraph').count()===4,'All original word-bank paragraphs have translations')
+  check(!/__\d+__/.test(await visible().innerText()),'Word-bank material translations and summaries contain the completed meaning without blank markers')
+  await page.locator('.answer-language').getByRole('button',{name:'中文译文',exact:true}).click()
+  check(!/__\d+__/.test(await page.locator('.answer-source-paper').innerText()),'Left-side Chinese material also displays the completed translation')
+  const translated=await page.locator('.answer-source-paper').innerText()
+  check(saved.documents.reading_a.result.paragraph_analysis.every(p=>translated.includes(p.translation_zh)),'Both translation views use the same saved completed paragraphs')
+  await page.screenshot({path:resolve(out,'word-bank-completed-translation.png'),animations:'disabled'})
+  await page.locator('.answer-language').getByRole('button',{name:'原文',exact:true}).click()
+  check(/__26__/.test(await page.locator('.answer-source-paper').innerText()),'Original word-bank questions keep their original blanks')
+ }else{
+  check((await page.locator('.answers-statusbar [role="alert"]').innerText()).includes('不能重复'),'Real word-bank generation failure is visible')
+  check(await visible().locator('.answer-empty').count()===1,'Rejected model answers are not shown as saved answers')
+ }
+ await unit('段落匹配')
+ check(await page.locator('.answer-question-nav>div>button').count()===10,'All ten matching statements are selectable')
+ await page.getByRole('button',{name:'定位原文',exact:true}).first().click()
+ check(await page.locator('.answer-source-paper mark').count()>0,'Real model evidence locates the original text')
+ await page.getByRole('button',{name:'显示全部段落译文',exact:true}).click()
+ check(await visible().locator('.answer-translated-paragraph').count()===13,'All thirteen matching paragraphs have translations')
+ await unit('仔细阅读 · 第 2 篇')
+ check(await page.locator('.answer-carousel-track').evaluate(element=>['none','matrix(1, 0, 0, 1, 0, 0)'].includes(getComputedStyle(element).transform)),'Material switch resets the carousel without showing another material page')
+ const reading=saved.documents['reading_c-1'].result.passages[0]
+ check(await page.locator('.answer-carousel-slide').count()===2,'Detailed reading exposes only answers and material translation as outer views')
+ check(await page.locator('.answer-carousel-toolbar').getByRole('button',{name:'显示全部选项释义',exact:true}).count()===0,'Option explanations are removed from the outer carousel')
+ for(let index=0;index<5;index++){
+  const number=51+index
+  await page.getByRole('button',{name:'显示答案解析',exact:true}).click()
+  await page.getByRole('button',{name:`查看第 ${number} 题`,exact:true}).click()
+  await page.getByRole('button',{name:'显示全部选项释义',exact:true}).click()
+  check(await visible().locator('.answer-question-stem').isVisible(),`Real question ${number} stays visible while reading its option explanations`)
+  check(await visible().locator('.answer-content .answer-detail-slide[aria-hidden="false"] .answer-option-card').count()===4,`Real question ${number} displays all options inside the specified explanation container`)
+  check(await visible().locator('.answer-option-card').count()===4,`Real question ${number} displays all four option explanations`)
+  check((await visible().innerText()).includes(reading.answers[index].options_analysis[0].translation_zh),`Real question ${number} uses its saved generated content`)
+ }
+ const detail=visible().locator('.answer-detail-carousel')
+ const outerCaption=await page.locator('.answer-carousel-caption').innerText()
+ await detail.getByRole('button',{name:'下一页本题内容',exact:true}).focus()
+ await page.keyboard.press('ArrowRight')
+ check((await detail.locator('.answer-detail-caption').innerText()).includes('1 / 2'),'Inner keyboard navigation switches back to the question explanation')
+ check(await page.locator('.answer-carousel-caption').innerText()===outerCaption,'Inner keyboard navigation does not move the outer carousel')
+ await detail.locator('.answer-detail-viewport').dispatchEvent('pointerdown',{pointerId:1,pointerType:'touch',clientX:280,clientY:180,bubbles:true})
+ await detail.locator('.answer-detail-viewport').dispatchEvent('pointerup',{pointerId:1,pointerType:'touch',clientX:120,clientY:180,bubbles:true})
+ check((await detail.locator('.answer-detail-caption').innerText()).includes('2 / 2'),'Inner swipe shows all option explanations')
+ check(await page.locator('.answer-carousel-caption').innerText()===outerCaption,'Inner swipe does not switch to material translation')
+ await page.getByRole('button',{name:'查看第 51 题',exact:true}).click()
+ check((await detail.locator('.answer-detail-caption').innerText()).includes('1 / 2'),'Changing question resets the inner carousel to its explanation')
+ for(const viewport of [{width:1440,height:900},{width:375,height:812}]){
+  await page.setViewportSize(viewport)
+  if(await page.getByRole('button',{name:'题目与答案',exact:true}).isVisible())await page.getByRole('button',{name:'题目与答案',exact:true}).click()
+  await page.getByRole('button',{name:'显示全部选项释义',exact:true}).click()
+  check(await visible().locator('.answer-question-panel').isVisible(),`${viewport.width}px keeps question navigation above the inner carousel`)
+  check(await detail.evaluate(el=>el.scrollWidth<=el.clientWidth+1),`${viewport.width}px inner carousel fits its explanation container`)
+  await page.screenshot({path:resolve(out,`reading-options-inner-${viewport.width}.png`),animations:'disabled'})
+ }
+ await page.setViewportSize({width:1440,height:900})
+ await unit('翻译')
+ check((await visible().innerText()).includes('20-30%'),'Real reference translation preserves the original numbers')
+ await page.getByRole('button',{name:'显示逐句学习',exact:true}).click()
+ check(await visible().locator('.answer-study-section').count()>0,'Real translation sentence explanation displays')
+ await page.getByRole('button',{name:'显示本句词汇',exact:true}).click()
+ check(await visible().locator('.answer-word-card').count()>0,'Real translation vocabulary displays')
+ await unit('作文')
+ const essay=saved.documents.writing.result.sample_essay
+ check((await page.locator('.answer-reference-heading').innerText()).includes(`${essay.word_count} 词`),'Real essay displays its counted word total')
+ check(essay.word_count>=120&&essay.word_count<=180,'Real essay stays within the source word limit')
+ await page.getByRole('button',{name:'显示审题与思路',exact:true}).click()
+ check(await visible().locator('.answer-outline-card').count()===essay.paragraphs.length,'Real writing outline matches all essay paragraphs')
+ await page.getByRole('button',{name:'显示逐句学习',exact:true}).click()
+ check(await visible().locator('.answer-study-section').count()>0,'Real writing sentence explanation displays')
+ await page.getByRole('button',{name:'显示本句词汇',exact:true}).click()
+ check(await visible().locator('.answer-word-card').count()>0,'Real writing vocabulary displays')
+ await unit('仔细阅读 · 第 2 篇')
+ await page.screenshot({path:resolve(out,'real-answers-desktop.png')})
+ check(errors.length===0,'Real answer page has no browser runtime errors')
+ await writeFile(resolve(out,'real-page-report.json'),JSON.stringify({passed:true,word_bank_generated:!!saved.documents.reading_a,checks,errors},null,2))
+ console.log(`Real answer page checks passed: ${checks.length}`)
+}catch(error){await page.screenshot({path:resolve(out,'real-page-failure.png')});await writeFile(resolve(out,'real-page-report.json'),JSON.stringify({passed:false,checks,errors,error:String(error)},null,2));throw error}
+finally{await browser.close()}

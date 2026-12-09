@@ -1,0 +1,216 @@
+"""Unified thread-safe local configuration store for workbench_data/local/config/."""
+from __future__ import annotations
+
+from pathlib import Path
+from threading import RLock
+from typing import Any
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from .io import read_json, utc_now, write_json
+from .paths import (
+    DEFAULT_UPSTREAM_INBOX_REL,
+    DEFAULT_UPSTREAM_RELEASES_REL,
+    PROJECT_ROOT,
+    to_portable_path,
+)
+
+
+class WorkbenchConfigStore:
+    """Centralized store for client_identity, sync_channel, sync_state, ai_settings, and speaklab_models."""
+
+    def __init__(self, config_dir: Path, *, project_root: Path = PROJECT_ROOT) -> None:
+        self.project_root = project_root.resolve()
+        self.config_dir = config_dir.resolve()
+        self.config_dir.mkdir(parents=True, exist_ok=True)
+        self.identity_path = self.config_dir / 'client_identity.json'
+        self.sync_path = self.config_dir / 'sync_channel.json'
+        self.sync_state_path = self.config_dir / 'sync_state.json'
+        self.ai_settings_path = self.config_dir / 'ai_settings.json'
+        self.speaklab_models_path = self.config_dir / 'speaklab_models.json'
+        self.lock = RLock()
+
+    # ---- Anonymous Client Identity ----
+
+    def get_client_id(self) -> str:
+        with self.lock:
+            if self.identity_path.is_file():
+                try:
+                    data = read_json(self.identity_path)
+                    cid = str(data.get('client_id') or '').strip()
+                    if cid:
+                        return cid
+                except Exception:
+                    pass
+            cid = f'wb-{uuid4().hex[:16]}'
+            write_json(self.identity_path, {'client_id': cid, 'created_at': utc_now()})
+            return cid
+
+    # ---- Sync Channel Settings (Portable Relative Paths) ----
+
+    def default_sync_settings(self) -> dict[str, Any]:
+        return {
+            'mode': 'local_dir',
+            'releases_dir': DEFAULT_UPSTREAM_RELEASES_REL,
+            'inbox_dir': DEFAULT_UPSTREAM_INBOX_REL,
+            'admin_base_url': 'http://127.0.0.1:8766',
+            'release_base_url': '',
+            'inbox_api_url': '',
+            'auto_check_on_startup': True,
+            'telemetry_enabled': True,
+            'timeout_seconds': 20,
+        }
+
+    def _normalize_sync_dirs(self, data: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+        out = dict(data)
+        changed = False
+        for key, default_rel in (
+            ('releases_dir', DEFAULT_UPSTREAM_RELEASES_REL),
+            ('inbox_dir', DEFAULT_UPSTREAM_INBOX_REL),
+        ):
+            raw = str(out.get(key) or '').strip()
+            portable = to_portable_path(raw, base=self.project_root) if raw else default_rel
+            if portable != raw:
+                changed = True
+            out[key] = portable
+        return out, changed
+
+    def get_sync_settings(self) -> dict[str, Any]:
+        with self.lock:
+            base = self.default_sync_settings()
+            if self.sync_path.is_file():
+                try:
+                    saved = read_json(self.sync_path)
+                    if isinstance(saved, dict):
+                        base.update(saved)
+                        normalized, healed = self._normalize_sync_dirs(base)
+                        if healed:
+                            try:
+                                write_json(self.sync_path, normalized)
+                            except OSError:
+                                pass
+                        return normalized
+                except Exception:
+                    pass
+            return base
+
+    def save_sync_settings(self, payload: dict[str, Any]) -> dict[str, Any]:
+        with self.lock:
+            current = self.get_sync_settings()
+            merged = {**current, **{k: v for k, v in payload.items() if v is not None}}
+            mode = merged.get('mode')
+            if mode not in ('local_dir', 'local_http', 'remote_http'):
+                raise ValueError('同步模式仅支持 local_dir、local_http 或 remote_http')
+            for url_key in ('admin_base_url', 'release_base_url', 'inbox_api_url'):
+                raw = str(merged.get(url_key) or '').strip().rstrip('/')
+                if raw:
+                    parsed = urlsplit(raw)
+                    if parsed.scheme not in ('http', 'https') or not parsed.hostname:
+                        raise ValueError(f'{url_key} 必须为合法的 HTTP(S) 地址')
+                merged[url_key] = raw
+            merged, _ = self._normalize_sync_dirs(merged)
+            merged['auto_check_on_startup'] = bool(merged.get('auto_check_on_startup', True))
+            merged['telemetry_enabled'] = bool(merged.get('telemetry_enabled', True))
+            merged['timeout_seconds'] = max(3, min(120, int(merged.get('timeout_seconds', 20))))
+            write_json(self.sync_path, merged)
+            return merged
+
+    # ---- Sync Runtime State ----
+
+    def read_sync_state(self) -> dict[str, Any]:
+        with self.lock:
+            if not self.sync_state_path.is_file():
+                return {}
+            try:
+                data = read_json(self.sync_state_path)
+                return data if isinstance(data, dict) else {}
+            except Exception:
+                return {}
+
+    def write_sync_state(self, patch: dict[str, Any]) -> dict[str, Any]:
+        with self.lock:
+            state = self.read_sync_state()
+            state.update(patch)
+            write_json(self.sync_state_path, state)
+            return state
+
+    # ---- Shared AI Settings (Answer Generation & SpeakLab Text LLM) ----
+
+    def read_ai_settings(self, fallback: dict[str, Any] | None = None) -> dict[str, Any]:
+        with self.lock:
+            if self.ai_settings_path.is_file():
+                try:
+                    data = read_json(self.ai_settings_path)
+                    if isinstance(data, dict):
+                        return data
+                except Exception:
+                    pass
+            return dict(fallback or {})
+
+    def write_ai_settings(self, settings: dict[str, Any]) -> None:
+        with self.lock:
+            write_json(self.ai_settings_path, settings)
+
+    # ---- SpeakLab Models Config (Portable Path Normalization) ----
+
+    def normalize_speaklab_paths(self, cfg: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+        changed = False
+        out = dict(cfg)
+        for sec_key in ('tts', 'asr'):
+            sec = out.get(sec_key)
+            if not isinstance(sec, dict):
+                continue
+            sec_copy = dict(sec)
+            for p_key in ('python_path', 'model_path'):
+                raw = str(sec_copy.get(p_key) or '').strip()
+                if raw:
+                    portable = to_portable_path(raw, base=self.project_root)
+                    if portable != raw:
+                        changed = True
+                        sec_copy[p_key] = portable
+            raw_models = sec_copy.get('local_models')
+            if isinstance(raw_models, list):
+                new_models = []
+                for item in raw_models:
+                    if not isinstance(item, dict):
+                        continue
+                    item_copy = dict(item)
+                    for p_key in ('python_path', 'model_path'):
+                        raw = str(item_copy.get(p_key) or '').strip()
+                        if raw:
+                            portable = to_portable_path(raw, base=self.project_root)
+                            if portable != raw:
+                                changed = True
+                                item_copy[p_key] = portable
+                    new_models.append(item_copy)
+                sec_copy['local_models'] = new_models
+            out[sec_key] = sec_copy
+        return out, changed
+
+    def read_speaklab_models(self) -> dict[str, Any] | None:
+        with self.lock:
+            if not self.speaklab_models_path.is_file():
+                return None
+            try:
+                saved = read_json(self.speaklab_models_path)
+                if not isinstance(saved, dict):
+                    return None
+                normalized, healed = self.normalize_speaklab_paths(saved)
+                if healed:
+                    try:
+                        write_json(self.speaklab_models_path, normalized)
+                    except OSError:
+                        pass
+                return normalized
+            except Exception:
+                return None
+
+    def write_speaklab_models(self, config: dict[str, Any]) -> dict[str, Any]:
+        with self.lock:
+            normalized, _ = self.normalize_speaklab_paths(config)
+            write_json(self.speaklab_models_path, normalized)
+            return normalized
+
+
+# Backward-compatible alias for callers importing SyncConfigStore
+SyncConfigStore = WorkbenchConfigStore

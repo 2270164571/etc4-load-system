@@ -1,0 +1,69 @@
+:root {
+  --availability-complete-text: #28664f;
+  --availability-complete-fill: #e5f2e9;
+  --availability-complete-border: #b5d6c1;
+  --availability-review-text: #805309;
+  --availability-review-fill: #fff1d4;
+  --availability-review-border: #e3c484;
+  --availability-missing-text: #a13f40;
+  --availability-missing-fill: #fdeaea;
+  --availability-missing-border: #e5b6b8;
+  --availability-omitted-text: #2b5a96;
+  --availability-omitted-fill: #e9f1ff;
+  --availability-omitted-border: #b4c9e9;
+  --availability-no-source-text: #5e5d68;
+  --availability-no-source-fill: #efedf2;
+  --availability-no-source-border: #a09aa9;
+}
+
+.selection-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0}
+.selection-bar .selection-actions .text-button {margin-left:0}
+.availability-legend {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 12px;margin-left:auto;line-height:1.6}
+.availability-legend-item {display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.availability-swatch {display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid;border-radius:4px;flex-shrink:0}
+.availability-swatch svg {width:11px;height:11px}
+.availability-swatch path,.availability-symbol path {stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.part-availability {display:flex;gap:5px}
+.part-availability .part-state {position:relative;display:inline-grid;place-items:center;width:26px;height:28px;padding:0 4px 2px 0;border:1px solid;border-radius:4px;font-size:11px;line-height:1;cursor:help;flex-shrink:0}
+.part-state:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+.availability-symbol {position:absolute;bottom:2px;right:1px;width:8px;height:8px}
+.availability-complete {color:var(--availability-complete-text);background:var(--availability-complete-fill);border-color:var(--availability-complete-border)!important}
+.availability-review {color:var(--availability-review-text);background:var(--availability-review-fill);border-color:var(--availability-review-border)!important}
+.availability-missing {color:var(--availability-missing-text);background:var(--availability-missing-fill);border-color:var(--availability-missing-border)!important}
+.availability-omitted {color:var(--availability-omitted-text);background:var(--availability-omitted-fill);border-color:var(--availability-omitted-border)!important}
+.availability-omitted_no_source {color:var(--availability-no-source-text);background:var(--availability-no-source-fill);border-color:var(--availability-no-source-border)!important;border-style:dashed!important}
+.library-note {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--muted);margin-top:12px;line-height:1.8;flex-shrink:0}
+
+@media(max-width:1100px) {
+  .part-availability {gap:3px}
+  .part-availability .part-state {width:24px}
+  .availability-legend {gap:6px 8px}
+}
+@media(max-width:700px) {
+  .selection-bar {gap:7px;padding:8px 0}
+  .selection-actions {gap:6px 10px;width:100%}
+  .availability-legend {width:100%;gap:6px 8px;font-size:10px}
+  .availability-swatch {width:16px;height:16px}
+  .availability-legend-item {gap:4px}
+  .library-note {font-size:10px;margin-top:8px}
+  .library-note span:last-child {display:none}
+}
+
+@media(max-height:480px) and (min-width:701px) {
+  .library-page .page-heading {min-height:30px}
+  .library-page .page-heading p {display:none}
+  .library-panel {padding:8px 12px 6px}
+  .library-header .icon-button {width:24px;height:24px}
+  .library-header h2 {font-size:16px}
+  .library-panel .table-toolbar {margin-top:6px}
+  .library-panel .search-field {padding:7px 10px}
+  .library-panel .table-toolbar select {padding:6px;font-size:11px}
+  .selection-bar {min-height:32px;gap:4px;font-size:10px}
+  .selection-actions {gap:8px}
+  .selection-actions .text-button {font-size:10px}
+  .availability-legend {font-size:10px;gap:4px 8px}
+  .availability-swatch {width:16px;height:16px}
+  .library-panel .exam-table th {height:28px;font-size:11px}
+  .library-panel .exam-table td {padding-top:8px;padding-bottom:8px}
+  .library-note {display:none}
+}

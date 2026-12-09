@@ -1,0 +1,268 @@
+.answer-progress-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(24, 60, 52, 0.22);
+}
+.answer-progress-dialog::backdrop {
+  background: rgba(24, 60, 52, 0.36);
+  backdrop-filter: blur(2px);
+}
+.answer-progress-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 34px);
+  min-height: 0;
+}
+.answer-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+  background: #faf9f4;
+  flex-shrink: 0;
+}
+.answer-progress-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.answer-progress-heading h2 {
+  font: 600 20px/1.35 'SimSun', 'Songti SC', serif;
+  margin-top: 3px;
+  color: var(--ink);
+}
+.answer-progress-body {
+  padding: 16px 22px 18px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.answer-progress-summary {
+  padding: 14px 16px;
+  border: 1px solid #dce4d4;
+  border-radius: 10px;
+  background: #f6f9f2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.answer-progress-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.answer-progress-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.answer-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.answer-progress-pill.is-green {
+  background: #e1efe5;
+  color: #1f5c43;
+}
+.answer-progress-pill.is-amber {
+  background: #fdf3dc;
+  color: #8a5a14;
+}
+.answer-progress-pill.is-red {
+  background: #fdecec;
+  color: #992626;
+}
+.answer-progress-pill.is-blue {
+  background: #e4eef7;
+  color: #1d4e78;
+}
+.answer-progress-pill.is-muted {
+  background: #ecefe6;
+  color: var(--muted);
+}
+.answer-progress-meta {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.answer-progress-stage {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.answer-progress-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.answer-progress-bar-row progress {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  accent-color: var(--green);
+}
+.answer-progress-bar-row span {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.answer-progress-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #f2c2c2;
+  background: #fdecec;
+  color: #992626;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.answer-progress-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.answer-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.answer-progress-item {
+  padding: 11px 13px;
+  border: 1px solid #dce4d4;
+  border-radius: 9px;
+  background: #fffefa;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.answer-progress-item.is-running {
+  border-color: #9cb59c;
+  background: #f9fbf6;
+}
+.answer-progress-item.is-completed {
+  border-color: #c7dec9;
+}
+.answer-progress-item.is-failed {
+  border-color: #ebbbbb;
+  background: #fff9f9;
+}
+.answer-progress-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.answer-progress-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.answer-progress-retry-btn {
+  padding: 2px 9px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+.answer-progress-item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.answer-progress-item-title strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.answer-progress-item-steps {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.answer-progress-item-stage {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.answer-progress-item.is-failed .answer-progress-item-stage {
+  color: #992626;
+}
+.answer-progress-item progress {
+  width: 100%;
+  height: 5px;
+  accent-color: var(--green);
+}
+.answer-progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  background: #faf9f4;
+  flex-shrink: 0;
+}
+.answer-progress-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.answer-progress-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.answer-progress-footer-btns button {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .answer-progress-dialog {
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  .answer-progress-shell {
+    max-height: calc(100dvh - 26px);
+  }
+  .answer-progress-heading,
+  .answer-progress-footer {
+    padding: 12px 16px;
+  }
+  .answer-progress-body {
+    padding: 12px 16px;
+  }
+}

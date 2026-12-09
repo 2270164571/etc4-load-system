@@ -1,0 +1,11 @@
+# PDF inspection and the Marker-first extraction pipeline
+PyMuPDF
+rapidocr-onnxruntime
+marker-pdf
+rapidfuzz
+python-docx
+
+# Local workbench web backend
+fastapi>=0.116,<1
+uvicorn>=0.35,<1
+pyspellchecker>=0.8,<1

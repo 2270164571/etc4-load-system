@@ -1,0 +1,607 @@
+/* 用户端 · 系统反馈与更新中心（对齐 .community-page 卷册暖米纸墨绿体系） */
+
+.usf-header-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.usf-stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.usf-stat-chip strong {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.usf-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: #eff2eb;
+  color: var(--muted);
+}
+
+.community-tab.active .usf-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.usf-tab-count.warn {
+  background: #fdf3e2;
+  color: #9a5d14;
+}
+
+/* 提示横幅 */
+.usf-banner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.usf-banner.ok {
+  background: #e8f3ec;
+  border: 1px solid #c5e0cf;
+  color: #1f5c43;
+}
+
+.usf-banner.err {
+  background: #fdecec;
+  border: 1px solid #f2c2c2;
+  color: #a12c2c;
+}
+
+.usf-banner.hint {
+  background: #fdf3e2;
+  border: 1px solid #efd5a6;
+  color: #825218;
+}
+
+.usf-banner-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+/* 筛选条 */
+.usf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.usf-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.usf-toolbar .comm-select {
+  width: auto;
+  min-width: 130px;
+}
+
+.usf-toolbar .comm-input {
+  width: 240px;
+  max-width: 100%;
+}
+
+/* 模块内子视图切换按钮组（历史记录 / 即将改进 / 提交 / 我的反馈） */
+.usf-subnav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.usf-subnav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid #cfd6c6;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.usf-subnav-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.usf-subnav-btn:hover {
+  background: #f5f7f0;
+  border-color: #a9bda0;
+  color: var(--ink);
+}
+
+.usf-subnav-btn.active {
+  background: #e9f0e4;
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.usf-subnav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: #eff2eb;
+  color: var(--muted);
+}
+
+.usf-subnav-btn.active .usf-subnav-count {
+  background: var(--green);
+  color: #fff;
+}
+
+.usf-subnav-count.warn {
+  background: #fdf3e2;
+  color: #9a5d14;
+}
+
+/* 分段筛选按钮组 */
+.usf-seg {
+  display: inline-flex;
+  border: 1px solid #cfd6c6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.usf-seg button {
+  border: 0;
+  border-right: 1px solid #cfd6c6;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.usf-seg button:last-child {
+  border-right: 0;
+}
+
+.usf-seg button:hover {
+  background: #f5f7f0;
+  color: var(--ink);
+}
+
+.usf-seg button.active {
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 徽标扩展 */
+.comm-badge.blue {
+  background: #e5effc;
+  color: #2b5a96;
+  border-color: #c2d7f5;
+}
+
+.comm-badge.mine {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+/* Roadmap 双列卡片网格 */
+.usf-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.usf-rm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.usf-rm-card:hover {
+  border-color: #c4d2ba;
+  background: #fcfdf9;
+}
+
+.usf-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.usf-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.usf-card-title {
+  font-family: SimSun, 'Songti SC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.usf-card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.usf-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* Changelog 版本分组时间线 */
+.usf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usf-version-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.usf-version-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f3f5ed;
+  border-bottom: 1px solid var(--line);
+}
+
+.usf-version-num {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.usf-cl-item {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 140ms ease;
+}
+
+.usf-cl-item:hover {
+  background: #f9faf5;
+}
+
+.usf-cl-item:last-child {
+  border-bottom: 0;
+}
+
+.usf-cl-item.is-mine {
+  background: #f4f9ef;
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.usf-cl-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 表单工作区与侧栏 */
+.usf-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.usf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.usf-req {
+  color: #a12c2c;
+}
+
+/* 单选按钮组 */
+.usf-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.usf-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #cfd6c6;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.usf-choice::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.usf-choice:hover {
+  border-color: #9cb9a0;
+  color: var(--ink);
+}
+
+.usf-choice.active {
+  background: #e9f0e4;
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.usf-choice.active::before {
+  opacity: 1;
+}
+
+/* 图片上传区 */
+.usf-upload-box {
+  border: 1px dashed #c4d0b8;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f9faf5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.usf-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.usf-file-input {
+  display: none;
+}
+
+.usf-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.usf-thumb-wrap {
+  position: relative;
+}
+
+.usf-thumb {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+
+.usf-thumb-del {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: #a12c2c;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.usf-sidebar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.usf-env-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.usf-env-pre {
+  margin: 6px 0 12px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: #f4f6ee;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  color: var(--ink);
+}
+
+.usf-preview-item {
+  padding: 10px 12px;
+  background: #f7f8f1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.usf-preview-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.usf-form-submit {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* 我的反馈卡片 */
+.usf-mine-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.usf-reply-box {
+  background: #f2f7ed;
+  border-left: 3px solid var(--green);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.usf-mine-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.usf-empty {
+  padding: 44px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.usf-empty-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 大图灯箱 */
+.usf-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 60, 52, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 90;
+  cursor: zoom-out;
+}
+
+.usf-lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+@media (max-width: 1100px) {
+  .usf-form-layout,
+  .usf-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .usf-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .usf-toolbar .comm-input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usf-seg button,
+  .usf-rm-card,
+  .usf-cl-item,
+  .usf-choice {
+    transition: none;
+  }
+}

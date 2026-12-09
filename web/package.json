@@ -1,0 +1,21 @@
+{
+  "name": "cet-exam-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node node_modules/vue-tsc/bin/vue-tsc.js -b && node scripts/build.mjs",
+    "build:vite": "vite build"
+  },
+  "dependencies": {
+    "vue": "3.5.32",
+    "vue-router": "5.0.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.5",
+    "vite": "8.0.8",
+    "typescript": "6.0.2",
+    "vue-tsc": "3.2.6"
+  }
+}

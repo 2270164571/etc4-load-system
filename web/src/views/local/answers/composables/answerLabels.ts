@@ -1,0 +1,3 @@
+export const posLabel=(value:string)=>({noun:'名词',noun_phrase:'名词短语',verb:'动词',adjective:'形容词',adverb:'副词',preposition:'介词',conjunction:'连词',past_participle:'过去分词',present_participle:'现在分词',gerund:'动名词',plural:'复数',base:'原形',past:'过去式'}[value]||value)
+export const errorLabel=(value:string|null)=>value?({not_supported:'原文无依据',contradicted:'与原文矛盾',overgeneralization:'过度概括',wrong_viewpoint:'混淆观点',scope_mismatch:'范围不符',causal_reversal:'因果倒置',paraphrase_distortion:'改写失真'}[value]||value):'正确选项'
+export const questionTypeLabel=(value:string)=>({detail:'细节题',inference:'推断题',main_idea:'主旨题',attitude:'态度题',vocabulary:'词义题',purpose:'写作意图题'}[value]||value)

@@ -1,0 +1,32 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated artifacts, runtime data, and local model weights
+output/
+temp/
+workbench_data/local/
+workbench_data/runtime/
+workbench_data/official/
+workbench_data/models/
+
+# Local Python environments, shortcuts, and web build outputs
+.venv/
+.venv-speaklab/
+.venv-speaklab-asr/
+.runtime/
+*.lnk
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+
+# Local documentation drafts
+docs/
+
+# Local AI assistant configs and legacy archive
+.agent/
+.claude/
+archive/
