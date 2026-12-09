@@ -9,19 +9,11 @@ DATA_REPO_OWNER = "2270164571"
 DATA_REPO_NAME = "etc46-exam-data"
 DATA_REPO_BRANCH = "main"
 TOKEN_TTL_DAYS = "30"
+INBOX_REPO_OWNER = "2270164571"
+INBOX_REPO_NAME = "etc46-community-inbox"
+INBOX_REPO_BRANCH = "main"
 
 # 管理端永久密钥状态存储（需先在 Cloudflare 创建 KV Namespace 后取消注释并填入 id）
 # [[kv_namespaces]]
 # binding = "ADMIN_KEYS"
 # id = "<你的KV_NAMESPACE_ID>"
-
-# 用户端上行收件箱（Cloudflare D1 数据库，创建后取消注释并填入 database_id）
-# [[d1_databases]]
-# binding = "INBOX_DB"
-# database_name = "etc46-inbox-db"
-# database_id = "<你的D1_DATABASE_ID>"
-
-# 可选：大于 1.5 MB 的投稿 PDF/音频存储（Cloudflare R2）
-# [[r2_buckets]]
-# binding = "INBOX_BUCKET"
-# bucket_name = "etc46-inbox-files"

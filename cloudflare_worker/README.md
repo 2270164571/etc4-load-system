@@ -72,18 +72,15 @@
 
 ---
 
-## 五、用户端上行收件箱（Cloudflare D1 + 可选 R2）
+## 五、用户端上行收件箱（独立私有 GitHub 仓库）
 
-用户端提交报错、社区补丁、匿名统计与补充投稿不会写入只读的 `etc46-exam-data`，而是通过 `/inbox/*` 写入隔离的 Cloudflare D1 数据库：
+用户端提交的报错、社区补丁、匿名统计与补充投稿不会写入只读的 `etc46-exam-data`，而是由 Worker 写入一个**独立的私有收件箱仓库**：
 
-1. 在 Cloudflare 控制台创建 **D1 数据库**（例如 `etc46-inbox-db`），执行 `schema.sql` 建表：
-   ```powershell
-   npx wrangler d1 execute etc46-inbox-db --file=schema.sql --remote
-   ```
-   （也可在 Cloudflare Dashboard 的 D1 Console 直接粘贴 `schema.sql` 执行。）
-2. 在 Worker 的 **Settings → Bindings** 添加 D1 绑定，变量名设为 **`INBOX_DB`**。
-3. （可选，如需接收超过 1.5 MB 的投稿 PDF/音频）创建 **R2 Bucket**（例如 `etc46-inbox-files`），绑定变量名设为 **`INBOX_BUCKET`**。
-4. 管理端拉取收件箱（请求头需携带 `X-Admin-Secret: <ADMIN_API_SECRET>`）：
-   - `GET /admin/inbox?limit=100`：拉取未处理的上行记录
-   - `POST /admin/inbox/ack`：标记已拉取（`{"ids": [1, 2, 3]}`）
-   - `GET /admin/inbox/files/{file_key}`：下载附件或投稿文件
+1. 在 GitHub 新建一个私有仓库（例如 `etc46-community-inbox`，建议创建时勾选初始化一个 `README.md` 以便存在 `main` 分支）。
+2. 在 GitHub → **Fine-grained tokens → Generate new token**：
+   - **Repository access**：**Only select repositories** → 仅勾选 `etc46-community-inbox`（千万不要选 `etc46-exam-data`）。
+   - **Repository permissions → Contents**：设为 **Read and write**。
+3. 在 Cloudflare Worker 的 **Settings → Variables and Secrets** 中：
+   - 新增 Secret：**`GITHUB_INBOX_TOKEN`**（填入上面生成的收件箱读写 Token）。
+   - 确认环境变量：`INBOX_REPO_OWNER = "2270164571"`、`INBOX_REPO_NAME = "etc46-community-inbox"`、`INBOX_REPO_BRANCH = "main"`。
+4. 用户端上行的数据会自动分类存放在收件箱仓库的 `events/<category>/` 和 `files/<category>/` 下，管理端可以直接通过 `git pull` 或 Worker 的 `/admin/inbox` 接口拉取审核。

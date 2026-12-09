@@ -569,11 +569,52 @@ async function handleDataProxy(request, url, env) {
   return new Response(upstream.body, { status: 200, headers });
 }
 
-function b64SizeBytes(b64) {
-  if (!b64) return 0;
-  const len = b64.length;
-  const pad = b64.endsWith('==') ? 2 : b64.endsWith('=') ? 1 : 0;
-  return Math.max(0, Math.floor((len * 3) / 4) - pad);
+async function githubPutFile(env, repoPath, bytesOrText, message) {
+  const owner = env.INBOX_REPO_OWNER || '2270164571';
+  const repo = env.INBOX_REPO_NAME || 'etc46-community-inbox';
+  const branch = env.INBOX_REPO_BRANCH || 'main';
+  const token = String(env.GITHUB_INBOX_TOKEN || '').trim();
+  if (!token) {
+    throw new Error('服务端未配置 GITHUB_INBOX_TOKEN');
+  }
+
+  let contentB64;
+  if (typeof bytesOrText === 'string') {
+    contentB64 = toB64(new TextEncoder().encode(bytesOrText));
+  } else {
+    contentB64 = toB64(bytesOrText);
+  }
+
+  const encodedPath = repoPath.split('/').map(encodeURIComponent).join('/');
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`;
+  const resp = await fetch(apiUrl, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'etc46-exam-gateway',
+    },
+    body: JSON.stringify({
+      message,
+      content: contentB64,
+      branch,
+    }),
+  });
+  if (!resp.ok) {
+    const errText = await resp.text().catch(() => '');
+    throw new Error(`写入私有收件箱仓库失败（HTTP ${resp.status}）：${errText.slice(0, 160)}`);
+  }
+  return resp.json();
+}
+
+function toB64(bytes) {
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
 }
 
 function base64ToBytes(b64) {
@@ -585,38 +626,43 @@ function base64ToBytes(b64) {
   return bytes;
 }
 
+function sanitizeFilename(name) {
+  return String(name || 'attachment.bin').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 80);
+}
+
 async function saveInboxFile(env, prefix, filename, b64Data) {
   if (!b64Data) return '';
-  const size = b64SizeBytes(b64Data);
-  const safeName = String(filename || 'attachment.bin').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 80);
-  const fileKey = `${prefix}/${Date.now()}-${toB64Url(crypto.getRandomValues(new Uint8Array(4)))}-${safeName}`;
-
-  if (env.INBOX_BUCKET) {
-    await env.INBOX_BUCKET.put(fileKey, base64ToBytes(b64Data), {
-      customMetadata: { filename: safeName },
-    });
-    return `r2:${fileKey}`;
-  }
-
-  if (size > 1500 * 1024) {
-    throw new Error('附件超过 1.5 MB，当前网关尚未绑定 R2 大文件存储，请压缩后重试或联系管理员。');
-  }
-  await env.INBOX_DB.prepare(
-    'INSERT INTO inbox_files (file_key, filename, content_base64, size_bytes, created_at) VALUES (?, ?, ?, ?, ?)'
-  )
-    .bind(fileKey, safeName, b64Data, size, Math.floor(Date.now() / 1000))
-    .run();
-  return `d1:${fileKey}`;
+  const safeName = sanitizeFilename(filename);
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const rand = toB64Url(crypto.getRandomValues(new Uint8Array(4)));
+  const filePath = `files/${prefix}/${stamp}-${rand}-${safeName}`;
+  await githubPutFile(env, filePath, base64ToBytes(b64Data), `inbox(file): ${filePath}`);
+  return filePath;
 }
 
 async function insertInboxEvent(env, { category, itemId, action, clientId, login, payload, fileKey = '' }) {
   const now = Math.floor(Date.now() / 1000);
-  const res = await env.INBOX_DB.prepare(
-    'INSERT INTO inbox_events (category, item_id, action, client_id, github_login, payload_json, file_key, pulled, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)'
-  )
-    .bind(category, itemId, action, clientId, login || '', JSON.stringify(payload), fileKey, now)
-    .run();
-  return res.meta?.last_row_id || 0;
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const rand = toB64Url(crypto.getRandomValues(new Uint8Array(3)));
+  const safeId = sanitizeFilename(itemId).slice(0, 48);
+  const eventPath = `events/${category}/${stamp}-${safeId}-${action}-${rand}.json`;
+  const doc = {
+    category,
+    item_id: itemId,
+    action,
+    client_id: clientId,
+    github_login: login || '',
+    file_path: fileKey,
+    created_at: now,
+    payload,
+  };
+  await githubPutFile(
+    env,
+    eventPath,
+    JSON.stringify(doc, null, 2),
+    `inbox(${category}): ${action} ${itemId}`
+  );
+  return eventPath;
 }
 
 async function handleInboxPost(request, path, env) {
@@ -624,8 +670,8 @@ async function handleInboxPost(request, path, env) {
   if (!authRes.ok) {
     return jsonResponse({ ok: false, error: authRes.error }, authRes.status);
   }
-  if (!env.INBOX_DB) {
-    return jsonResponse({ ok: false, error: '服务端尚未绑定 INBOX_DB (Cloudflare D1) 数据库。' }, 500);
+  if (!env.GITHUB_INBOX_TOKEN) {
+    return jsonResponse({ ok: false, error: '服务端尚未配置 GITHUB_INBOX_TOKEN（私有收件箱仓库令牌）。' }, 500);
   }
 
   let body;
@@ -759,66 +805,52 @@ async function handleAdminInbox(request, url, path, env) {
   if (!constantTimeEqual(supplied, adminSecret)) {
     return jsonResponse({ ok: false, error: '管理员口令错误（X-Admin-Secret）' }, 401);
   }
-  if (!env.INBOX_DB) {
-    return jsonResponse({ ok: false, error: '服务端尚未绑定 INBOX_DB 数据库' }, 500);
+  const token = String(env.GITHUB_INBOX_TOKEN || '').trim();
+  if (!token) {
+    return jsonResponse({ ok: false, error: '服务端未配置 GITHUB_INBOX_TOKEN' }, 500);
   }
 
+  const owner = env.INBOX_REPO_OWNER || '2270164571';
+  const repo = env.INBOX_REPO_NAME || 'etc46-community-inbox';
+  const branch = env.INBOX_REPO_BRANCH || 'main';
+  const ghHeaders = {
+    'Authorization': `Bearer ${token}`,
+    'Accept': 'application/vnd.github+json',
+    'User-Agent': 'etc46-exam-gateway',
+  };
+
   if (path === '/admin/inbox' && request.method === 'GET') {
-    const includePulled = url.searchParams.get('include_pulled') === '1';
-    const limit = Math.max(1, Math.min(200, Number(url.searchParams.get('limit') || 100)));
-    const sinceId = Math.max(0, Number(url.searchParams.get('since_id') || 0));
-    const sql = includePulled
-      ? 'SELECT * FROM inbox_events WHERE id > ? ORDER BY id ASC LIMIT ?'
-      : 'SELECT * FROM inbox_events WHERE pulled = 0 AND id > ? ORDER BY id ASC LIMIT ?';
-    const rows = await env.INBOX_DB.prepare(sql).bind(sinceId, limit).all();
-    const items = (rows.results || []).map((r) => ({
-      ...r,
-      payload: (() => {
-        try {
-          return JSON.parse(r.payload_json);
-        } catch {
-          return {};
-        }
-      })(),
-    }));
+    const category = (url.searchParams.get('category') || '').trim();
+    const treeResp = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`,
+      { headers: ghHeaders }
+    );
+    if (!treeResp.ok) {
+      return jsonResponse({ ok: false, error: `读取收件箱仓库目录失败（HTTP ${treeResp.status}）` }, treeResp.status);
+    }
+    const treeJson = await treeResp.json();
+    const prefix = category ? `events/${category}/` : 'events/';
+    const items = (treeJson.tree || [])
+      .filter((t) => t.type === 'blob' && t.path.startsWith(prefix) && t.path.endsWith('.json'))
+      .map((t) => ({ path: t.path, sha: t.sha, size: t.size }));
     return jsonResponse({ ok: true, items });
   }
 
-  if (path === '/admin/inbox/ack' && request.method === 'POST') {
-    const body = await request.json().catch(() => ({}));
-    const ids = Array.isArray(body.ids) ? body.ids.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n > 0) : [];
-    if (!ids.length) {
-      return jsonResponse({ ok: true, updated: 0 });
-    }
-    const placeholders = ids.map(() => '?').join(',');
-    await env.INBOX_DB.prepare(`UPDATE inbox_events SET pulled = 1 WHERE id IN (${placeholders})`)
-      .bind(...ids)
-      .run();
-    return jsonResponse({ ok: true, updated: ids.length });
-  }
-
   if (path.startsWith('/admin/inbox/files/') && request.method === 'GET') {
-    const rawKey = decodeURIComponent(path.slice('/admin/inbox/files/'.length));
-    if (rawKey.startsWith('r2:')) {
-      if (!env.INBOX_BUCKET) return jsonResponse({ ok: false, error: '未绑定 R2 存储桶' }, 500);
-      const obj = await env.INBOX_BUCKET.get(rawKey.slice(3));
-      if (!obj) return jsonResponse({ ok: false, error: '文件不存在' }, 404);
-      return new Response(obj.body, {
-        status: 200,
-        headers: { 'Content-Type': 'application/octet-stream' },
-      });
+    const relPath = decodeURIComponent(path.slice('/admin/inbox/files/'.length)).replace(/^\/+/, '');
+    if (!relPath || relPath.includes('..')) {
+      return jsonResponse({ ok: false, error: '非法文件路径' }, 400);
     }
-    const fileKey = rawKey.startsWith('d1:') ? rawKey.slice(3) : rawKey;
-    const row = await env.INBOX_DB.prepare('SELECT filename, content_base64 FROM inbox_files WHERE file_key = ?')
-      .bind(fileKey)
-      .first();
-    if (!row) return jsonResponse({ ok: false, error: '文件不存在' }, 404);
-    return new Response(base64ToBytes(row.content_base64), {
+    const rawResp = await fetch(
+      `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${relPath}`,
+      { headers: { 'Authorization': `Bearer ${token}`, 'User-Agent': 'etc46-exam-gateway' } }
+    );
+    if (!rawResp.ok) {
+      return jsonResponse({ ok: false, error: `读取收件箱文件失败（HTTP ${rawResp.status}）` }, rawResp.status);
+    }
+    return new Response(rawResp.body, {
       status: 200,
-      headers: {
-        'Content-Type': 'application/octet-stream',
-        'Content-Disposition': `attachment; filename="${encodeURIComponent(row.filename)}"`,
-      },
+      headers: { 'Content-Type': rawResp.headers.get('Content-Type') || 'application/octet-stream' },
     });
   }
 
