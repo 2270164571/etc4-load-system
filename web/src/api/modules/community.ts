@@ -22,6 +22,7 @@ import type {
   SyncSettings,
   SyncStatus,
   SyncTestResult,
+  RemoteAuthStatus,
 } from '../community-types'
 
 const req = <T>(url: string, method = 'GET', body?: unknown) => requestJson<T>(url, { method, body })
@@ -146,6 +147,11 @@ export const communityApi = {
   getSyncSettings: () => req<SyncSettings>('/api/settings/sync'),
   saveSyncSettings: (body: Partial<SyncSettings>) => req<SyncSettings>('/api/settings/sync', 'PUT', body),
   testSyncSettings: () => req<SyncTestResult>('/api/settings/sync/test', 'POST', {}),
+  getRemoteAuthStatus: (verify = false) =>
+    req<RemoteAuthStatus>(`/api/settings/sync/auth/status?verify=${verify ? 'true' : 'false'}`),
+  saveRemoteAuthKey: (body: { access_key?: string; clear?: boolean }) =>
+    req<RemoteAuthStatus>('/api/settings/sync/auth/key', 'POST', body),
+  getRemoteAuthLoginUrl: () => req<{ login_url: string }>('/api/settings/sync/auth/login-url'),
   heartbeat: () => req<{ enabled: boolean; recorded: boolean }>('/api/telemetry/heartbeat', 'POST', {}),
   recordEvent: (type: 'exam_view' | 'check_update' | 'patch_apply', exam_id?: string, patch_id?: string) =>
     req<{ enabled: boolean; recorded: boolean }>('/api/telemetry/events', 'POST', { type, exam_id, patch_id }),

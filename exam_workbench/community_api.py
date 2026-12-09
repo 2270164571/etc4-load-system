@@ -1,11 +1,13 @@
 """REST API installation for sync, local overrides, community patches, feedback, submissions, media & telemetry."""
 from __future__ import annotations
 
+import html
 import json
 from typing import Any, Literal
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from pydantic import BaseModel, Field
 
 from .core.http_multipart import parse_multipart_or_raw as _parse_multipart_or_raw
@@ -99,6 +101,11 @@ class SyncSettingsRequest(BaseModel):
     auto_check_on_startup: bool | None = None
     telemetry_enabled: bool | None = None
     timeout_seconds: int | None = Field(default=None, ge=3, le=120)
+
+
+class RemoteAuthKeyRequest(BaseModel):
+    access_key: str = ''
+    clear: bool = False
 
 
 class TelemetryEventRequest(BaseModel):
@@ -598,6 +605,105 @@ def install_community_apis(
     @router.post('/settings/sync/test')
     def test_sync_settings():
         return sync_service.get_transport().test_connection()
+
+    @router.get('/settings/sync/auth/status')
+    def get_remote_auth_status(verify: bool = Query(default=False)):
+        settings = config_store.get_sync_settings()
+        info = config_store.get_remote_auth_info()
+        result: dict[str, Any] = {
+            **info,
+            'mode': settings.get('mode'),
+            'remote_configured': bool(settings.get('release_base_url')),
+            'verified': None,
+        }
+        if verify and settings.get('mode') == 'remote_http' and settings.get('release_base_url'):
+            transport = sync_service.get_transport()
+            if hasattr(transport, 'verify_access_key'):
+                v = transport.verify_access_key()
+                result['verified'] = v
+                if v.get('ok') and info.get('has_access_key'):
+                    updated = config_store.set_remote_access_key(
+                        config_store.get_remote_access_key(),
+                        github_login=v.get('github_login') or info.get('github_login') or '',
+                        expires_at=int(v.get('expires_at') or info.get('expires_at') or 0),
+                        key_type=str(v.get('key_type') or info.get('key_type') or ''),
+                        permanent=bool(v.get('permanent')),
+                    )
+                    result.update(updated)
+        return result
+
+    @router.post('/settings/sync/auth/key')
+    def save_remote_auth_key(body: RemoteAuthKeyRequest):
+        if body.clear:
+            return {**config_store.clear_remote_access_key(), 'verified': None}
+        try:
+            saved = config_store.set_remote_access_key(body.access_key)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        settings = config_store.get_sync_settings()
+        verified = None
+        if settings.get('mode') == 'remote_http' and settings.get('release_base_url'):
+            transport = sync_service.get_transport()
+            if hasattr(transport, 'verify_access_key'):
+                verified = transport.verify_access_key()
+                if verified.get('ok'):
+                    saved = config_store.set_remote_access_key(
+                        body.access_key,
+                        github_login=verified.get('github_login') or '',
+                        expires_at=int(verified.get('expires_at') or 0),
+                        key_type=str(verified.get('key_type') or ''),
+                        permanent=bool(verified.get('permanent')),
+                    )
+        return {**saved, 'verified': verified}
+
+    @router.get('/settings/sync/auth/login-url')
+    def get_remote_auth_login_url(request: Request):
+        settings = config_store.get_sync_settings()
+        base_url = str(settings.get('release_base_url') or '').strip().rstrip('/')
+        if not base_url:
+            raise HTTPException(422, '请先填写并保存远端发布清单基址 URL（Worker 地址）。')
+        cid = config_store.get_client_id()
+        callback = f"{str(request.base_url).rstrip('/')}/api/settings/sync/auth/callback"
+        query = urlencode({'cid': cid, 'redirect': callback})
+        return {'login_url': f'{base_url}/auth/login?{query}'}
+
+    @router.get('/settings/sync/auth/callback', response_class=HTMLResponse)
+    def remote_auth_callback(
+        key: str = Query(default=''),
+        login: str = Query(default=''),
+        expires_at: int = Query(default=0),
+    ):
+        if not key.strip():
+            return HTMLResponse(
+                '<h3>未收到有效的访问密钥，请返回工作台重试。</h3>',
+                status_code=400,
+            )
+        try:
+            info = config_store.set_remote_access_key(
+                key,
+                github_login=login,
+                expires_at=expires_at,
+            )
+        except ValueError as exc:
+            return HTMLResponse(f'<h3>密钥保存失败：{html.escape(str(exc))}</h3>', status_code=400)
+        safe_login = html.escape(info.get('github_login') or 'GitHub 用户')
+        days_left = int(info.get('days_left') or 30)
+        return HTMLResponse(
+            f"""<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>GitHub 验证成功</title>
+<style>body{{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f8fafc;color:#0f172a}}.card{{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:28px;max-width:440px;text-align:center;box-shadow:0 10px 30px rgba(15,23,42,.06)}}</style>
+</head>
+<body>
+  <div class="card">
+    <h2>验证成功，密钥已自动保存</h2>
+    <p>欢迎 <strong>{safe_login}</strong>！你的 30 天专属设备密钥已保存到本地工作台（剩余 {days_left} 天）。</p>
+    <p>现在可以关闭此页面并返回工作台使用云端题库。</p>
+  </div>
+  <script>try{{if(window.opener){{window.opener.postMessage({{type:'etc46-auth-ok'}},'*');}}}}catch(e){{}}</script>
+</body>
+</html>"""
+        )
 
     @router.post('/telemetry/heartbeat')
     def post_telemetry_heartbeat():

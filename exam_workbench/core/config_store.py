@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from threading import RLock
+import time
 from typing import Any
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -28,6 +29,7 @@ class WorkbenchConfigStore:
         self.sync_state_path = self.config_dir / 'sync_state.json'
         self.ai_settings_path = self.config_dir / 'ai_settings.json'
         self.speaklab_models_path = self.config_dir / 'speaklab_models.json'
+        self.remote_auth_path = self.config_dir / 'remote_auth.json'
         self.lock = RLock()
 
     # ---- Anonymous Client Identity ----
@@ -50,11 +52,11 @@ class WorkbenchConfigStore:
 
     def default_sync_settings(self) -> dict[str, Any]:
         return {
-            'mode': 'local_dir',
+            'mode': 'remote_http',
             'releases_dir': DEFAULT_UPSTREAM_RELEASES_REL,
             'inbox_dir': DEFAULT_UPSTREAM_INBOX_REL,
             'admin_base_url': 'http://127.0.0.1:8766',
-            'release_base_url': '',
+            'release_base_url': 'https://api.2270164.xyz',
             'inbox_api_url': '',
             'auto_check_on_startup': True,
             'telemetry_enabled': True,
@@ -210,6 +212,83 @@ class WorkbenchConfigStore:
             normalized, _ = self.normalize_speaklab_paths(config)
             write_json(self.speaklab_models_path, normalized)
             return normalized
+
+
+    # ---- Remote Gateway Access Key (GitHub Star Auth) ----
+
+    def _read_remote_auth_raw(self) -> dict[str, Any]:
+        if not self.remote_auth_path.is_file():
+            return {}
+        try:
+            data = read_json(self.remote_auth_path)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+
+    def get_remote_access_key(self) -> str:
+        with self.lock:
+            return str(self._read_remote_auth_raw().get('access_key') or '').strip()
+
+    def get_remote_auth_info(self) -> dict[str, Any]:
+        with self.lock:
+            raw = self._read_remote_auth_raw()
+            key = str(raw.get('access_key') or '').strip()
+            expires_at = int(raw.get('expires_at') or 0)
+            permanent = bool(raw.get('permanent')) or key.startswith('etc46.adm.')
+            key_type = str(raw.get('key_type') or ('admin' if permanent else ('star' if key else '')))
+            now = int(time.time())
+            days_left = 0 if permanent else (max(0, (expires_at - now + 86399) // 86400) if expires_at > now else 0)
+            masked = ''
+            if key:
+                masked = f'{key[:12]}...{key[-6:]}' if len(key) > 22 else f'{key[:6]}***'
+            return {
+                'has_access_key': bool(key),
+                'access_key_masked': masked,
+                'key_type': key_type,
+                'permanent': permanent,
+                'github_login': str(raw.get('github_login') or ''),
+                'expires_at': 0 if permanent else expires_at,
+                'days_left': days_left,
+                'expired': False if permanent else bool(key and expires_at > 0 and now >= expires_at),
+                'updated_at': str(raw.get('updated_at') or ''),
+            }
+
+    def set_remote_access_key(
+        self,
+        access_key: str,
+        *,
+        github_login: str = '',
+        expires_at: int = 0,
+        key_type: str = '',
+        permanent: bool | None = None,
+    ) -> dict[str, Any]:
+        with self.lock:
+            cleaned = str(access_key or '').strip()
+            if not cleaned:
+                raise ValueError('访问密钥不能为空')
+            if len(cleaned) > 2048:
+                raise ValueError('访问密钥长度异常')
+            is_permanent = bool(permanent) if permanent is not None else cleaned.startswith('etc46.adm.')
+            resolved_type = str(key_type or ('admin' if is_permanent else 'star')).strip()
+            payload = {
+                'access_key': cleaned,
+                'key_type': resolved_type,
+                'permanent': is_permanent,
+                'github_login': str(github_login or '').strip(),
+                'expires_at': 0 if is_permanent else max(0, int(expires_at or 0)),
+                'updated_at': utc_now(),
+            }
+            write_json(self.remote_auth_path, payload)
+            return self.get_remote_auth_info()
+
+    def clear_remote_access_key(self) -> dict[str, Any]:
+        with self.lock:
+            if self.remote_auth_path.is_file():
+                try:
+                    self.remote_auth_path.unlink()
+                except OSError:
+                    write_json(self.remote_auth_path, {})
+            return self.get_remote_auth_info()
 
 
 # Backward-compatible alias for callers importing SyncConfigStore

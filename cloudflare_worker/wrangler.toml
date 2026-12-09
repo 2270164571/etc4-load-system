@@ -1,0 +1,16 @@
+name = "etc46-exam-gateway"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+STAR_REPO_OWNER = "2270164571"
+STAR_REPO_NAME = "etc4-load-system"
+DATA_REPO_OWNER = "2270164571"
+DATA_REPO_NAME = "etc46-exam-data"
+DATA_REPO_BRANCH = "main"
+TOKEN_TTL_DAYS = "30"
+
+# 管理端永久密钥状态存储（需先在 Cloudflare 创建 KV Namespace 后取消注释并填入 id）
+# [[kv_namespaces]]
+# binding = "ADMIN_KEYS"
+# id = "<你的KV_NAMESPACE_ID>"

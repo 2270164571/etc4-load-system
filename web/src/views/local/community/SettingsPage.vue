@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onActivated, onDeactivated, onBeforeUnmount } from 'vue'
-import type { MediaSummary, SyncSettings } from '../../../api/community-types'
+import type { MediaSummary, RemoteAuthStatus, SyncSettings } from '../../../api/community-types'
 import type { AnswerModelSettings } from '../../../api/answer-types'
 import { communityApi } from '../../../api/modules/community'
 import { answersApi } from '../../../api/modules/answers'
@@ -17,6 +17,8 @@ import './styles/community.css'
 
 const { exams } = useWorkbenchContext()
 const syncForm = ref<SyncSettings | null>(null)
+const remoteAuth = ref<RemoteAuthStatus | null>(null)
+const manualAccessKey = ref('')
 const mediaSum = ref<MediaSummary | null>(null)
 const mediaExamId = ref('')
 const mediaType = ref<'exam_pdf' | 'answer_pdf' | 'audio'>('exam_pdf')
@@ -177,6 +179,13 @@ async function loadAll() {
     .catch(onLoadError)
 
   void communityApi
+    .getRemoteAuthStatus(false)
+    .then((auth) => {
+      remoteAuth.value = auth
+    })
+    .catch(() => {})
+
+  void communityApi
     .mediaSummary()
     .then((m) => {
       mediaSum.value = m
@@ -236,6 +245,83 @@ async function testSync() {
     await showPopup('error', '测试同步通道失败', (e as Error).message)
   } finally {
     busy.value = false
+  }
+}
+
+async function refreshRemoteAuth(verify = true) {
+  busy.value = true
+  try {
+    const res = await communityApi.getRemoteAuthStatus(verify)
+    remoteAuth.value = res
+    if (verify && res.verified) {
+      await showPopup(
+        res.verified.ok ? 'success' : 'warn',
+        res.verified.ok ? '密钥验证通过' : '密钥校验未通过',
+        res.verified.message,
+      )
+    }
+  } catch (e) {
+    await showPopup('error', '检查密钥状态失败', (e as Error).message)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function startGithubStarAuth() {
+  if (!syncForm.value) return
+  busy.value = true
+  try {
+    syncForm.value = await communityApi.saveSyncSettings(syncForm.value)
+    const { login_url } = await communityApi.getRemoteAuthLoginUrl()
+    window.open(login_url, '_blank', 'noopener')
+  } catch (e) {
+    await showPopup('error', '无法启动 GitHub 验证', (e as Error).message)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function saveManualAccessKey() {
+  const key = manualAccessKey.value.trim()
+  if (!key) {
+    await showPopup('warn', '请输入访问密钥', '请先粘贴从 GitHub 验证页复制的访问密钥。')
+    return
+  }
+  busy.value = true
+  try {
+    if (syncForm.value) {
+      syncForm.value = await communityApi.saveSyncSettings(syncForm.value)
+    }
+    const res = await communityApi.saveRemoteAuthKey({ access_key: key })
+    remoteAuth.value = res
+    manualAccessKey.value = ''
+    if (res.verified && !res.verified.ok) {
+      await showPopup('warn', '密钥已保存但校验未通过', res.verified.message)
+    } else {
+      await showPopup('success', '访问密钥已保存', res.verified?.message || '访问密钥已保存到本地配置。')
+    }
+  } catch (e) {
+    await showPopup('error', '保存访问密钥失败', (e as Error).message)
+  } finally {
+    busy.value = false
+  }
+}
+
+async function clearRemoteAccessKey() {
+  busy.value = true
+  try {
+    remoteAuth.value = await communityApi.saveRemoteAuthKey({ clear: true })
+    await showPopup('success', '已清除密钥', '本地保存的云端访问密钥已清除。')
+  } catch (e) {
+    await showPopup('error', '清除密钥失败', (e as Error).message)
+  } finally {
+    busy.value = false
+  }
+}
+
+function onAuthWindowMessage(ev: MessageEvent) {
+  if (ev.data && typeof ev.data === 'object' && ev.data.type === 'etc46-auth-ok') {
+    void refreshRemoteAuth(true)
   }
 }
 
@@ -459,6 +545,7 @@ async function stopSpeechModel(kind: 'tts' | 'asr') {
 
 onMounted(() => {
   activeMonitor = true
+  window.addEventListener('message', onAuthWindowMessage)
   void loadAll()
 })
 onActivated(() => {
@@ -471,6 +558,7 @@ onDeactivated(() => {
 })
 onBeforeUnmount(() => {
   activeMonitor = false
+  window.removeEventListener('message', onAuthWindowMessage)
   clearStatusPoll()
 })
 </script>
@@ -492,24 +580,37 @@ onBeforeUnmount(() => {
 
         <div class="comm-form-row">
           <label>传输模式</label>
-          <select v-model="syncForm.mode" class="comm-select">
-            <option value="local_dir">本地目录闭环（默认：对接 admin_platform 发布目录与收件箱）</option>
-            <option value="local_http">本地 HTTP 联调（直连管理端 127.0.0.1:8766）</option>
-            <option value="remote_http">云端开源分发（远端静态发布源 URL）</option>
-          </select>
+          <input class="comm-input" value="云端开源分发（GitHub 私有库网关）" readonly />
         </div>
 
-        <template v-if="syncForm.mode === 'local_dir'">
-          <div class="comm-form-row"><label>上游发布目录（releases/current）</label><input v-model="syncForm.releases_dir" class="comm-input" /></div>
-          <div class="comm-form-row"><label>上游收件箱目录（remote_inbox）</label><input v-model="syncForm.inbox_dir" class="comm-input" /></div>
-        </template>
-        <template v-else-if="syncForm.mode === 'local_http'">
-          <div class="comm-form-row"><label>本地管理端服务地址</label><input v-model="syncForm.admin_base_url" class="comm-input" /></div>
-        </template>
-        <template v-else>
-          <div class="comm-form-row"><label>远端发布清单基址 URL</label><input v-model="syncForm.release_base_url" class="comm-input" placeholder="https://example.com/releases/current" /></div>
-          <div class="comm-form-row"><label>远端上行中转接口 URL（可选）</label><input v-model="syncForm.inbox_api_url" class="comm-input" placeholder="https://api.example.com" /></div>
-        </template>
+        <div class="comm-form-row"><label>远端发布清单基址 URL（Cloudflare Worker 地址）</label><input v-model="syncForm.release_base_url" class="comm-input" placeholder="https://api.2270164.xyz" /></div>
+        <div class="comm-form-row"><label>远端上行中转接口 URL（可选）</label><input v-model="syncForm.inbox_api_url" class="comm-input" placeholder="https://api.example.com" /></div>
+
+        <div class="comm-form-row" style="padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;margin-top:8px">
+          <label style="margin-bottom:6px;display:block">GitHub 点赞授权与 30 天访问密钥</label>
+          <p v-if="remoteAuth?.has_access_key" class="small" style="margin:0 0 8px">
+            当前状态：
+            <strong v-if="remoteAuth.expired" style="color:#dc2626">已过期，请重新验证</strong>
+            <strong v-else-if="remoteAuth.permanent" style="color:#16a34a">已授权（永久密钥）</strong>
+            <strong v-else style="color:#16a34a">已授权</strong>
+            <span v-if="remoteAuth.github_login">（{{ remoteAuth.permanent ? '来源' : 'GitHub' }}：<code>{{ remoteAuth.github_login }}</code>）</span>
+            <span v-if="remoteAuth.permanent">· 永不过期</span>
+            <span v-else-if="!remoteAuth.expired && remoteAuth.days_left">· 剩余 {{ remoteAuth.days_left }} 天</span>
+            · 密钥：<code>{{ remoteAuth.access_key_masked }}</code>
+          </p>
+          <p v-else class="small muted" style="margin:0 0 8px">
+            尚未获取访问密钥。请点击下方按钮完成 GitHub Star 验证（单次验证有效期 30 天，支持同一账号多设备各自签发）。
+          </p>
+          <div class="community-actions" style="margin-bottom:10px">
+            <button type="button" class="primary-button" :disabled="busy" @click="startGithubStarAuth">使用 GitHub 验证并获取密钥</button>
+            <button v-if="remoteAuth?.has_access_key" type="button" class="secondary-button" :disabled="busy" @click="refreshRemoteAuth(true)">校验密钥</button>
+            <button v-if="remoteAuth?.has_access_key" type="button" class="secondary-button" :disabled="busy" @click="clearRemoteAccessKey">清除密钥</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input v-model="manualAccessKey" class="comm-input" placeholder="或手动粘贴访问密钥（etc46.v1.... / etc46.adm.v1....）" style="flex:1" />
+            <button type="button" class="secondary-button" :disabled="busy || !manualAccessKey.trim()" @click="saveManualAccessKey">保存密钥</button>
+          </div>
+        </div>
 
         <div class="comm-form-row">
           <label style="display:flex;align-items:center;gap:8px;font-weight:500"><input v-model="syncForm.auto_check_on_startup" type="checkbox" />启动工作台时后台静默检查官方更新</label>

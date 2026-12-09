@@ -68,7 +68,12 @@ class SyncService:
         }
 
     def get_transport(self) -> SyncTransport:
-        return build_transport(self.config_store.get_sync_settings(), project_root=self.config_store.project_root)
+        return build_transport(
+            self.config_store.get_sync_settings(),
+            project_root=self.config_store.project_root,
+            client_id=self.config_store.get_client_id(),
+            access_key=self.config_store.get_remote_access_key(),
+        )
 
     def _read_state(self) -> dict[str, Any]:
         if not self.state_path.is_file():

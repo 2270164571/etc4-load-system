@@ -592,3 +592,30 @@ export interface SyncTestResult {
   upstream_exam_count: number
   message: string
 }
+
+export interface RemoteAuthVerifyResult {
+  ok: boolean
+  valid: boolean
+  key_type?: string
+  permanent?: boolean
+  github_login?: string
+  expires_at?: number
+  days_left?: number
+  status?: number
+  message: string
+}
+
+export interface RemoteAuthStatus {
+  has_access_key: boolean
+  access_key_masked: string
+  key_type?: string
+  permanent?: boolean
+  github_login: string
+  expires_at: number
+  days_left: number
+  expired: boolean
+  updated_at: string
+  mode?: string
+  remote_configured?: boolean
+  verified?: RemoteAuthVerifyResult | null
+}

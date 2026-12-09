@@ -687,23 +687,54 @@ class RemoteHttpTransport(SyncTransport):
 
     mode = 'remote_http'
 
-    def __init__(self, release_base_url: str, inbox_api_url: str = '', timeout: int = 20) -> None:
+    def __init__(
+        self,
+        release_base_url: str,
+        inbox_api_url: str = '',
+        timeout: int = 20,
+        *,
+        access_key: str = '',
+        client_id: str = '',
+    ) -> None:
         self.release_base_url = release_base_url.rstrip('/')
         self.inbox_api_url = inbox_api_url.rstrip('/')
         self.timeout = timeout
+        self.access_key = access_key.strip()
+        self.client_id = client_id.strip()
+
+    def _auth_headers(self) -> dict[str, str]:
+        headers: dict[str, str] = {}
+        if self.access_key:
+            headers['Authorization'] = f'Bearer {self.access_key}'
+        if self.client_id:
+            headers['X-Client-Id'] = self.client_id
+        return headers
+
+    @staticmethod
+    def _extract_http_error(exc: HTTPError) -> str:
+        try:
+            raw = exc.read().decode('utf-8', errors='replace')
+            data = json.loads(raw)
+            if isinstance(data, dict) and data.get('error'):
+                return str(data['error'])
+        except Exception:
+            pass
+        if exc.code in (401, 403):
+            return f'远端访问未授权（HTTP {exc.code}），请先完成 GitHub 点赞验证获取访问密钥。'
+        return f'远端发布源返回 HTTP {exc.code}'
 
     def read_release_bytes(self, rel_path: str) -> bytes:
         if not self.release_base_url:
             raise ValueError('尚未配置远端发布源 URL')
         rel = _safe_rel(rel_path)
-        req = Request(f'{self.release_base_url}/{rel}', method='GET')
+        req = Request(f'{self.release_base_url}/{rel}', headers=self._auth_headers(), method='GET')
         try:
             with _http_opener(False).open(req, timeout=self.timeout) as resp:
                 return resp.read()
         except HTTPError as exc:
             if exc.code == 404:
                 raise FileNotFoundError(f'远端文件不存在：{rel}') from None
-            raise ValueError(f'远端发布源返回 HTTP {exc.code}') from None
+            raise ValueError(self._extract_http_error(exc)) from None
         except (URLError, TimeoutError, OSError) as exc:
             raise ValueError(f'无法访问远端发布源：{exc}') from None
 
@@ -716,22 +747,55 @@ class RemoteHttpTransport(SyncTransport):
         if not self.release_base_url:
             raise ValueError('尚未配置远端发布源 URL')
         rel = _safe_rel(rel_path)
-        req = Request(f'{self.release_base_url}/{rel}', method='GET')
+        req = Request(f'{self.release_base_url}/{rel}', headers=self._auth_headers(), method='GET')
         try:
             with _http_opener(False).open(req, timeout=max(self.timeout, 120)) as resp:
                 return _stream_to_atomic_file(resp, dest_path, expected_sha256=expected_sha256)
         except HTTPError as exc:
             if exc.code == 404:
                 raise FileNotFoundError(f'远端文件不存在：{rel}') from None
-            raise ValueError(f'远端发布源返回 HTTP {exc.code}') from None
+            raise ValueError(self._extract_http_error(exc)) from None
         except (URLError, TimeoutError, OSError) as exc:
             raise ValueError(f'无法访问远端发布源：{exc}') from None
+
+    def verify_access_key(self) -> dict[str, Any]:
+        if not self.release_base_url:
+            return {'ok': False, 'valid': False, 'message': '尚未配置远端发布源 URL。'}
+        if not self.access_key:
+            return {'ok': False, 'valid': False, 'message': '尚未获取访问密钥，请先通过 GitHub 验证。'}
+        req = Request(f'{self.release_base_url}/auth/verify', headers=self._auth_headers(), method='GET')
+        try:
+            with _http_opener(False).open(req, timeout=self.timeout) as resp:
+                data = json.loads(resp.read().decode('utf-8'))
+            permanent = bool(data.get('permanent')) or data.get('key_type') == 'admin'
+            login = str(data.get('login') or data.get('label') or '')
+            days_left = int(data.get('days_left') or 0)
+            msg = (
+                f"永久密钥有效（{login or '管理端签发'}，永不过期）。"
+                if permanent
+                else f"密钥有效（GitHub：{login or '已验证'}，剩余 {days_left} 天）。"
+            )
+            return {
+                'ok': bool(data.get('ok')),
+                'valid': bool(data.get('ok')),
+                'key_type': str(data.get('key_type') or ('admin' if permanent else 'star')),
+                'permanent': permanent,
+                'github_login': login,
+                'expires_at': 0 if permanent else int(data.get('exp') or 0),
+                'days_left': 0 if permanent else days_left,
+                'message': msg,
+            }
+        except HTTPError as exc:
+            return {'ok': False, 'valid': False, 'status': exc.code, 'message': self._extract_http_error(exc)}
+        except (URLError, TimeoutError, OSError, ValueError) as exc:
+            return {'ok': False, 'valid': False, 'message': f'密钥校验请求失败：{exc}'}
 
     def _post_json(self, path: str, body: dict[str, Any]) -> dict[str, Any]:
         if not self.inbox_api_url:
             raise ValueError('当前处于纯静态云端拉取模式，尚未配置上行社区中转接口 URL')
         data = json.dumps(body, ensure_ascii=False).encode('utf-8')
-        req = Request(f'{self.inbox_api_url}{path}', data=data, headers={'Content-Type': 'application/json'}, method='POST')
+        headers = {'Content-Type': 'application/json', **self._auth_headers()}
+        req = Request(f'{self.inbox_api_url}{path}', data=data, headers=headers, method='POST')
         with _http_opener(False).open(req, timeout=self.timeout) as resp:
             return json.loads(resp.read().decode('utf-8'))
 
@@ -825,7 +889,13 @@ class RemoteHttpTransport(SyncTransport):
             }
 
 
-def build_transport(settings: dict[str, Any], *, project_root: Path = ROOT) -> SyncTransport:
+def build_transport(
+    settings: dict[str, Any],
+    *,
+    project_root: Path = ROOT,
+    client_id: str = '',
+    access_key: str = '',
+) -> SyncTransport:
     mode = settings.get('mode', 'local_dir')
     timeout = int(settings.get('timeout_seconds', 20))
     rel_dir = resolve_portable_path(settings.get('releases_dir') or DEFAULT_UPSTREAM_RELEASES_REL, base=project_root)
@@ -841,6 +911,8 @@ def build_transport(settings: dict[str, Any], *, project_root: Path = ROOT) -> S
             release_base_url=settings.get('release_base_url') or '',
             inbox_api_url=settings.get('inbox_api_url') or '',
             timeout=timeout,
+            access_key=access_key,
+            client_id=client_id,
         )
     return LocalDirTransport(
         releases_dir=rel_dir,
