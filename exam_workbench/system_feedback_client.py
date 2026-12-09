@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from .config import read_json, write_bytes_atomic, write_json
 from .repository import OverlayRepository
-from .transport import SyncConfigStore, build_transport
+from .transport import SyncConfigStore, build_configured_transport
 
 SYSTEM_MODULES: dict[str, str] = {
     'library': '试卷库',
@@ -288,7 +288,7 @@ class SystemFeedbackClientService:
             }
 
             try:
-                transport = build_transport(self.config_store.get_sync_settings())
+                transport = build_configured_transport(self.config_store)
                 upstream_payload = {
                     k: v
                     for k, v in record.items()
@@ -372,7 +372,7 @@ class SystemFeedbackClientService:
             }
 
             try:
-                transport = build_transport(self.config_store.get_sync_settings())
+                transport = build_configured_transport(self.config_store)
                 upstream_payload = {
                     k: v
                     for k, v in record.items()
@@ -404,7 +404,7 @@ class SystemFeedbackClientService:
                 raise KeyError(f'未找到反馈记录：{item_id}')
             if target.get('delivery_status') == 'delivered':
                 return target
-            transport = build_transport(self.config_store.get_sync_settings())
+            transport = build_configured_transport(self.config_store)
             raw_files = self._load_local_attachment_bytes(target)
             upstream_payload = {
                 k: v
@@ -546,7 +546,7 @@ class SystemFeedbackClientService:
 
     def sync_system_feedback(self) -> dict[str, Any]:
         """Fast sync of system_roadmap, system_changelog, system_feedback_status + flush queued items."""
-        transport = build_transport(self.config_store.get_sync_settings())
+        transport = build_configured_transport(self.config_store)
         synced: list[str] = []
         errors: list[str] = []
         for domain, filename in (

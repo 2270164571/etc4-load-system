@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from exam_workbench.app import create_app
 from exam_workbench.core.config_store import WorkbenchConfigStore
-from exam_workbench.transport import RemoteHttpTransport, build_transport
+from exam_workbench.transport import RemoteHttpTransport, build_configured_transport, build_transport
 
 
 class _FakeResponse:
@@ -90,6 +90,30 @@ class RemoteAuthTestCase(unittest.TestCase):
         headers = {k.lower(): v for k, v in opener.last_request.header_items()}
         self.assertEqual(headers.get('authorization'), 'Bearer etc46.v1.abc.def')
         self.assertEqual(headers.get('x-client-id'), 'wb-test-123')
+
+    def test_remote_inbox_push_sends_auth_headers_and_attachments(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = WorkbenchConfigStore(root / 'config', project_root=root)
+            store.set_remote_access_key('etc46.adm.v1.iv.cipher', github_login='管理员')
+            transport = build_configured_transport(store)
+            self.assertIsInstance(transport, RemoteHttpTransport)
+
+            opener = _FakeOpener(json.dumps({'ok': True, 'id': 'fb-1'}).encode('utf-8'))
+            with patch('exam_workbench.transport._http_opener', return_value=opener):
+                res = transport.push_feedback(
+                    {'id': 'fb-1', 'exam_id': 'cet4-2025-06-1'},
+                    screenshot_bytes=b'pngdata',
+                    screenshot_name='shot.png',
+                )
+            self.assertTrue(res['delivered'])
+            self.assertIsNotNone(opener.last_request)
+            self.assertTrue(opener.last_request.full_url.endswith('/inbox/feedback'))
+            headers = {k.lower(): v for k, v in opener.last_request.header_items()}
+            self.assertEqual(headers.get('authorization'), 'Bearer etc46.adm.v1.iv.cipher')
+            body = json.loads(opener.last_request.data.decode('utf-8'))
+            self.assertEqual(body['screenshot_name'], 'shot.png')
+            self.assertIn('screenshot_b64', body)
 
     def test_remote_auth_api_routes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

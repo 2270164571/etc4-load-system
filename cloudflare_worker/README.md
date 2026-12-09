@@ -69,3 +69,21 @@
    - **查看密钥列表**：`GET /admin/keys`。
    - **手动启用 / 禁用**：`PATCH /admin/keys/{kid}`，Body：`{"enabled": false}`（禁用）或 `{"enabled": true}`（启用）。
    - **永久删除密钥**：`DELETE /admin/keys/{kid}`（删除后该密钥立即失效）。
+
+---
+
+## 五、用户端上行收件箱（Cloudflare D1 + 可选 R2）
+
+用户端提交报错、社区补丁、匿名统计与补充投稿不会写入只读的 `etc46-exam-data`，而是通过 `/inbox/*` 写入隔离的 Cloudflare D1 数据库：
+
+1. 在 Cloudflare 控制台创建 **D1 数据库**（例如 `etc46-inbox-db`），执行 `schema.sql` 建表：
+   ```powershell
+   npx wrangler d1 execute etc46-inbox-db --file=schema.sql --remote
+   ```
+   （也可在 Cloudflare Dashboard 的 D1 Console 直接粘贴 `schema.sql` 执行。）
+2. 在 Worker 的 **Settings → Bindings** 添加 D1 绑定，变量名设为 **`INBOX_DB`**。
+3. （可选，如需接收超过 1.5 MB 的投稿 PDF/音频）创建 **R2 Bucket**（例如 `etc46-inbox-files`），绑定变量名设为 **`INBOX_BUCKET`**。
+4. 管理端拉取收件箱（请求头需携带 `X-Admin-Secret: <ADMIN_API_SECRET>`）：
+   - `GET /admin/inbox?limit=100`：拉取未处理的上行记录
+   - `POST /admin/inbox/ack`：标记已拉取（`{"ids": [1, 2, 3]}`）
+   - `GET /admin/inbox/files/{file_key}`：下载附件或投稿文件

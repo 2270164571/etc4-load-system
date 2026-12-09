@@ -7,7 +7,7 @@ from typing import Any
 
 from .answer_materials import materials as build_answer_materials
 from .config import read_json, write_json
-from .transport import build_transport
+from .transport import build_configured_transport
 from .exam_parts import (
     ANSWER_UNIT_TO_PART,
     MEDIA_TYPE_LABELS,
@@ -625,7 +625,7 @@ class CommunityPatchConsumer:
             if target.get('status') == 'merged':
                 raise ValueError('该补丁已并入官方版本，无法撤回')
             client_id = self.sync_service.config_store.get_client_id()
-            transport = build_transport(self.sync_service.config_store.get_sync_settings())
+            transport = build_configured_transport(self.sync_service.config_store)
             transport.withdraw_patch(pid, client_id)
             remaining = [r for r in self._read_uploaded() if str(r.get('patch_id') or r.get('id')) != pid]
             self._write_uploaded(remaining)

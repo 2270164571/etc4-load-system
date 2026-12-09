@@ -14,3 +14,14 @@ TOKEN_TTL_DAYS = "30"
 # [[kv_namespaces]]
 # binding = "ADMIN_KEYS"
 # id = "<你的KV_NAMESPACE_ID>"
+
+# 用户端上行收件箱（Cloudflare D1 数据库，创建后取消注释并填入 database_id）
+# [[d1_databases]]
+# binding = "INBOX_DB"
+# database_name = "etc46-inbox-db"
+# database_id = "<你的D1_DATABASE_ID>"
+
+# 可选：大于 1.5 MB 的投稿 PDF/音频存储（Cloudflare R2）
+# [[r2_buckets]]
+# binding = "INBOX_BUCKET"
+# bucket_name = "etc46-inbox-files"

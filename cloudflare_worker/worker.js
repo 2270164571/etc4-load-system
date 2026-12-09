@@ -35,6 +35,12 @@ export default {
       if (path === '/admin/keys' || path.startsWith('/admin/keys/')) {
         return handleAdminKeys(request, path, env);
       }
+      if (path === '/admin/inbox' || path.startsWith('/admin/inbox/')) {
+        return handleAdminInbox(request, url, path, env);
+      }
+      if (path.startsWith('/inbox/') && request.method === 'POST') {
+        return handleInboxPost(request, path, env);
+      }
 
       if (request.method === 'GET' || request.method === 'HEAD') {
         return handleDataProxy(request, url, env);
@@ -561,4 +567,260 @@ async function handleDataProxy(request, url, env) {
   headers.set('Cache-Control', 'private, max-age=300');
 
   return new Response(upstream.body, { status: 200, headers });
+}
+
+function b64SizeBytes(b64) {
+  if (!b64) return 0;
+  const len = b64.length;
+  const pad = b64.endsWith('==') ? 2 : b64.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor((len * 3) / 4) - pad);
+}
+
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  return bytes;
+}
+
+async function saveInboxFile(env, prefix, filename, b64Data) {
+  if (!b64Data) return '';
+  const size = b64SizeBytes(b64Data);
+  const safeName = String(filename || 'attachment.bin').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 80);
+  const fileKey = `${prefix}/${Date.now()}-${toB64Url(crypto.getRandomValues(new Uint8Array(4)))}-${safeName}`;
+
+  if (env.INBOX_BUCKET) {
+    await env.INBOX_BUCKET.put(fileKey, base64ToBytes(b64Data), {
+      customMetadata: { filename: safeName },
+    });
+    return `r2:${fileKey}`;
+  }
+
+  if (size > 1500 * 1024) {
+    throw new Error('附件超过 1.5 MB，当前网关尚未绑定 R2 大文件存储，请压缩后重试或联系管理员。');
+  }
+  await env.INBOX_DB.prepare(
+    'INSERT INTO inbox_files (file_key, filename, content_base64, size_bytes, created_at) VALUES (?, ?, ?, ?, ?)'
+  )
+    .bind(fileKey, safeName, b64Data, size, Math.floor(Date.now() / 1000))
+    .run();
+  return `d1:${fileKey}`;
+}
+
+async function insertInboxEvent(env, { category, itemId, action, clientId, login, payload, fileKey = '' }) {
+  const now = Math.floor(Date.now() / 1000);
+  const res = await env.INBOX_DB.prepare(
+    'INSERT INTO inbox_events (category, item_id, action, client_id, github_login, payload_json, file_key, pulled, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)'
+  )
+    .bind(category, itemId, action, clientId, login || '', JSON.stringify(payload), fileKey, now)
+    .run();
+  return res.meta?.last_row_id || 0;
+}
+
+async function handleInboxPost(request, path, env) {
+  const authRes = await verifyRequestAuth(request, env);
+  if (!authRes.ok) {
+    return jsonResponse({ ok: false, error: authRes.error }, authRes.status);
+  }
+  if (!env.INBOX_DB) {
+    return jsonResponse({ ok: false, error: '服务端尚未绑定 INBOX_DB (Cloudflare D1) 数据库。' }, 500);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: '请求体必须为 JSON' }, 400);
+  }
+  if (!body || typeof body !== 'object') {
+    return jsonResponse({ ok: false, error: '请求体不能为空' }, 400);
+  }
+
+  const clientId = (request.headers.get('X-Client-Id') || authRes.cid || '').trim();
+  const login = authRes.login || '';
+  const subPath = path.slice('/inbox'.length);
+
+  if (subPath === '/feedback') {
+    const clean = { ...body };
+    const ssB64 = typeof clean.screenshot_b64 === 'string' ? clean.screenshot_b64 : '';
+    const ssName = typeof clean.screenshot_name === 'string' ? clean.screenshot_name : 'screenshot.png';
+    delete clean.screenshot_b64;
+    const fileKey = ssB64 ? await saveInboxFile(env, 'feedback', ssName, ssB64) : '';
+    const itemId = String(clean.id || `fb-${Date.now()}`);
+    await insertInboxEvent(env, {
+      category: 'feedback',
+      itemId,
+      action: 'create',
+      clientId,
+      login,
+      payload: clean,
+      fileKey,
+    });
+    return jsonResponse({ ok: true, id: itemId, file_key: fileKey }, 201);
+  }
+
+  const fbAction = subPath.match(/^\/feedback\/([^/]+)\/(upvote|withdraw)$/);
+  if (fbAction) {
+    const itemId = decodeURIComponent(fbAction[1]);
+    const action = fbAction[2];
+    await insertInboxEvent(env, { category: 'feedback', itemId, action, clientId, login, payload: body });
+    return jsonResponse({ ok: true, id: itemId, action });
+  }
+
+  if (subPath === '/submissions') {
+    const clean = { ...body };
+    const fileB64 = typeof clean.file_b64 === 'string' ? clean.file_b64 : '';
+    const filename = typeof clean.filename === 'string' ? clean.filename : 'submission.bin';
+    delete clean.file_b64;
+    const fileKey = fileB64 ? await saveInboxFile(env, 'submissions', filename, fileB64) : '';
+    const itemId = String(clean.id || `sub-${Date.now()}`);
+    await insertInboxEvent(env, {
+      category: 'submission',
+      itemId,
+      action: 'create',
+      clientId,
+      login,
+      payload: clean,
+      fileKey,
+    });
+    return jsonResponse({ ok: true, id: itemId, file_key: fileKey }, 201);
+  }
+
+  const subWithdraw = subPath.match(/^\/submissions\/([^/]+)\/withdraw$/);
+  if (subWithdraw) {
+    const itemId = decodeURIComponent(subWithdraw[1]);
+    await insertInboxEvent(env, { category: 'submission', itemId, action: 'withdraw', clientId, login, payload: body });
+    return jsonResponse({ ok: true, id: itemId, action: 'withdraw' });
+  }
+
+  if (subPath === '/patches') {
+    const itemId = String(body.patch_id || body.id || `patch-${Date.now()}`);
+    await insertInboxEvent(env, { category: 'patch', itemId, action: 'create', clientId, login, payload: body });
+    return jsonResponse({ ok: true, patch_id: itemId }, 201);
+  }
+
+  const patchWithdraw = subPath.match(/^\/patches\/([^/]+)\/withdraw$/);
+  if (patchWithdraw) {
+    const itemId = decodeURIComponent(patchWithdraw[1]);
+    await insertInboxEvent(env, { category: 'patch', itemId, action: 'withdraw', clientId, login, payload: body });
+    return jsonResponse({ ok: true, patch_id: itemId, action: 'withdraw' });
+  }
+
+  if (subPath === '/analytics/events/batch') {
+    const events = Array.isArray(body.events) ? body.events : [];
+    const itemId = `ana-${Date.now()}`;
+    await insertInboxEvent(env, {
+      category: 'analytics',
+      itemId,
+      action: 'batch',
+      clientId,
+      login,
+      payload: { events },
+    });
+    return jsonResponse({ ok: true, count: events.length });
+  }
+
+  if (subPath === '/system-feedback/bugs' || subPath === '/system-feedback/suggestions') {
+    const category = subPath.endsWith('/bugs') ? 'system_bug' : 'system_suggestion';
+    const clean = { ...body };
+    const atts = Array.isArray(clean.attachments_b64) ? clean.attachments_b64 : [];
+    delete clean.attachments_b64;
+    const fileKeys = [];
+    for (const item of atts.slice(0, 5)) {
+      if (item && typeof item.data_b64 === 'string') {
+        const fk = await saveInboxFile(env, category, item.filename || 'attachment.bin', item.data_b64);
+        if (fk) fileKeys.push(fk);
+      }
+    }
+    const itemId = String(clean.id || `${category}-${Date.now()}`);
+    await insertInboxEvent(env, {
+      category,
+      itemId,
+      action: 'create',
+      clientId,
+      login,
+      payload: clean,
+      fileKey: fileKeys.join(','),
+    });
+    return jsonResponse({ ok: true, id: itemId, file_keys: fileKeys }, 201);
+  }
+
+  return jsonResponse({ ok: false, error: `未知的上行接口路径：${subPath}` }, 404);
+}
+
+async function handleAdminInbox(request, url, path, env) {
+  const adminSecret = String(env.ADMIN_API_SECRET || '').trim();
+  if (!adminSecret) {
+    return jsonResponse({ ok: false, error: '服务端未配置 ADMIN_API_SECRET' }, 500);
+  }
+  const supplied = (request.headers.get('X-Admin-Secret') || '').trim();
+  if (!constantTimeEqual(supplied, adminSecret)) {
+    return jsonResponse({ ok: false, error: '管理员口令错误（X-Admin-Secret）' }, 401);
+  }
+  if (!env.INBOX_DB) {
+    return jsonResponse({ ok: false, error: '服务端尚未绑定 INBOX_DB 数据库' }, 500);
+  }
+
+  if (path === '/admin/inbox' && request.method === 'GET') {
+    const includePulled = url.searchParams.get('include_pulled') === '1';
+    const limit = Math.max(1, Math.min(200, Number(url.searchParams.get('limit') || 100)));
+    const sinceId = Math.max(0, Number(url.searchParams.get('since_id') || 0));
+    const sql = includePulled
+      ? 'SELECT * FROM inbox_events WHERE id > ? ORDER BY id ASC LIMIT ?'
+      : 'SELECT * FROM inbox_events WHERE pulled = 0 AND id > ? ORDER BY id ASC LIMIT ?';
+    const rows = await env.INBOX_DB.prepare(sql).bind(sinceId, limit).all();
+    const items = (rows.results || []).map((r) => ({
+      ...r,
+      payload: (() => {
+        try {
+          return JSON.parse(r.payload_json);
+        } catch {
+          return {};
+        }
+      })(),
+    }));
+    return jsonResponse({ ok: true, items });
+  }
+
+  if (path === '/admin/inbox/ack' && request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const ids = Array.isArray(body.ids) ? body.ids.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n > 0) : [];
+    if (!ids.length) {
+      return jsonResponse({ ok: true, updated: 0 });
+    }
+    const placeholders = ids.map(() => '?').join(',');
+    await env.INBOX_DB.prepare(`UPDATE inbox_events SET pulled = 1 WHERE id IN (${placeholders})`)
+      .bind(...ids)
+      .run();
+    return jsonResponse({ ok: true, updated: ids.length });
+  }
+
+  if (path.startsWith('/admin/inbox/files/') && request.method === 'GET') {
+    const rawKey = decodeURIComponent(path.slice('/admin/inbox/files/'.length));
+    if (rawKey.startsWith('r2:')) {
+      if (!env.INBOX_BUCKET) return jsonResponse({ ok: false, error: '未绑定 R2 存储桶' }, 500);
+      const obj = await env.INBOX_BUCKET.get(rawKey.slice(3));
+      if (!obj) return jsonResponse({ ok: false, error: '文件不存在' }, 404);
+      return new Response(obj.body, {
+        status: 200,
+        headers: { 'Content-Type': 'application/octet-stream' },
+      });
+    }
+    const fileKey = rawKey.startsWith('d1:') ? rawKey.slice(3) : rawKey;
+    const row = await env.INBOX_DB.prepare('SELECT filename, content_base64 FROM inbox_files WHERE file_key = ?')
+      .bind(fileKey)
+      .first();
+    if (!row) return jsonResponse({ ok: false, error: '文件不存在' }, 404);
+    return new Response(base64ToBytes(row.content_base64), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        'Content-Disposition': `attachment; filename="${encodeURIComponent(row.filename)}"`,
+      },
+    });
+  }
+
+  return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
 }

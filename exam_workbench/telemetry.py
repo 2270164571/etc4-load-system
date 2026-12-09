@@ -9,7 +9,7 @@ from threading import RLock
 from typing import Any
 from uuid import uuid4
 
-from .transport import SyncConfigStore, build_transport
+from .transport import SyncConfigStore, build_configured_transport
 
 ALLOWED_EVENT_TYPES = {
     'heartbeat',
@@ -104,7 +104,7 @@ class TelemetryService:
                 self.pending_path.write_text('', encoding='utf-8')
                 return 0
             try:
-                transport = build_transport(self.config_store.get_sync_settings())
+                transport = build_configured_transport(self.config_store)
                 sent = transport.push_analytics_events(events)
                 if sent > 0:
                     self.pending_path.write_text('', encoding='utf-8')

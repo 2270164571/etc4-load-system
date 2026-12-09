@@ -796,11 +796,21 @@ class RemoteHttpTransport(SyncTransport):
         data = json.dumps(body, ensure_ascii=False).encode('utf-8')
         headers = {'Content-Type': 'application/json', **self._auth_headers()}
         req = Request(f'{self.inbox_api_url}{path}', data=data, headers=headers, method='POST')
-        with _http_opener(False).open(req, timeout=self.timeout) as resp:
-            return json.loads(resp.read().decode('utf-8'))
+        try:
+            with _http_opener(False).open(req, timeout=self.timeout) as resp:
+                return json.loads(resp.read().decode('utf-8'))
+        except HTTPError as exc:
+            raise ValueError(self._extract_http_error(exc)) from None
+        except (URLError, TimeoutError, OSError) as exc:
+            raise ValueError(f'无法连接上行中转接口：{exc}') from None
 
     def push_feedback(self, record: dict[str, Any], screenshot_bytes: bytes | None = None, screenshot_name: str | None = None) -> dict[str, Any]:
-        res = self._post_json('/feedback', record)
+        payload = dict(record)
+        if screenshot_bytes:
+            import base64
+            payload['screenshot_b64'] = base64.b64encode(screenshot_bytes).decode('ascii')
+            payload['screenshot_name'] = Path(screenshot_name or 'screenshot.png').name
+        res = self._post_json('/feedback', payload)
         return {'delivered': True, 'channel': 'remote_http', 'id': res.get('id') or record['id']}
 
     def push_feedback_upvote(self, ticket_id: str, client_id: str) -> dict[str, Any]:
@@ -842,7 +852,15 @@ class RemoteHttpTransport(SyncTransport):
         record: dict[str, Any],
         attachments: list[tuple[str, bytes]] | None = None,
     ) -> dict[str, Any]:
-        res = self._post_json('/system-feedback/bugs', record)
+        payload = dict(record)
+        if attachments:
+            import base64
+            payload['attachments_b64'] = [
+                {'filename': Path(name).name, 'data_b64': base64.b64encode(raw).decode('ascii')}
+                for name, raw in attachments[:5]
+                if raw
+            ]
+        res = self._post_json('/system-feedback/bugs', payload)
         return {'delivered': True, 'channel': 'remote_http', 'id': res.get('id') or record['id']}
 
     def push_system_suggestion(
@@ -850,7 +868,15 @@ class RemoteHttpTransport(SyncTransport):
         record: dict[str, Any],
         attachments: list[tuple[str, bytes]] | None = None,
     ) -> dict[str, Any]:
-        res = self._post_json('/system-feedback/suggestions', record)
+        payload = dict(record)
+        if attachments:
+            import base64
+            payload['attachments_b64'] = [
+                {'filename': Path(name).name, 'data_b64': base64.b64encode(raw).decode('ascii')}
+                for name, raw in attachments[:5]
+                if raw
+            ]
+        res = self._post_json('/system-feedback/suggestions', payload)
         return {'delivered': True, 'channel': 'remote_http', 'id': res.get('id') or record['id']}
 
     def test_connection(self) -> dict[str, Any]:
@@ -918,4 +944,14 @@ def build_transport(
         releases_dir=rel_dir,
         inbox_dir=inb_dir,
         project_root=project_root,
+    )
+
+
+def build_configured_transport(config_store: SyncConfigStore) -> SyncTransport:
+    """Build a SyncTransport with client_id and remote access key from a WorkbenchConfigStore."""
+    return build_transport(
+        config_store.get_sync_settings(),
+        project_root=config_store.project_root,
+        client_id=config_store.get_client_id(),
+        access_key=config_store.get_remote_access_key(),
     )

@@ -30,7 +30,7 @@ from .exam_parts import (
 from .media_store import OFFICIAL_MEDIA_TYPES, MediaStore
 from .preview import layout_blocks
 from .repository import DOMAIN_FILES, OverlayRepository
-from .transport import SyncConfigStore, SyncTransport, build_transport
+from .transport import SyncConfigStore, SyncTransport, build_configured_transport
 
 logger = logging.getLogger(__name__)
 
@@ -68,12 +68,7 @@ class SyncService:
         }
 
     def get_transport(self) -> SyncTransport:
-        return build_transport(
-            self.config_store.get_sync_settings(),
-            project_root=self.config_store.project_root,
-            client_id=self.config_store.get_client_id(),
-            access_key=self.config_store.get_remote_access_key(),
-        )
+        return build_configured_transport(self.config_store)
 
     def _read_state(self) -> dict[str, Any]:
         if not self.state_path.is_file():

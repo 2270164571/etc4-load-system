@@ -30,7 +30,7 @@ from .local_override import LocalOverrideService
 from .media_store import MediaStore
 from .quality import part_quality
 from .repository import OverlayRepository
-from .transport import SyncConfigStore, build_transport
+from .transport import SyncConfigStore, build_configured_transport
 
 # Strictly aligned with admin_platform/backend/services/submissions.py
 SUBMISSION_TYPES: dict[str, dict[str, Any]] = {
@@ -480,7 +480,7 @@ class SubmissionClientService:
             'updated_at': now,
         }
 
-        transport = build_transport(self.config_store.get_sync_settings())
+        transport = build_configured_transport(self.config_store)
         delivery = transport.push_submission(record, clean_bytes, filename)
 
         local_entry = {
@@ -532,7 +532,7 @@ class SubmissionClientService:
             if str(target.get('status') or 'pending') != 'pending':
                 raise ValueError('仅待审核状态的投稿支持撤回，审核完毕后不可撤回')
             client_id = self.config_store.get_client_id()
-            transport = build_transport(self.config_store.get_sync_settings())
+            transport = build_configured_transport(self.config_store)
             transport.withdraw_submission(sid, client_id)
             remaining = [entry for entry in self._read_mine() if str(entry.get('id')) != sid]
             self._write_mine(remaining)
@@ -637,7 +637,7 @@ class SubmissionClientService:
         base_rev = int(eff['official_revision'] or 0)
         base_ver = str(eff.get('official_version') or '').strip() or (f'v{base_rev}' if base_rev else '')
         client_id = str(contributor or '').strip() or self.config_store.get_client_id()
-        transport = build_transport(self.config_store.get_sync_settings())
+        transport = build_configured_transport(self.config_store)
         fp_map = self._existing_fingerprint_map()
         published: list[dict[str, Any]] = []
         now = _utc_now()

@@ -11,7 +11,7 @@ from uuid import uuid4
 from .config import read_json, write_bytes_atomic, write_json
 from .exam_parts import PART_LABELS, deep_desensitize
 from .repository import OverlayRepository
-from .transport import SyncConfigStore, build_transport
+from .transport import SyncConfigStore, build_configured_transport
 
 # Strictly aligned with admin_platform/backend/services/feedback.py
 META_FIELD_LABELS: dict[str, str] = {
@@ -218,7 +218,7 @@ class FeedbackClientService:
             upvotes = self._read_upvotes()
             if tid in upvotes:
                 return {'ticket_id': tid, 'upvoted': True, 'duplicate': True, 'message': '您已附议过该报错'}
-            transport = build_transport(self.config_store.get_sync_settings())
+            transport = build_configured_transport(self.config_store)
             transport.push_feedback_upvote(tid, client_id)
             upvotes[tid] = _utc_now()
             write_json(self.upvotes_path, upvotes)
@@ -367,7 +367,7 @@ class FeedbackClientService:
             if str(target.get('status') or 'pending') != 'pending':
                 raise ValueError('仅待处理状态的报错工单支持撤回')
             client_id = self.config_store.get_client_id()
-            transport = build_transport(self.config_store.get_sync_settings())
+            transport = build_configured_transport(self.config_store)
             transport.withdraw_feedback(tid, client_id)
             remaining = [entry for entry in self._read_mine() if str(entry.get('id')) != tid]
             self._write_mine(remaining)

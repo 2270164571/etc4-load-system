@@ -57,7 +57,7 @@ class WorkbenchConfigStore:
             'inbox_dir': DEFAULT_UPSTREAM_INBOX_REL,
             'admin_base_url': 'http://127.0.0.1:8766',
             'release_base_url': 'https://api.2270164.xyz',
-            'inbox_api_url': '',
+            'inbox_api_url': 'https://api.2270164.xyz/inbox',
             'auto_check_on_startup': True,
             'telemetry_enabled': True,
             'timeout_seconds': 20,
