@@ -10,10 +10,10 @@
 .community-page.is-diff-focused {
   overflow: hidden;
 }
-.community-page.is-diff-focused > :not(.is-local-changes-card) {
+.community-page.is-diff-focused > :not(.is-focused-change-section) {
   display: none;
 }
-.community-page.is-diff-focused > .is-local-changes-card {
+.community-page.is-diff-focused > .is-focused-change-section {
   flex: 1;
   min-height: 0;
   display: flex;

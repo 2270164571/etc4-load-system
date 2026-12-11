@@ -64,6 +64,8 @@ export interface LocalChangeSummary {
 
 export interface PullUpdatedDetail {
   exam_id: string
+  exam_uid?: string | null
+  replaced?: boolean
   title: string
   from_version?: string
   to_version?: string
@@ -126,16 +128,28 @@ export interface SyncCheckResult {
   upstream_note: string
   added_count: number
   modified_count: number
+  replaced_count?: number
   deleted_count: number
   media_pending_count?: number
   media_pending_bytes?: number
   media_added_count?: number
   media_updated_count?: number
   media_removed_count?: number
+  media_pending_by_type?: Record<
+    'exam_pdf' | 'answer_pdf' | 'audio',
+    {
+      pending_count: number
+      pending_bytes: number
+      added_count: number
+      updated_count: number
+      removed_count: number
+    }
+  >
   media_changed_exam_ids?: string[]
   domains_changed: string[]
   added: {
     exam_id: string
+    exam_uid?: string | null
     title: string
     revision: number
     version?: string
@@ -150,6 +164,10 @@ export interface SyncCheckResult {
   }[]
   modified: {
     exam_id: string
+    exam_uid?: string | null
+    local_exam_uid?: string | null
+    upstream_exam_uid?: string | null
+    replaced?: boolean
     title: string
     local_revision: number
     upstream_revision: number
@@ -172,9 +190,25 @@ export interface SyncCheckResult {
     will_part_conflict?: boolean
     will_answer_conflict?: boolean
     will_conflict: boolean
+    has_body_change?: boolean
+    diffs_loaded?: boolean
+    patch_rel_path?: string
   }[]
   deleted: { exam_id: string; title: string; local_revision: number; local_version?: string; local_modified: boolean }[]
   checked_at: string
+}
+
+export interface SyncCheckExamDiff {
+  exam_id: string
+  replaced?: boolean
+  changed_parts: string[]
+  changed_part_labels: string[]
+  part_diffs: CompactPartDiff[]
+  changed_answer_units: string[]
+  changed_answer_labels: string[]
+  answer_changelog: string
+  answer_diffs: CompactAnswerDiff[]
+  diffs_loaded: boolean
 }
 
 export interface SyncPullResult {
@@ -184,6 +218,7 @@ export interface SyncPullResult {
   partial: boolean
   added: string[]
   updated: string[]
+  replaced?: string[]
   aligned?: string[]
   auto_merged: string[]
   auto_absorbed: string[]
@@ -204,6 +239,7 @@ export interface SyncPullResult {
   counts: {
     added: number
     updated: number
+    replaced?: number
     aligned?: number
     auto_merged: number
     auto_absorbed: number
@@ -222,6 +258,7 @@ export interface SyncPullResult {
 export interface ConflictSummary {
   exam_id: string
   title: string
+  replaced_official_exam?: boolean
   base_revision: number
   base_version?: string
   official_revision: number
@@ -581,6 +618,7 @@ export interface SyncSettings {
   telemetry_enabled: boolean
   timeout_seconds: number
   client_id: string
+  local_sync_available?: boolean
 }
 
 export interface SyncTestResult {
@@ -618,4 +656,20 @@ export interface RemoteAuthStatus {
   mode?: string
   remote_configured?: boolean
   verified?: RemoteAuthVerifyResult | null
+}
+
+export interface PdfModelEngineStatus {
+  available: boolean
+  version: string
+  message: string
+}
+
+export interface PdfModelsStatus {
+  config: {
+    python_executable: string
+  }
+  resolved_python: string
+  rapidocr: PdfModelEngineStatus
+  marker: PdfModelEngineStatus
+  mineru: PdfModelEngineStatus
 }

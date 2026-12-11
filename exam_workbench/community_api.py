@@ -18,6 +18,8 @@ from .media_store import MediaStore
 
 class SyncPullRequest(BaseModel):
     exam_ids: list[str] | None = None
+    include_exam_data: bool = True
+    media_types: list[Literal['exam_pdf', 'answer_pdf', 'audio']] | None = None
 
 
 class ConflictResolveRequest(BaseModel):
@@ -106,6 +108,10 @@ class SyncSettingsRequest(BaseModel):
 class RemoteAuthKeyRequest(BaseModel):
     access_key: str = ''
     clear: bool = False
+
+
+class PdfModelsConfigRequest(BaseModel):
+    python_executable: str | None = None
 
 
 class TelemetryEventRequest(BaseModel):
@@ -198,10 +204,23 @@ def install_community_apis(
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
+    @router.get('/sync/check/{key}/diff')
+    def sync_check_exam_diff(key: str):
+        try:
+            return sync_service.get_check_exam_diff(key)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
     @router.post('/sync/pull')
     def sync_pull(body: SyncPullRequest | None = None):
         try:
-            return sync_service.pull_update(exam_ids=body.exam_ids if body else None)
+            return sync_service.pull_update(
+                exam_ids=body.exam_ids if body else None,
+                include_exam_data=body.include_exam_data if body else True,
+                media_types=list(body.media_types) if (body and body.media_types is not None) else None,
+            )
         except FileNotFoundError as exc:
             raise HTTPException(404, str(exc)) from exc
         except ValueError as exc:
@@ -592,19 +611,45 @@ def install_community_apis(
         return {
             **config_store.get_sync_settings(),
             'client_id': config_store.get_client_id(),
+            'local_sync_available': config_store.is_local_sync_available(),
         }
 
     @router.put('/settings/sync')
     def update_sync_settings(body: SyncSettingsRequest):
+        if body.mode in ('local_dir', 'local_http') and not config_store.is_local_sync_available():
+            raise HTTPException(403, '当前环境未检测到本地管理端，仅支持云端开源分发模式（remote_http）。')
         try:
             saved = config_store.save_sync_settings(body.model_dump(exclude_none=True))
-            return {**saved, 'client_id': config_store.get_client_id()}
+            return {
+                **saved,
+                'client_id': config_store.get_client_id(),
+                'local_sync_available': config_store.is_local_sync_available(),
+            }
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
     @router.post('/settings/sync/test')
     def test_sync_settings():
         return sync_service.get_transport().test_connection()
+
+    @router.get('/settings/pdf-models')
+    def get_pdf_models():
+        from .pdf_models import get_pdf_models_status
+        return get_pdf_models_status(config_store)
+
+    @router.put('/settings/pdf-models')
+    def update_pdf_models(body: PdfModelsConfigRequest):
+        from .pdf_models import get_pdf_models_status, write_pdf_models_config
+        try:
+            write_pdf_models_config(config_store, body.model_dump(exclude_none=True))
+            return get_pdf_models_status(config_store)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @router.post('/settings/pdf-models/detect')
+    def detect_pdf_models():
+        from .pdf_models import get_pdf_models_status
+        return get_pdf_models_status(config_store)
 
     @router.get('/settings/sync/auth/status')
     def get_remote_auth_status(verify: bool = Query(default=False)):
@@ -672,22 +717,30 @@ def install_community_apis(
         key: str = Query(default=''),
         login: str = Query(default=''),
         expires_at: int = Query(default=0),
+        permanent: int = Query(default=0),
     ):
         if not key.strip():
             return HTMLResponse(
                 '<h3>未收到有效的访问密钥，请返回工作台重试。</h3>',
                 status_code=400,
             )
+        is_permanent = bool(permanent) or int(expires_at or 0) <= 0
         try:
             info = config_store.set_remote_access_key(
                 key,
                 github_login=login,
-                expires_at=expires_at,
+                expires_at=0 if is_permanent else expires_at,
+                key_type='star',
+                permanent=is_permanent,
             )
         except ValueError as exc:
             return HTMLResponse(f'<h3>密钥保存失败：{html.escape(str(exc))}</h3>', status_code=400)
         safe_login = html.escape(info.get('github_login') or 'GitHub 用户')
-        days_left = int(info.get('days_left') or 30)
+        if info.get('permanent'):
+            desc = f'欢迎 <strong>{safe_login}</strong>！你的专属设备访问密钥（永久有效）已保存到本地工作台。'
+        else:
+            days_left = int(info.get('days_left') or 30)
+            desc = f'欢迎 <strong>{safe_login}</strong>！你的专属设备密钥已保存到本地工作台（剩余 {days_left} 天）。'
         return HTMLResponse(
             f"""<!doctype html>
 <html lang="zh-CN">
@@ -697,7 +750,7 @@ def install_community_apis(
 <body>
   <div class="card">
     <h2>验证成功，密钥已自动保存</h2>
-    <p>欢迎 <strong>{safe_login}</strong>！你的 30 天专属设备密钥已保存到本地工作台（剩余 {days_left} 天）。</p>
+    <p>{desc}</p>
     <p>现在可以关闭此页面并返回工作台使用云端题库。</p>
   </div>
   <script>try{{if(window.opener){{window.opener.postMessage({{type:'etc46-auth-ok'}},'*');}}}}catch(e){{}}</script>

@@ -2,6 +2,7 @@
 import { computed, onActivated, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Icon from '../../../components/Icon.vue'
+import { showError, showInfo, showSuccess, showWarn } from '../../../composables/useFeedbackPopup'
 import {
   fetchMySystemFeedback,
   fetchPublicChangelog,
@@ -31,15 +32,7 @@ const impSubView = ref<ImpSubView>('history')
 const taxonomy = ref<SystemFeedbackTaxonomy | null>(null)
 const busy = ref(false)
 const syncing = ref(false)
-const banner = ref<{ kind: 'ok' | 'err'; text: string } | null>(null)
 const lightboxUrl = ref<string | null>(null)
-
-function showBanner(kind: 'ok' | 'err', text: string) {
-  banner.value = { kind, text }
-  window.setTimeout(() => {
-    if (banner.value?.text === text) banner.value = null
-  }, 4500)
-}
 
 function formatTime(iso?: string | null): string {
   if (!iso) return '—'
@@ -225,15 +218,15 @@ function addImages(which: 'bug' | 'suggestion', incoming: FileList | File[], max
   const allowed = ['image/png', 'image/jpeg', 'image/webp']
   for (const f of Array.from(incoming)) {
     if (target.value.length >= maxCount) {
-      showBanner('err', `最多上传 ${maxCount} 张图片（PNG/JPG/WEBP，单张 ≤ 5MB）`)
+      void showWarn('图片数量超出限制', `最多上传 ${maxCount} 张图片（PNG/JPG/WEBP，单张 ≤ 5MB）`)
       break
     }
     if (!allowed.includes(f.type) && !/\.(png|jpe?g|webp)$/i.test(f.name)) {
-      showBanner('err', `不支持的文件格式：${f.name}，仅支持 PNG/JPG/WEBP`)
+      void showWarn('不支持的文件格式', `不支持的文件格式：${f.name}，仅支持 PNG/JPG/WEBP`)
       continue
     }
     if (f.size > 5 * 1024 * 1024) {
-      showBanner('err', `图片 ${f.name} 超过 5MB 大小限制`)
+      void showWarn('图片大小超出限制', `图片 ${f.name} 超过 5MB 大小限制`)
       continue
     }
     target.value.push({ file: f, previewUrl: URL.createObjectURL(f) })
@@ -308,9 +301,9 @@ async function handleSyncNow() {
     const parts: string[] = []
     if (res.synced_domains.length) parts.push(`已更新 ${res.synced_domains.length} 项官方快照`)
     if (res.retried_queued > 0) parts.push(`已补发 ${res.retried_queued} 条离线暂存反馈`)
-    showBanner('ok', parts.length ? `同步完成：${parts.join('，')}。` : '同步完成，当前已是最新状态。')
+    void showSuccess('同步完成', parts.length ? `${parts.join('，')}。` : '当前已是最新状态。')
   } catch (err) {
-    showBanner('err', err instanceof Error ? err.message : '同步失败，请检查同步源配置')
+    void showError('同步失败', err instanceof Error ? err.message : '同步失败，请检查同步源配置')
   } finally {
     syncing.value = false
   }
@@ -355,7 +348,7 @@ onMounted(async () => {
     taxonomy.value = await fetchSystemFeedbackTaxonomy()
     await refreshAll()
   } catch (err) {
-    showBanner('err', err instanceof Error ? err.message : '加载系统反馈中心失败')
+    void showError('加载系统反馈中心失败', err instanceof Error ? err.message : '加载系统反馈中心失败')
   }
 })
 
@@ -367,11 +360,11 @@ onActivated(() => {
 // --- Submit Actions ---
 async function handleSubmitBug() {
   if (bugForm.title.trim().length < 5) {
-    showBanner('err', '请填写 5-80 字的 Bug 标题')
+    void showWarn('请完善 Bug 标题', '请填写 5-80 字的 Bug 标题')
     return
   }
   if (bugForm.description.trim().length < 10) {
-    showBanner('err', '请至少输入 10 字描述问题与复现步骤')
+    void showWarn('请完善问题描述', '请至少输入 10 字描述问题与复现步骤')
     return
   }
   busy.value = true
@@ -393,14 +386,19 @@ async function handleSubmitBug() {
     await loadMine()
     bugSubView.value = 'mine'
     selectedBugMineId.value = created.id
-    showBanner(
-      'ok',
-      created.delivery_status === 'delivered'
-        ? `系统 Bug 报告已提交（${created.id}），可在「我的反馈」追踪修复进度。`
-        : '当前处于离线状态，报告已暂存本地，恢复同步后将自动发送。',
-    )
+    if (created.delivery_status === 'delivered') {
+      void showSuccess(
+        '系统 Bug 报告已提交',
+        `系统 Bug 报告已提交（${created.id}），可在「我的反馈」追踪修复进度。`,
+      )
+    } else {
+      void showInfo(
+        '已暂存本地等待同步',
+        '当前处于离线状态，报告已暂存本地，恢复同步后将自动发送。',
+      )
+    }
   } catch (err) {
-    showBanner('err', err instanceof Error ? err.message : '提交失败')
+    void showError('提交 Bug 报告失败', err instanceof Error ? err.message : '提交失败')
   } finally {
     busy.value = false
   }
@@ -408,11 +406,11 @@ async function handleSubmitBug() {
 
 async function handleSubmitSuggestion() {
   if (sugForm.title.trim().length < 5) {
-    showBanner('err', '请填写 5-80 字的建议标题')
+    void showWarn('请完善建议标题', '请填写 5-80 字的建议标题')
     return
   }
   if (sugForm.pain_point.trim().length < 10) {
-    showBanner('err', '请至少输入 10 字描述您的使用场景或当前痛点')
+    void showWarn('请完善痛点描述', '请至少输入 10 字描述您的使用场景或当前痛点')
     return
   }
   busy.value = true
@@ -433,14 +431,19 @@ async function handleSubmitSuggestion() {
     await loadMine()
     impSubView.value = 'mine'
     selectedSugMineId.value = created.id
-    showBanner(
-      'ok',
-      created.delivery_status === 'delivered'
-        ? `改进建议已提交（${created.id}），感谢帮助系统变得更好！`
-        : '当前处于离线状态，改进建议已暂存本地，恢复同步后将自动发送。',
-    )
+    if (created.delivery_status === 'delivered') {
+      void showSuccess(
+        '改进建议已提交',
+        `改进建议已提交（${created.id}），感谢帮助系统变得更好！`,
+      )
+    } else {
+      void showInfo(
+        '已暂存本地等待同步',
+        '当前处于离线状态，改进建议已暂存本地，恢复同步后将自动发送。',
+      )
+    }
   } catch (err) {
-    showBanner('err', err instanceof Error ? err.message : '提交失败')
+    void showError('提交改进建议失败', err instanceof Error ? err.message : '提交失败')
   } finally {
     busy.value = false
   }
@@ -451,9 +454,9 @@ async function handleRetryMine(itemId: string) {
   try {
     await retryMySystemFeedback(itemId)
     await loadMine()
-    showBanner('ok', '重传成功，工单已送达收件箱。')
+    void showSuccess('重传成功', '工单已送达收件箱。')
   } catch (err) {
-    showBanner('err', err instanceof Error ? err.message : '重传失败，请检查同步通道')
+    void showError('重传失败', err instanceof Error ? err.message : '重传失败，请检查同步通道')
   } finally {
     busy.value = false
   }
@@ -489,12 +492,6 @@ async function handleRetryMine(itemId: string) {
         </button>
       </div>
     </header>
-
-    <!-- Banner -->
-    <div v-if="banner" class="usf-banner" :class="banner.kind" role="status">
-      <span>{{ banner.text }}</span>
-      <button class="usf-banner-close" type="button" @click="banner = null">关闭</button>
-    </div>
 
     <!-- Top-Level 2 Modules -->
     <nav class="community-tabs" role="tablist" aria-label="系统反馈模块">

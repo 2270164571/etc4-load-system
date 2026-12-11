@@ -311,6 +311,7 @@ class OverlayRepository:
 
         return {
             'exam_id': exam_id,
+            'exam_uid': str((official_pkg or {}).get('exam_uid') or ''),
             'metadata': meta,
             'official_data': official_data,
             'effective_data': effective_data,

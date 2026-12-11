@@ -17,12 +17,14 @@ import type {
   SimilarFeedback,
   SubmissionPrecheck,
   SubmissionTaxonomy,
+  SyncCheckExamDiff,
   SyncCheckResult,
   SyncPullResult,
   SyncSettings,
   SyncStatus,
   SyncTestResult,
   RemoteAuthStatus,
+  PdfModelsStatus,
 } from '../community-types'
 
 const req = <T>(url: string, method = 'GET', body?: unknown) => requestJson<T>(url, { method, body })
@@ -31,7 +33,19 @@ export const communityApi = {
   // Sync & Conflicts
   syncStatus: () => req<SyncStatus>('/api/sync/status'),
   syncCheck: () => req<SyncCheckResult>('/api/sync/check', 'POST', {}),
-  syncPull: (exam_ids?: string[]) => req<SyncPullResult>('/api/sync/pull', 'POST', exam_ids ? { exam_ids } : {}),
+  syncCheckExamDiff: (examId: string) => req<SyncCheckExamDiff>(`/api/sync/check/${encodeURIComponent(examId)}/diff`),
+  syncPull: (
+    options?:
+      | string[]
+      | {
+          exam_ids?: string[]
+          include_exam_data?: boolean
+          media_types?: ('exam_pdf' | 'answer_pdf' | 'audio')[]
+        },
+  ) => {
+    const payload = Array.isArray(options) ? { exam_ids: options } : (options ?? {})
+    return req<SyncPullResult>('/api/sync/pull', 'POST', payload)
+  },
   conflicts: () => req<{ count: number; items: ConflictSummary[] }>('/api/sync/conflicts'),
   conflictDetail: (examId: string) => req<ConflictDetail>(`/api/sync/conflicts/${encodeURIComponent(examId)}`),
   resolveConflict: (examId: string, body: { action: 'use_official' | 'keep_local' | 'manual_merge'; merged_parts?: Record<string, unknown>; merged_answers?: Record<string, unknown>; note?: string }) =>
@@ -152,6 +166,10 @@ export const communityApi = {
   saveRemoteAuthKey: (body: { access_key?: string; clear?: boolean }) =>
     req<RemoteAuthStatus>('/api/settings/sync/auth/key', 'POST', body),
   getRemoteAuthLoginUrl: () => req<{ login_url: string }>('/api/settings/sync/auth/login-url'),
+  getPdfModels: () => req<PdfModelsStatus>('/api/settings/pdf-models'),
+  savePdfModels: (body: { python_executable?: string }) =>
+    req<PdfModelsStatus>('/api/settings/pdf-models', 'PUT', body),
+  detectPdfModels: () => req<PdfModelsStatus>('/api/settings/pdf-models/detect', 'POST', {}),
   heartbeat: () => req<{ enabled: boolean; recorded: boolean }>('/api/telemetry/heartbeat', 'POST', {}),
   recordEvent: (type: 'exam_view' | 'check_update' | 'patch_apply', exam_id?: string, patch_id?: string) =>
     req<{ enabled: boolean; recorded: boolean }>('/api/telemetry/events', 'POST', { type, exam_id, patch_id }),

@@ -312,7 +312,7 @@ class FeedbackClientService:
             'updated_at': now,
         }
 
-        transport = build_transport(self.config_store.get_sync_settings())
+        transport = build_configured_transport(self.config_store)
         delivery = transport.push_feedback(record, screenshot_bytes=screenshot_bytes, screenshot_name=screenshot_name)
 
         local_entry = {

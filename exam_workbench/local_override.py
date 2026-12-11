@@ -201,6 +201,7 @@ class LocalOverrideService:
             'exam_id': exam_id,
             'metadata': eff['metadata'],
             'base_release_id': manifest.get('release_id'),
+            'base_exam_uid': eff.get('exam_uid') or existing_ov.get('base_exam_uid') or '',
             'base_revision': official_rev,
             'base_version': eff.get('official_version') or '',
             'source_type': 'user_edit',
@@ -213,7 +214,9 @@ class LocalOverrideService:
             'conflict_answer_units': conflict_answers,
             'pending_official_revision': existing_ov.get('pending_official_revision'),
             'ignored_official_revision': existing_ov.get('ignored_official_revision'),
+            'ignored_official_exam_uid': existing_ov.get('ignored_official_exam_uid'),
             'ignored_answer_official_revision': existing_ov.get('ignored_answer_official_revision'),
+            'ignored_answer_official_exam_uid': existing_ov.get('ignored_answer_official_exam_uid'),
             'created_at': existing_ov.get('created_at'),
         }
         self.repo.save_override(exam_id, record)

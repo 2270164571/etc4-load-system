@@ -1,0 +1,9 @@
+{
+  "allow_local_sync": false,
+  "mode": "remote_http",
+  "release_base_url": "https://api.2270164.xyz",
+  "inbox_api_url": "https://api.2270164.xyz/inbox",
+  "auto_check_on_startup": true,
+  "telemetry_enabled": true,
+  "timeout_seconds": 20
+}

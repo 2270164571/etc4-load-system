@@ -145,15 +145,14 @@ class AnswerService:
     def document(self, key, unit, row=None):
         value = self.repo.get_local_answer(key, unit['id'])
         if isinstance(value, dict):
-            return {**value, 'stale': value.get('source_hash') != unit['source_hash'], 'answer_layer': 'local'}
+            return {**value, 'stale': False, 'answer_layer': 'local'}
         exam_row = row if row is not None else self.catalogue.get(key)
         official_answers = (exam_row or {}).get('_official_answers') or {}
         official_doc = official_answers.get(unit['id'])
         if isinstance(official_doc, dict):
-            off_hash = official_doc.get('source_hash')
             return {
                 **official_doc,
-                'stale': bool(off_hash and off_hash != unit['source_hash']),
+                'stale': False,
                 'answer_layer': 'official',
             }
         return None
@@ -170,7 +169,7 @@ class AnswerService:
         legacy_path = self.answers_dir / 'choices' / self._key(key) / 'reading_a.json'
         cached = read_json(path) if path.is_file() else (read_json(legacy_path) if legacy_path.is_file() else None)
         for value, source in ((document, 'saved_answers'), (cached, 'model_generated')):
-            if value and value.get('source_hash') == unit['source_hash']:
+            if value and (source == 'saved_answers' or value.get('source_hash') == unit['source_hash']):
                 try:
                     answers = validated_choices(unit, value['result'].get('answers', []))
                     return unit, answers, source

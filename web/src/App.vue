@@ -1,11 +1,23 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onBeforeUnmount, onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import FeedbackPopup from './components/FeedbackPopup.vue'
 import { communityApi } from './api/modules/community'
 import { showPopup } from './composables/useFeedbackPopup'
 
+const HEARTBEAT_INTERVAL_MS = 120_000
+let heartbeatTimer: ReturnType<typeof setInterval> | undefined
+
+function sendHeartbeat() {
+  void communityApi.heartbeat().catch(() => {
+    // Heartbeat stays silent on network errors.
+  })
+}
+
 onMounted(async () => {
+  sendHeartbeat()
+  heartbeatTimer = setInterval(sendHeartbeat, HEARTBEAT_INTERVAL_MS)
+
   try {
     const auth = await communityApi.getRemoteAuthStatus(true)
     if (auth.mode === 'remote_http' && auth.remote_configured) {
@@ -20,6 +32,13 @@ onMounted(async () => {
     }
   } catch {
     // Startup check stays silent on local network errors.
+  }
+})
+
+onBeforeUnmount(() => {
+  if (heartbeatTimer) {
+    clearInterval(heartbeatTimer)
+    heartbeatTimer = undefined
   }
 })
 </script>

@@ -1,6 +1,7 @@
 """Unified thread-safe local configuration store for workbench_data/local/config/."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from threading import RLock
 import time
@@ -48,10 +49,35 @@ class WorkbenchConfigStore:
             write_json(self.identity_path, {'client_id': cid, 'created_at': utc_now()})
             return cid
 
+    def _read_sync_profile(self) -> dict[str, Any]:
+        """Load repo-tracked sync_profile.json, overlaid with gitignored sync_profile.local.json."""
+        merged: dict[str, Any] = {}
+        for path in (
+            self.project_root / 'config' / 'sync_profile.json',
+            self.project_root / 'config' / 'sync_profile.local.json',
+        ):
+            if path.is_file():
+                try:
+                    data = read_json(path)
+                    if isinstance(data, dict):
+                        merged.update(data)
+                except Exception:
+                    pass
+        return merged
+
+    def is_local_sync_available(self) -> bool:
+        """Require both local profile opt-in (allow_local_sync=true) and sibling admin repo."""
+        if os.environ.get('WORKBENCH_ALLOW_LOCAL_SYNC', '').strip() == '1':
+            return True
+        profile = self._read_sync_profile()
+        if not bool(profile.get('allow_local_sync', False)):
+            return False
+        return (self.project_root.parent / '四六级试卷管理系统').is_dir()
+
     # ---- Sync Channel Settings (Portable Relative Paths) ----
 
     def default_sync_settings(self) -> dict[str, Any]:
-        return {
+        defaults: dict[str, Any] = {
             'mode': 'remote_http',
             'releases_dir': DEFAULT_UPSTREAM_RELEASES_REL,
             'inbox_dir': DEFAULT_UPSTREAM_INBOX_REL,
@@ -62,6 +88,11 @@ class WorkbenchConfigStore:
             'telemetry_enabled': True,
             'timeout_seconds': 20,
         }
+        profile = self._read_sync_profile()
+        for key in defaults:
+            if key in profile and profile[key] is not None:
+                defaults[key] = profile[key]
+        return defaults
 
     def _normalize_sync_dirs(self, data: dict[str, Any]) -> tuple[dict[str, Any], bool]:
         out = dict(data)
@@ -77,6 +108,20 @@ class WorkbenchConfigStore:
             out[key] = portable
         return out, changed
 
+    def _enforce_public_remote_mode(self, settings: dict[str, Any], defaults: dict[str, Any]) -> dict[str, Any]:
+        if not (self.project_root / 'config' / 'sync_profile.json').is_file():
+            return settings
+        if self.is_local_sync_available():
+            return settings
+        out = dict(settings)
+        if out.get('mode') != 'remote_http':
+            out['mode'] = 'remote_http'
+        if not str(out.get('release_base_url') or '').strip():
+            out['release_base_url'] = str(defaults.get('release_base_url') or 'https://api.2270164.xyz')
+        if not str(out.get('inbox_api_url') or '').strip():
+            out['inbox_api_url'] = str(defaults.get('inbox_api_url') or 'https://api.2270164.xyz/inbox')
+        return out
+
     def get_sync_settings(self) -> dict[str, Any]:
         with self.lock:
             base = self.default_sync_settings()
@@ -91,10 +136,10 @@ class WorkbenchConfigStore:
                                 write_json(self.sync_path, normalized)
                             except OSError:
                                 pass
-                        return normalized
+                        return self._enforce_public_remote_mode(normalized, self.default_sync_settings())
                 except Exception:
                     pass
-            return base
+            return self._enforce_public_remote_mode(base, base)
 
     def save_sync_settings(self, payload: dict[str, Any]) -> dict[str, Any]:
         with self.lock:

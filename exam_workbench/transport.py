@@ -703,7 +703,9 @@ class RemoteHttpTransport(SyncTransport):
         self.client_id = client_id.strip()
 
     def _auth_headers(self) -> dict[str, str]:
-        headers: dict[str, str] = {}
+        headers: dict[str, str] = {
+            'User-Agent': 'etc46-exam-workbench/1.0',
+        }
         if self.access_key:
             headers['Authorization'] = f'Bearer {self.access_key}'
         if self.client_id:

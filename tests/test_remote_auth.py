@@ -147,6 +147,104 @@ class RemoteAuthTestCase(unittest.TestCase):
             self.assertEqual(status_json['github_login'], 'octocat')
             self.assertGreaterEqual(status_json['days_left'], 29)
 
+    def test_sync_mode_restricted_when_local_admin_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            project_root = tmp_path / 'etc4-load-system'
+            data_dir = project_root / 'workbench_data'
+            cfg_dir = project_root / 'config'
+            cfg_dir.mkdir(parents=True, exist_ok=True)
+            (cfg_dir / 'sync_profile.json').write_text(
+                json.dumps(
+                    {
+                        'allow_local_sync': False,
+                        'mode': 'remote_http',
+                        'release_base_url': 'https://api.2270164.xyz',
+                        'inbox_api_url': 'https://api.2270164.xyz/inbox',
+                    }
+                ),
+                encoding='utf-8',
+            )
+
+            app = create_app(data_dir=data_dir, auto_bootstrap=False)
+            app.state.config_store.project_root = project_root.resolve()
+            client = TestClient(app)
+
+            # Even if sibling dir exists, without sync_profile.local.json local mode is blocked
+            (tmp_path / '四六级试卷管理系统').mkdir()
+            r_get = client.get('/api/settings/sync')
+            self.assertEqual(r_get.status_code, 200)
+            self.assertFalse(r_get.json()['local_sync_available'])
+            self.assertEqual(r_get.json()['mode'], 'remote_http')
+
+            r_local_dir = client.put('/api/settings/sync', json={'mode': 'local_dir'})
+            self.assertEqual(r_local_dir.status_code, 403)
+
+            r_local_http = client.put('/api/settings/sync', json={'mode': 'local_http'})
+            self.assertEqual(r_local_http.status_code, 403)
+
+            # Stale local_dir in sync_channel.json is forced back to remote_http
+            app.state.config_store.sync_path.write_text(
+                json.dumps({'mode': 'local_dir', 'release_base_url': ''}),
+                encoding='utf-8',
+            )
+            r_forced = client.get('/api/settings/sync')
+            self.assertEqual(r_forced.status_code, 200)
+            self.assertEqual(r_forced.json()['mode'], 'remote_http')
+            self.assertEqual(r_forced.json()['release_base_url'], 'https://api.2270164.xyz')
+
+            # Add sync_profile.local.json -> local modes become available & UI can switch
+            (cfg_dir / 'sync_profile.local.json').write_text(
+                json.dumps({'allow_local_sync': True, 'mode': 'local_dir'}),
+                encoding='utf-8',
+            )
+            r_get2 = client.get('/api/settings/sync')
+            self.assertEqual(r_get2.status_code, 200)
+            self.assertTrue(r_get2.json()['local_sync_available'])
+
+            r_local_dir2 = client.put('/api/settings/sync', json={'mode': 'local_dir'})
+            self.assertEqual(r_local_dir2.status_code, 200)
+            self.assertEqual(r_local_dir2.json()['mode'], 'local_dir')
+
+            r_remote = client.put(
+                '/api/settings/sync',
+                json={'mode': 'remote_http', 'release_base_url': 'https://api.2270164.xyz'},
+            )
+            self.assertEqual(r_remote.status_code, 200)
+            self.assertEqual(r_remote.json()['mode'], 'remote_http')
+
+    def test_pdf_models_settings_and_detect(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / 'data'
+            app = create_app(data_dir=data_dir, auto_bootstrap=False)
+            client = TestClient(app)
+
+            r_get = client.get('/api/settings/pdf-models')
+            self.assertEqual(r_get.status_code, 200)
+            body = r_get.json()
+            self.assertIn('rapidocr', body)
+            self.assertIn('marker', body)
+            self.assertIn('mineru', body)
+            self.assertEqual(body['config']['python_executable'], '')
+            self.assertTrue(body['resolved_python'])
+
+            r_put = client.put(
+                '/api/settings/pdf-models',
+                json={'python_executable': 'Z:/nonexistent/python.exe'},
+            )
+            self.assertEqual(r_put.status_code, 200)
+            updated = r_put.json()
+            self.assertEqual(updated['config']['python_executable'], 'Z:/nonexistent/python.exe')
+            self.assertFalse(updated['rapidocr']['available'])
+            self.assertFalse(updated['marker']['available'])
+            self.assertFalse(updated['mineru']['available'])
+
+            r_reset = client.put('/api/settings/pdf-models', json={'python_executable': ''})
+            self.assertEqual(r_reset.status_code, 200)
+            r_detect = client.post('/api/settings/pdf-models/detect')
+            self.assertEqual(r_detect.status_code, 200)
+            self.assertTrue(r_detect.json()['resolved_python'])
+
 
 if __name__ == '__main__':
     unittest.main()

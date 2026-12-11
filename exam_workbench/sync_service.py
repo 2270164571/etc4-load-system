@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
-from threading import RLock
+from threading import Lock, RLock
 from typing import Any
 
 from .config import read_json, write_json
@@ -268,9 +269,14 @@ class SyncService:
         """Compare upstream manifest media assets against local official/media/index.json."""
         official_idx = self.media.read_official_index()
         pending_unique: dict[tuple[str, str], int] = {}
+        pending_by_type: dict[str, dict[tuple[str, str], int]] = {m: {} for m in OFFICIAL_MEDIA_TYPES}
         added_count = 0
         updated_count = 0
         removed_count = 0
+        by_type_counts: dict[str, dict[str, int]] = {
+            m: {'added_count': 0, 'updated_count': 0, 'removed_count': 0}
+            for m in OFFICIAL_MEDIA_TYPES
+        }
         changed_exam_ids: set[str] = set()
 
         for eid, u in sorted(upstream_exams.items()):
@@ -299,9 +305,16 @@ class SyncService:
                             updated_count += 1
                         else:
                             added_count += 1
+                    if key not in pending_by_type[mtype]:
+                        pending_by_type[mtype][key] = size
+                        if mtype in local_entry:
+                            by_type_counts[mtype]['updated_count'] += 1
+                        else:
+                            by_type_counts[mtype]['added_count'] += 1
                     changed_exam_ids.add(eid)
                 elif mtype in local_entry:
                     removed_count += 1
+                    by_type_counts[mtype]['removed_count'] += 1
                     changed_exam_ids.add(eid)
 
         for eid, local_entry in official_idx.items():
@@ -309,6 +322,18 @@ class SyncService:
                 for mtype in OFFICIAL_MEDIA_TYPES:
                     if mtype in local_entry:
                         removed_count += 1
+                        by_type_counts[mtype]['removed_count'] += 1
+
+        by_type_summary = {
+            m: {
+                'pending_count': len(pending_by_type[m]),
+                'pending_bytes': sum(pending_by_type[m].values()),
+                'added_count': by_type_counts[m]['added_count'],
+                'updated_count': by_type_counts[m]['updated_count'],
+                'removed_count': by_type_counts[m]['removed_count'],
+            }
+            for m in OFFICIAL_MEDIA_TYPES
+        }
 
         return {
             'pending_count': len(pending_unique),
@@ -316,11 +341,31 @@ class SyncService:
             'added_count': added_count,
             'updated_count': updated_count,
             'removed_count': removed_count,
+            'by_type': by_type_summary,
             'changed_exam_ids': sorted(changed_exam_ids),
         }
 
     @staticmethod
-    def _exam_body_changed(local_entry: dict[str, Any], upstream_entry: dict[str, Any]) -> bool:
+    def _is_exam_uid_replaced(
+        local_entry: dict[str, Any] | None,
+        upstream_entry: dict[str, Any] | None,
+    ) -> bool:
+        if not isinstance(local_entry, dict) or not isinstance(upstream_entry, dict):
+            return False
+        l_uid = str(local_entry.get('exam_uid') or '').strip()
+        u_uid = str(upstream_entry.get('exam_uid') or '').strip()
+        if l_uid and u_uid:
+            return l_uid != u_uid
+        if u_uid and not l_uid:
+            changelog = str(upstream_entry.get('changelog') or '')
+            if upstream_entry.get('replaced') or '删除重建' in changelog:
+                return True
+        return False
+
+    @classmethod
+    def _exam_body_changed(cls, local_entry: dict[str, Any], upstream_entry: dict[str, Any]) -> bool:
+        if cls._is_exam_uid_replaced(local_entry, upstream_entry):
+            return True
         l_body = local_entry.get('body_sha256')
         u_body = upstream_entry.get('body_sha256')
         if l_body and u_body:
@@ -330,7 +375,7 @@ class SyncService:
             or local_entry.get('revision') != upstream_entry.get('revision')
         )
 
-    def check_update(self, *, emit_telemetry: bool = True) -> dict[str, Any]:
+    def check_update(self, *, emit_telemetry: bool = True, include_diffs: bool = False) -> dict[str, Any]:
         transport = self.get_transport()
         upstream = transport.read_release_json('manifest.json')
         local = self.repo.get_official_manifest() or {}
@@ -349,6 +394,7 @@ class SyncService:
                 ans_units = list((u.get('assets') or {}).get('answers_units') or u.get('changed_answer_units') or [])
                 added.append({
                     'exam_id': eid,
+                    'exam_uid': u.get('exam_uid') or None,
                     'title': u.get('title') or eid,
                     'revision': u.get('revision', 0),
                     'version': u.get('version') or f"v{u.get('revision', 1)}.0",
@@ -361,6 +407,8 @@ class SyncService:
                 })
                 continue
             if self._exam_body_changed(l, u):
+                is_replaced = self._is_exam_uid_replaced(l, u)
+                u_uid = str(u.get('exam_uid') or '').strip()
                 ov = overrides.get(eid)
                 ov_parts = list((ov or {}).get('modified_parts') or [])
                 u_parts = list(u.get('changed_parts') or [])
@@ -369,55 +417,87 @@ class SyncService:
 
                 part_diffs: list[dict[str, Any]] = []
                 answer_diffs: list[dict[str, Any]] = []
-                local_pkg = self.repo.get_official_package(eid)
                 patch_rel = u.get('patch_rel_path') or f'patches/{eid}.json'
+                local_pkg: dict[str, Any] | None = None
                 upstream_pkg: dict[str, Any] | None = None
-                try:
-                    upstream_pkg = transport.read_release_json(patch_rel)
-                except Exception:
-                    upstream_pkg = None
+                if include_diffs:
+                    local_pkg = self.repo.get_official_package(eid)
+                    try:
+                        upstream_pkg = transport.read_release_json(patch_rel)
+                    except Exception:
+                        upstream_pkg = None
 
-                if isinstance(local_pkg, dict) and isinstance(upstream_pkg, dict):
-                    raw_part_diffs = diff_exam_parts(local_pkg.get('official') or {}, upstream_pkg.get('official') or {})
-                    part_diffs = self._compact_part_diffs(raw_part_diffs)
-                    if not u_parts and raw_part_diffs:
-                        u_parts = [d['part'] for d in raw_part_diffs]
+                    if isinstance(local_pkg, dict) and isinstance(upstream_pkg, dict):
+                        if not is_replaced and self._is_exam_uid_replaced(local_pkg, upstream_pkg):
+                            is_replaced = True
+                        raw_part_diffs = diff_exam_parts(local_pkg.get('official') or {}, upstream_pkg.get('official') or {})
+                        part_diffs = self._compact_part_diffs(raw_part_diffs)
+                        if not u_parts and raw_part_diffs:
+                            u_parts = [d['part'] for d in raw_part_diffs]
 
-                    raw_ans_diffs = diff_answer_units(local_pkg.get('answers') or {}, upstream_pkg.get('answers') or {})
-                    answer_diffs = self._compact_answer_diffs(raw_ans_diffs)
-                    if raw_ans_diffs:
-                        u_ans_units = [d['unit_id'] for d in raw_ans_diffs]
-                        if not u_ans_changelog:
-                            u_ans_changelog = '；'.join(d['summary'] for d in answer_diffs)
+                        raw_ans_diffs = diff_answer_units(local_pkg.get('answers') or {}, upstream_pkg.get('answers') or {})
+                        answer_diffs = self._compact_answer_diffs(raw_ans_diffs)
+                        if raw_ans_diffs:
+                            u_ans_units = [d['unit_id'] for d in raw_ans_diffs]
+                            if not u_ans_changelog:
+                                u_ans_changelog = '；'.join(d['summary'] for d in answer_diffs)
 
                 local_answers = self.repo.list_local_answers(eid)
                 ignored_rev = (ov or {}).get('ignored_official_revision')
+                ignored_uid = str((ov or {}).get('ignored_official_exam_uid') or '').strip()
                 ignored_ans_rev = (ov or {}).get('ignored_answer_official_revision')
+                ignored_ans_uid = str((ov or {}).get('ignored_answer_official_exam_uid') or '').strip()
+                ignore_parts_matches = (
+                    not is_replaced
+                    and ignored_rev == u.get('revision')
+                    and (not ignored_uid or not u_uid or ignored_uid == u_uid)
+                )
+                ignore_ans_matches = (
+                    not is_replaced
+                    and ignored_ans_rev == u.get('revision')
+                    and (not ignored_ans_uid or not u_uid or ignored_ans_uid == u_uid)
+                )
                 will_part_conflict = bool(
                     ov_parts
-                    and (ignored_rev != u.get('revision'))
-                    and (not u_parts or bool(set(ov_parts) & set(u_parts)))
+                    and not ignore_parts_matches
+                    and (is_replaced or not u_parts or bool(set(ov_parts) & set(u_parts)))
                 )
                 will_answer_conflict = False
-                if local_answers and u_ans_units and (ignored_ans_rev != u.get('revision')):
-                    if isinstance(upstream_pkg, dict):
-                        up_answers = upstream_pkg.get('answers') or {}
-                        old_answers = (local_pkg or {}).get('answers') or {}
-                        for uid in u_ans_units:
-                            if uid not in local_answers:
-                                continue
-                            loc_val = answer_comparable_result(local_answers[uid], ignore_source_meta=True)
-                            up_val = answer_comparable_result(up_answers.get(uid), ignore_source_meta=True)
-                            old_val = answer_comparable_result(old_answers.get(uid), ignore_source_meta=True)
-                            if loc_val != up_val and (uid not in old_answers or loc_val != old_val):
-                                will_answer_conflict = True
-                                break
-                    else:
-                        will_answer_conflict = bool(set(local_answers.keys()) & set(u_ans_units))
+                if local_answers and not ignore_ans_matches:
+                    if is_replaced:
+                        if isinstance(upstream_pkg, dict):
+                            up_answers = upstream_pkg.get('answers') or {}
+                            for uid, loc_doc in local_answers.items():
+                                loc_val = answer_comparable_result(loc_doc, ignore_source_meta=True)
+                                up_val = answer_comparable_result(up_answers.get(uid), ignore_source_meta=True)
+                                if uid not in up_answers or loc_val != up_val:
+                                    will_answer_conflict = True
+                                    break
+                        else:
+                            will_answer_conflict = True
+                    elif u_ans_units:
+                        if isinstance(upstream_pkg, dict):
+                            up_answers = upstream_pkg.get('answers') or {}
+                            old_answers = (local_pkg or {}).get('answers') or {}
+                            for uid in u_ans_units:
+                                if uid not in local_answers:
+                                    continue
+                                loc_val = answer_comparable_result(local_answers[uid], ignore_source_meta=True)
+                                up_val = answer_comparable_result(up_answers.get(uid), ignore_source_meta=True)
+                                old_val = answer_comparable_result(old_answers.get(uid), ignore_source_meta=True)
+                                if loc_val != up_val and (uid not in old_answers or loc_val != old_val):
+                                    will_answer_conflict = True
+                                    break
+                        else:
+                            will_answer_conflict = bool(set(local_answers.keys()) & set(u_ans_units))
 
                 will_conflict = will_part_conflict or will_answer_conflict
                 modified.append({
                     'exam_id': eid,
+                    'exam_uid': u_uid or None,
+                    'local_exam_uid': str(l.get('exam_uid') or '').strip() or None,
+                    'upstream_exam_uid': u_uid or None,
+                    'replaced': is_replaced,
                     'title': u.get('title') or eid,
                     'local_revision': l.get('revision', 0),
                     'upstream_revision': u.get('revision', 0),
@@ -436,6 +516,9 @@ class SyncService:
                     'will_part_conflict': will_part_conflict,
                     'will_answer_conflict': will_answer_conflict,
                     'will_conflict': will_conflict,
+                    'has_body_change': True,
+                    'diffs_loaded': bool(include_diffs),
+                    'patch_rel_path': patch_rel,
                 })
 
         for eid, l in sorted(local_exams.items()):
@@ -488,6 +571,10 @@ class SyncService:
                 continue
             modified.append({
                 'exam_id': eid,
+                'exam_uid': str(u_entry.get('exam_uid') or '').strip() or None,
+                'local_exam_uid': str(l_entry.get('exam_uid') or '').strip() or None,
+                'upstream_exam_uid': str(u_entry.get('exam_uid') or '').strip() or None,
+                'replaced': False,
                 'title': u_entry.get('title') or eid,
                 'local_revision': l_entry.get('revision', 0),
                 'upstream_revision': u_entry.get('revision', 0),
@@ -510,6 +597,8 @@ class SyncService:
                 'will_part_conflict': False,
                 'will_answer_conflict': False,
                 'will_conflict': False,
+                'has_body_change': False,
+                'diffs_loaded': True,
             })
 
         has_updates = bool(
@@ -532,12 +621,14 @@ class SyncService:
             'upstream_note': upstream.get('note') or '',
             'added_count': len(added),
             'modified_count': len(modified),
+            'replaced_count': sum(1 for item in modified if item.get('replaced')),
             'deleted_count': len(deleted),
             'media_pending_count': media_diff['pending_count'],
             'media_pending_bytes': media_diff['pending_bytes'],
             'media_added_count': media_diff['added_count'],
             'media_updated_count': media_diff['updated_count'],
             'media_removed_count': media_diff['removed_count'],
+            'media_pending_by_type': media_diff['by_type'],
             'media_changed_exam_ids': media_diff['changed_exam_ids'],
             'domains_changed': domains_changed,
             'added': added,
@@ -550,11 +641,63 @@ class SyncService:
             self.telemetry.record_event('check_update', meta={'has_updates': has_updates})
         return summary
 
-    def pull_update(self, exam_ids: list[str] | None = None) -> dict[str, Any]:
+    def get_check_exam_diff(self, exam_id: str) -> dict[str, Any]:
+        """Lazily fetch a single exam's upstream package and compute its compact part/answer diffs."""
+        eid = str(exam_id or '').strip()
+        if not eid:
+            raise ValueError('试卷编号不能为空')
+        patch_rel = f'patches/{eid}.json'
+        state = self._read_state()
+        last_summary = state.get('last_check_summary') or {}
+        for item in last_summary.get('modified') or []:
+            if isinstance(item, dict) and item.get('exam_id') == eid:
+                if item.get('patch_rel_path'):
+                    patch_rel = str(item['patch_rel_path'])
+                break
+
+        transport = self.get_transport()
+        upstream_pkg = transport.read_release_json(patch_rel)
+        local_pkg = self.repo.get_official_package(eid) or {}
+        is_replaced = self._is_exam_uid_replaced(local_pkg, upstream_pkg)
+
+        raw_part_diffs = diff_exam_parts(local_pkg.get('official') or {}, upstream_pkg.get('official') or {})
+        part_diffs = self._compact_part_diffs(raw_part_diffs, include_values=True)
+        changed_parts = [d['part'] for d in raw_part_diffs]
+
+        raw_ans_diffs = diff_answer_units(local_pkg.get('answers') or {}, upstream_pkg.get('answers') or {})
+        answer_diffs = self._compact_answer_diffs(raw_ans_diffs, include_values=True)
+        changed_ans_units = [d['unit_id'] for d in raw_ans_diffs]
+        answer_changelog = '；'.join(d['summary'] for d in answer_diffs)
+
+        return {
+            'exam_id': eid,
+            'replaced': is_replaced,
+            'changed_parts': changed_parts,
+            'changed_part_labels': [PART_LABELS.get(p, p) for p in changed_parts],
+            'part_diffs': part_diffs,
+            'changed_answer_units': changed_ans_units,
+            'changed_answer_labels': [answer_unit_label(uid) for uid in changed_ans_units],
+            'answer_changelog': answer_changelog,
+            'answer_diffs': answer_diffs,
+            'diffs_loaded': True,
+        }
+
+    def pull_update(
+        self,
+        exam_ids: list[str] | None = None,
+        *,
+        include_exam_data: bool = True,
+        media_types: list[str] | None = None,
+    ) -> dict[str, Any]:
+        selected_media_types: set[str] = (
+            set(OFFICIAL_MEDIA_TYPES)
+            if media_types is None
+            else (set(media_types) & set(OFFICIAL_MEDIA_TYPES))
+        )
         with self.lock:
             self._progress = {
                 'running': True,
-                'phase': 'exams',
+                'phase': 'exams' if include_exam_data else 'media',
                 'total_files': 0,
                 'completed_files': 0,
                 'total_bytes': 0,
@@ -579,6 +722,7 @@ class SyncService:
 
                 added_ids: list[str] = []
                 updated_ids: list[str] = []
+                replaced_ids: list[str] = []
                 aligned_ids: list[str] = []
                 auto_merged_ids: list[str] = []
                 auto_absorbed_ids: list[str] = []
@@ -590,16 +734,19 @@ class SyncService:
 
                 updated_manifest_exams = deepcopy(local_exams_map)
 
-                for eid in target_ids:
+                for eid in (target_ids if include_exam_data else []):
                     u = upstream_exams_map.get(eid)
                     if u is None:
                         errors.append({'exam_id': eid, 'message': '上游清单中不存在该试卷'})
                         continue
                     l = local_exams_map.get(eid)
                     local_file_exists = self.repo.get_official_package(eid) is not None
+                    manifest_replaced = l is not None and self._is_exam_uid_replaced(l, u)
                     if (
                         local_file_exists
                         and l is not None
+                        and not manifest_replaced
+                        and l.get('exam_uid') == u.get('exam_uid')
                         and l.get('content_sha256') == u.get('content_sha256')
                         and l.get('version') == u.get('version')
                         and l.get('revision') == u.get('revision')
@@ -621,6 +768,11 @@ class SyncService:
                         continue
 
                     updated_manifest_exams[eid] = u
+                    is_replaced = manifest_replaced or (
+                        old_pkg is not None and self._is_exam_uid_replaced(old_pkg, new_pkg)
+                    )
+                    if is_replaced:
+                        body_changed = True
 
                     if old_pkg is None:
                         added_ids.append(eid)
@@ -630,6 +782,8 @@ class SyncService:
                         if ov is not None:
                             ov['base_release_id'] = upstream_release_id
                             ov['base_version'] = new_pkg.get('version') or u.get('version') or ov.get('base_version')
+                            if new_pkg.get('exam_uid'):
+                                ov['base_exam_uid'] = new_pkg.get('exam_uid')
                             self.repo.save_override(eid, ov)
                         aligned_ids.append(eid)
                     else:
@@ -642,6 +796,7 @@ class SyncService:
                             new_pkg=new_pkg,
                             upstream_release_id=upstream_release_id,
                             manifest_changed_parts=u.get('changed_parts') or [],
+                            replaced=is_replaced,
                         )
                         ans_outcome = self._reconcile_answers_after_pull(
                             eid,
@@ -649,20 +804,26 @@ class SyncService:
                             new_pkg=new_pkg,
                             upstream_release_id=upstream_release_id,
                             answer_diffs=raw_ans_diffs,
+                            replaced=is_replaced,
                         )
                         if ans_outcome == 'conflict' and merge_outcome != 'conflict':
                             merge_outcome = 'conflict'
-                        elif ans_outcome == 'auto_absorbed' and merge_outcome == 'updated':
+                        elif ans_outcome == 'auto_absorbed' and merge_outcome in ('updated', 'replaced'):
                             merge_outcome = 'auto_absorbed'
                         if raw_ans_diffs:
                             answer_updated_ids.append(eid)
-                        if raw_part_diffs or raw_ans_diffs or raw_media_diffs:
+                        if is_replaced:
+                            replaced_ids.append(eid)
+                        detail_outcome = 'replaced' if (is_replaced and merge_outcome == 'updated') else merge_outcome
+                        if is_replaced or raw_part_diffs or raw_ans_diffs or raw_media_diffs:
                             updated_details.append({
                                 'exam_id': eid,
+                                'exam_uid': new_pkg.get('exam_uid') or u.get('exam_uid') or None,
+                                'replaced': is_replaced,
                                 'title': (new_pkg.get('metadata') or {}).get('title') or u.get('title') or eid,
                                 'from_version': (old_pkg.get('version') or l.get('version') or f"v{l.get('revision', 0)}.0") if isinstance(l, dict) else '',
                                 'to_version': new_pkg.get('version') or u.get('version') or f"v{new_pkg.get('revision', 0)}.0",
-                                'outcome': merge_outcome,
+                                'outcome': detail_outcome,
                                 'changed_parts': [d['part'] for d in raw_part_diffs],
                                 'changed_part_labels': [d['label'] for d in raw_part_diffs],
                                 'part_diffs': self._compact_part_diffs(raw_part_diffs),
@@ -683,7 +844,7 @@ class SyncService:
                             updated_ids.append(eid)
 
                 # Handle deletions on full sync (preserve orphaned local overrides safely)
-                if not partial:
+                if include_exam_data and not partial:
                     for eid in sorted(set(local_exams_map.keys()) - set(upstream_exams_map.keys())):
                         if self.repo.delete_official_package(eid):
                             deleted_ids.append(eid)
@@ -696,37 +857,64 @@ class SyncService:
                     target_ids=target_ids,
                     deleted_ids=deleted_ids,
                     partial=partial,
+                    selected_media_types=selected_media_types,
+                    sync_figures=include_exam_data,
+                    prune_unselected_mismatched=include_exam_data,
                 )
 
-                # Sync official domain snapshots (community_patches, feedback_status, submissions_status)
-                self._progress['phase'] = 'domains'
-                upstream_domains = upstream.get('domains') or {}
                 synced_domains: list[str] = []
-                for domain, default_file in DOMAIN_FILES.items():
-                    d_meta = upstream_domains.get(domain) or {}
-                    rel = d_meta.get('rel_path') or default_file
-                    expected_d_sha = d_meta.get('sha256')
-                    try:
-                        d_bytes = transport.read_release_bytes(rel)
-                        self.repo.write_official_domain_bytes(domain, d_bytes, expected_sha256=expected_d_sha)
-                        synced_domains.append(domain)
-                    except FileNotFoundError:
-                        continue
-                    except Exception as exc:
-                        errors.append({'exam_id': f'domain:{domain}', 'message': str(exc)})
+                patch_notices: list[dict[str, Any]] = []
+                if include_exam_data:
+                    # Sync official domain snapshots (community_patches, feedback_status, submissions_status)
+                    self._progress['phase'] = 'domains'
+                    upstream_domains = upstream.get('domains') or {}
+                    for domain, default_file in DOMAIN_FILES.items():
+                        d_meta = upstream_domains.get(domain) or {}
+                        rel = d_meta.get('rel_path') or default_file
+                        expected_d_sha = d_meta.get('sha256')
+                        try:
+                            d_bytes = transport.read_release_bytes(rel)
+                            self.repo.write_official_domain_bytes(domain, d_bytes, expected_sha256=expected_d_sha)
+                            synced_domains.append(domain)
+                        except FileNotFoundError:
+                            continue
+                        except Exception as exc:
+                            errors.append({'exam_id': f'domain:{domain}', 'message': str(exc)})
 
-                # Inspect lifecycle of any user-applied community patches
-                patch_notices = self._detect_applied_patch_notices()
+                    # Inspect lifecycle of any user-applied community patches
+                    patch_notices = self._detect_applied_patch_notices()
 
-                # Persist updated local official manifest
-                new_manifest = deepcopy(upstream)
-                if partial or errors:
-                    # Only claim exams that actually succeeded locally
-                    new_manifest['exams'] = [updated_manifest_exams[k] for k in sorted(updated_manifest_exams.keys())]
-                    new_manifest['exam_count'] = len(new_manifest['exams'])
-                    if errors and local.get('release_id'):
-                        new_manifest['release_id'] = local.get('release_id')
-                self.repo.write_official_manifest(new_manifest)
+                    # Persist updated local official manifest
+                    new_manifest = deepcopy(upstream)
+                    if partial or errors:
+                        # Only claim exams that actually succeeded locally
+                        new_manifest['exams'] = [updated_manifest_exams[k] for k in sorted(updated_manifest_exams.keys())]
+                        new_manifest['exam_count'] = len(new_manifest['exams'])
+                        if errors and local.get('release_id'):
+                            new_manifest['release_id'] = local.get('release_id')
+                    self.repo.write_official_manifest(new_manifest)
+                else:
+                    # Media-only pull: update synced media asset metadata in local manifest without touching exam body revisions
+                    new_manifest = deepcopy(local)
+                    err_pairs = {(e.get('exam_id'), e.get('media_type')) for e in media_result.get('errors') or []}
+                    manifest_changed = False
+                    for entry in new_manifest.get('exams') or []:
+                        eid = entry.get('exam_id')
+                        if eid not in target_ids or eid not in upstream_exams_map:
+                            continue
+                        up_assets = (upstream_exams_map[eid].get('assets') or {})
+                        loc_assets = entry.setdefault('assets', {})
+                        for mtype in selected_media_types:
+                            if (eid, mtype) in err_pairs:
+                                continue
+                            if mtype in up_assets:
+                                loc_assets[mtype] = deepcopy(up_assets[mtype])
+                                manifest_changed = True
+                            elif mtype in loc_assets:
+                                loc_assets.pop(mtype, None)
+                                manifest_changed = True
+                    if manifest_changed:
+                        self.repo.write_official_manifest(new_manifest)
 
                 now = _utc_now()
                 pull_result = {
@@ -736,6 +924,7 @@ class SyncService:
                     'partial': partial,
                     'added': added_ids,
                     'updated': updated_ids,
+                    'replaced': replaced_ids,
                     'aligned': aligned_ids,
                     'auto_merged': auto_merged_ids,
                     'auto_absorbed': auto_absorbed_ids,
@@ -750,6 +939,7 @@ class SyncService:
                     'counts': {
                         'added': len(added_ids),
                         'updated': len(updated_ids),
+                        'replaced': len(replaced_ids),
                         'aligned': len(aligned_ids),
                         'auto_merged': len(auto_merged_ids),
                         'auto_absorbed': len(auto_absorbed_ids),
@@ -776,7 +966,8 @@ class SyncService:
                         'updated_details': updated_details,
                     },
                 })
-                self.catalogue.refresh()
+                if self.catalogue is not None:
+                    self.catalogue.refresh()
                 return pull_result
             finally:
                 self._progress = {
@@ -797,8 +988,12 @@ class SyncService:
         target_ids: list[str],
         deleted_ids: list[str],
         partial: bool,
+        selected_media_types: set[str] | None = None,
+        sync_figures: bool = True,
+        prune_unselected_mismatched: bool = True,
     ) -> dict[str, Any]:
-        """Incrementally sync official exam_pdf, answer_pdf, audio, and writing figures by SHA256."""
+        """Incrementally sync selected official media types concurrently; prune mismatched unselected official media."""
+        active_types = set(OFFICIAL_MEDIA_TYPES) if selected_media_types is None else (set(selected_media_types) & set(OFFICIAL_MEDIA_TYPES))
         official_idx = self.media.read_official_index()
         downloaded = 0
         skipped = 0
@@ -807,49 +1002,8 @@ class SyncService:
         media_errors: list[dict[str, str]] = []
         dirty = False
 
-        # Pre-calculate pending media file counts and bytes for progress reporting
-        planned_unique: dict[tuple[str, str], int] = {}
-        for eid in target_ids:
-            u = upstream_exams_map.get(eid)
-            if not isinstance(u, dict):
-                continue
-            assets = u.get('assets') or {}
-            for mtype in OFFICIAL_MEDIA_TYPES:
-                meta = assets.get(mtype)
-                if not isinstance(meta, dict) or not meta.get('rel_path'):
-                    continue
-                rel = str(meta['rel_path']).replace('\\', '/').lstrip('/')
-                sha = str(meta.get('sha256') or '') or None
-                size = int(meta.get('size') or 0)
-                if self.media.is_official_media_synced(
-                    eid, mtype, expected_sha256=sha, expected_size=size, index=official_idx
-                ):
-                    continue
-                target_rel, _ = self.media.official_media_target(mtype, rel)
-                if self.media.find_synced_official_file(
-                    target_rel, expected_sha256=sha, expected_size=size, index=official_idx
-                ):
-                    continue
-                planned_unique.setdefault((target_rel, sha or rel), size)
-
-        total_planned_files = len(planned_unique)
-        total_planned_bytes = sum(planned_unique.values())
-        self._progress.update({
-            'phase': 'media',
-            'total_files': total_planned_files,
-            'completed_files': 0,
-            'total_bytes': total_planned_bytes,
-            'completed_bytes': 0,
-            'current_file': '',
-        })
-        if total_planned_files > 0:
-            logger.info(
-                '正在增量同步官方媒体文件：%d 个待下载（共 %.1f MB）...',
-                total_planned_files,
-                total_planned_bytes / (1024 * 1024),
-            )
-
-        since_flush = 0
+        # Plan unique download tasks for selected_media_types and handle skipped / pruned entries first
+        download_tasks: dict[str, dict[str, Any]] = {}
         for eid in target_ids:
             u = upstream_exams_map.get(eid)
             if not isinstance(u, dict):
@@ -860,16 +1014,34 @@ class SyncService:
 
             for mtype in OFFICIAL_MEDIA_TYPES:
                 meta = assets.get(mtype)
-                if not isinstance(meta, dict) or not meta.get('rel_path'):
+                has_upstream = isinstance(meta, dict) and bool(meta.get('rel_path'))
+                upstream_rel = str(meta['rel_path']).replace('\\', '/').lstrip('/') if has_upstream else ''
+                expected_sha = (str(meta.get('sha256') or '') or None) if has_upstream else None
+                expected_size = int(meta.get('size') or 0) if has_upstream else 0
+
+                if mtype not in active_types:
+                    if prune_unselected_mismatched and mtype in exam_entry:
+                        if not has_upstream or not self.media.is_official_media_synced(
+                            eid,
+                            mtype,
+                            expected_sha256=expected_sha,
+                            expected_size=expected_size,
+                            index=official_idx,
+                        ):
+                            exam_entry.pop(mtype, None)
+                            removed += 1
+                            dirty = True
+                        else:
+                            skipped += 1
+                    continue
+
+                if not has_upstream:
                     if mtype in exam_entry:
                         exam_entry.pop(mtype, None)
                         removed += 1
                         dirty = True
                     continue
 
-                upstream_rel = str(meta['rel_path']).replace('\\', '/').lstrip('/')
-                expected_sha = str(meta.get('sha256') or '') or None
-                expected_size = int(meta.get('size') or 0)
                 if self.media.is_official_media_synced(
                     eid,
                     mtype,
@@ -902,51 +1074,96 @@ class SyncService:
                     dirty = True
                     continue
 
-                self._progress['current_file'] = target_rel
-                try:
-                    actual_size, actual_sha = transport.download_release_file(
-                        upstream_rel,
-                        dest_path,
-                        expected_sha256=expected_sha,
-                    )
-                    exam_entry[mtype] = {
-                        'rel_path': target_rel,
-                        'original_filename': Path(upstream_rel).name,
-                        'upstream_rel_path': upstream_rel,
-                        'sha256': actual_sha,
-                        'size': actual_size,
-                        'synced_at': _utc_now(),
+                task = download_tasks.get(target_rel)
+                if task is None:
+                    download_tasks[target_rel] = {
+                        'target_rel': target_rel,
+                        'dest_path': dest_path,
+                        'upstream_rel': upstream_rel,
+                        'expected_sha': expected_sha,
+                        'expected_size': expected_size,
+                        'refs': [(eid, mtype, upstream_rel)],
                     }
-                    downloaded += 1
-                    downloaded_bytes += actual_size
-                    since_flush += 1
-                    dirty = True
-                    self._progress['completed_files'] = downloaded
-                    self._progress['completed_bytes'] = downloaded_bytes
-                    if since_flush >= 20:
-                        self.media.write_official_index(official_idx)
-                        since_flush = 0
-                        logger.info(
-                            '官方媒体同步进度：%d / %d 个（%.1f MB）',
-                            downloaded,
-                            total_planned_files,
-                            downloaded_bytes / (1024 * 1024),
-                        )
-                except Exception as exc:
-                    media_errors.append({'exam_id': eid, 'media_type': mtype, 'message': str(exc)})
+                else:
+                    task['refs'].append((eid, mtype, upstream_rel))
 
-            # Incrementally sync optional writing figures
-            if isinstance(pkg, dict):
-                fig_dl, fig_bytes = self._sync_exam_figures(transport, eid, pkg, official_idx=official_idx)
-                if fig_dl > 0:
-                    downloaded += fig_dl
-                    downloaded_bytes += fig_bytes
-                    dirty = True
+        total_planned_files = len(download_tasks)
+        total_planned_bytes = sum(t['expected_size'] for t in download_tasks.values())
+        self._progress.update({
+            'phase': 'media',
+            'total_files': total_planned_files,
+            'completed_files': 0,
+            'total_bytes': total_planned_bytes,
+            'completed_bytes': 0,
+            'current_file': '',
+        })
+        if total_planned_files > 0:
+            logger.info(
+                '正在增量同步官方媒体文件：%d 个待下载（共 %.1f MB）...',
+                total_planned_files,
+                total_planned_bytes / (1024 * 1024),
+            )
 
-            if not exam_entry:
+        if download_tasks:
+            prog_lock = Lock()
+            since_flush = 0
+
+            def _download_one(task: dict[str, Any]):
+                actual_size, actual_sha = transport.download_release_file(
+                    task['upstream_rel'],
+                    task['dest_path'],
+                    expected_sha256=task['expected_sha'],
+                )
+                return task, actual_size, actual_sha
+
+            max_workers = min(4, len(download_tasks))
+            with ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix='wb-media-dl') as pool:
+                future_map = {pool.submit(_download_one, t): t for t in download_tasks.values()}
+                for fut in as_completed(future_map):
+                    task = future_map[fut]
+                    try:
+                        _, actual_size, actual_sha = fut.result()
+                        with prog_lock:
+                            now_ts = _utc_now()
+                            for ref_eid, ref_mtype, ref_up_rel in task['refs']:
+                                official_idx.setdefault(ref_eid, {})[ref_mtype] = {
+                                    'rel_path': task['target_rel'],
+                                    'original_filename': Path(ref_up_rel).name,
+                                    'upstream_rel_path': ref_up_rel,
+                                    'sha256': actual_sha,
+                                    'size': actual_size,
+                                    'synced_at': now_ts,
+                                }
+                            downloaded += 1
+                            downloaded_bytes += actual_size
+                            since_flush += 1
+                            dirty = True
+                            self._progress['completed_files'] = downloaded
+                            self._progress['completed_bytes'] = downloaded_bytes
+                            self._progress['current_file'] = task['target_rel']
+                            if since_flush >= 20:
+                                self.media.write_official_index(official_idx)
+                                since_flush = 0
+                    except Exception as exc:
+                        with prog_lock:
+                            for ref_eid, ref_mtype, _ in task['refs']:
+                                media_errors.append({'exam_id': ref_eid, 'media_type': ref_mtype, 'message': str(exc)})
+
+        if sync_figures:
+            for eid in target_ids:
+                pkg = self.repo.get_official_package(eid)
+                if isinstance(pkg, dict):
+                    fig_dl, fig_bytes = self._sync_exam_figures(transport, eid, pkg, official_idx=official_idx)
+                    if fig_dl > 0:
+                        downloaded += fig_dl
+                        downloaded_bytes += fig_bytes
+                        dirty = True
+
+        for eid in list(official_idx.keys()):
+            if not official_idx.get(eid):
                 official_idx.pop(eid, None)
 
-        if not partial:
+        if not partial and prune_unselected_mismatched:
             for eid in deleted_ids:
                 old_entry = official_idx.pop(eid, None)
                 if isinstance(old_entry, dict):
@@ -1028,14 +1245,16 @@ class SyncService:
         new_pkg: dict[str, Any],
         upstream_release_id: str | None,
         manifest_changed_parts: list[str],
+        replaced: bool = False,
     ) -> str:
         override = self.repo.get_override(exam_id)
         if not override or not override.get('parts_data'):
-            return 'updated'
+            return 'replaced' if replaced else 'updated'
 
         old_official = old_pkg.get('official') or {}
         new_official = new_pkg.get('official') or {}
         new_rev = int(new_pkg.get('revision') or 0)
+        new_uid = str(new_pkg.get('exam_uid') or '').strip()
 
         official_changed_parts = {
             p for p in PART_KEYS if get_part_data(old_official, p) != get_part_data(new_official, p)
@@ -1056,14 +1275,14 @@ class SyncService:
                 # Official now matches user's local change -> seamlessly absorbed!
                 parts_data.pop(p, None)
                 absorbed_any = True
-            elif p in official_changed_parts:
-                # Both local and official changed this part to different values -> conflict!
+            elif replaced or p in official_changed_parts:
+                # Replaced exam instance or same part changed differently -> conflict!
                 conflict_parts.append(p)
             # Else: disjoint parts -> keep local_val, other parts inherit new_official automatically
 
         if not parts_data:
             conflict_answers = list(override.get('conflict_answer_units') or [])
-            ignored_ans_rev = override.get('ignored_answer_official_revision')
+            ignored_ans_rev = None if replaced else override.get('ignored_answer_official_revision')
             if conflict_answers or ignored_ans_rev is not None:
                 override['parts_data'] = {}
                 override['conflict_parts'] = []
@@ -1074,8 +1293,17 @@ class SyncService:
             return 'auto_absorbed'
 
         override['parts_data'] = parts_data
+        if replaced:
+            override['ignored_official_revision'] = None
+            override['ignored_official_exam_uid'] = None
         if conflict_parts:
-            if override.get('ignored_official_revision') == new_rev:
+            ignored_uid = str(override.get('ignored_official_exam_uid') or '').strip()
+            ignore_matches = (
+                not replaced
+                and override.get('ignored_official_revision') == new_rev
+                and (not ignored_uid or not new_uid or ignored_uid == new_uid)
+            )
+            if ignore_matches:
                 override['sync_status'] = 'conflict' if override.get('conflict_answer_units') else 'local_ahead'
                 override['conflict_parts'] = []
                 override['pending_official_revision'] = new_rev if override.get('conflict_answer_units') else None
@@ -1084,11 +1312,16 @@ class SyncService:
             override['sync_status'] = 'conflict'
             override['conflict_parts'] = sorted(conflict_parts, key=lambda x: PART_KEYS.index(x))
             override['pending_official_revision'] = new_rev
+            if replaced:
+                override['replaced_official_exam'] = True
+                override['pending_official_exam_uid'] = new_uid or None
             self.repo.save_override(exam_id, override)
             return 'conflict'
 
         override['base_revision'] = new_rev
         override['base_version'] = new_pkg.get('version') or override.get('base_version')
+        if new_uid:
+            override['base_exam_uid'] = new_uid
         override['base_release_id'] = upstream_release_id
         override['sync_status'] = 'conflict' if override.get('conflict_answer_units') else 'local_ahead'
         override['conflict_parts'] = []
@@ -1104,23 +1337,25 @@ class SyncService:
         new_pkg: dict[str, Any],
         upstream_release_id: str | None,
         answer_diffs: list[dict[str, Any]],
+        replaced: bool = False,
     ) -> str:
         """Reconcile sparse local/answers/{exam_id} overlays when official answers change."""
-        if not answer_diffs:
+        if not answer_diffs and not replaced:
             return 'updated'
         local_answers = self.repo.list_local_answers(exam_id)
         if not local_answers:
-            return 'updated'
+            return 'replaced' if replaced else 'updated'
 
         old_answers = old_pkg.get('answers') or {}
         new_answers = new_pkg.get('answers') or {}
         new_rev = int(new_pkg.get('revision') or 0)
-        changed_units = {d['unit_id'] for d in answer_diffs}
+        new_uid = str(new_pkg.get('exam_uid') or '').strip()
+        target_units = set(local_answers.keys()) if replaced else (set(local_answers.keys()) & {d['unit_id'] for d in answer_diffs})
 
         conflict_units: list[str] = []
         absorbed_any = False
 
-        for uid in sort_answer_units(set(local_answers.keys()) & changed_units):
+        for uid in sort_answer_units(target_units):
             local_val = answer_comparable_result(local_answers[uid], ignore_source_meta=True)
             new_val = answer_comparable_result(new_answers.get(uid), ignore_source_meta=True)
             old_val = answer_comparable_result(old_answers.get(uid), ignore_source_meta=True)
@@ -1128,16 +1363,20 @@ class SyncService:
                 # Official now matches local answer -> auto-absorb!
                 self.repo.delete_local_answer(exam_id, uid)
                 absorbed_any = True
-            elif local_val != old_val or uid not in old_answers:
-                # Both local and official changed/added differently -> answer conflict
+            elif replaced or local_val != old_val or uid not in old_answers:
+                # Replaced exam instance or both local and official changed differently -> answer conflict
                 conflict_units.append(uid)
 
         if not conflict_units:
-            return 'auto_absorbed' if absorbed_any else 'updated'
+            return 'auto_absorbed' if absorbed_any else ('replaced' if replaced else 'updated')
 
         override = self.repo.get_override(exam_id)
-        if override and override.get('ignored_answer_official_revision') == new_rev:
-            return 'updated'
+        if override and not replaced:
+            ignored_ans_uid = str(override.get('ignored_answer_official_exam_uid') or '').strip()
+            if override.get('ignored_answer_official_revision') == new_rev and (
+                not ignored_ans_uid or not new_uid or ignored_ans_uid == new_uid
+            ):
+                return 'updated'
 
         if override is None:
             manifest = self.repo.get_official_manifest() or {}
@@ -1145,6 +1384,7 @@ class SyncService:
                 'exam_id': exam_id,
                 'metadata': deepcopy(new_pkg.get('metadata') or old_pkg.get('metadata') or {}),
                 'base_release_id': upstream_release_id or manifest.get('release_id'),
+                'base_exam_uid': str(old_pkg.get('exam_uid') or ''),
                 'base_revision': int(old_pkg.get('revision') or new_rev),
                 'base_version': old_pkg.get('version') or '',
                 'source_type': 'user_edit',
@@ -1156,6 +1396,11 @@ class SyncService:
         override['sync_status'] = 'conflict'
         override['conflict_answer_units'] = sort_answer_units(conflict_units)
         override['pending_official_revision'] = new_rev
+        if replaced:
+            override['ignored_answer_official_revision'] = None
+            override['ignored_answer_official_exam_uid'] = None
+            override['replaced_official_exam'] = True
+            override['pending_official_exam_uid'] = new_uid or None
         self.repo.save_override(exam_id, override)
         return 'conflict'
 
@@ -1234,6 +1479,7 @@ class SyncService:
             out.append({
                 'exam_id': eid,
                 'title': meta.get('title') or eid,
+                'replaced_official_exam': bool(ov.get('replaced_official_exam')),
                 'base_revision': ov.get('base_revision', 0),
                 'base_version': ov.get('base_version') or f"v{ov.get('base_revision', 0)}.0",
                 'official_revision': pkg.get('revision', 0),
@@ -1335,19 +1581,48 @@ class SyncService:
             if action == 'use_official':
                 for uid in conflict_answer_units:
                     self.repo.delete_local_answer(exam_id, uid)
-                self.repo.delete_override(exam_id)
-                self.catalogue.refresh()
-                return {'exam_id': exam_id, 'action': action, 'sync_status': 'up_to_date', 'official_revision': official_rev}
-
-            if action == 'keep_local':
-                if ov.get('conflict_parts') or ov.get('parts_data'):
-                    ov['ignored_official_revision'] = official_rev
-                if conflict_answer_units:
-                    ov['ignored_answer_official_revision'] = official_rev
+                parts_data = deepcopy(ov.get('parts_data') or {})
+                conflict_parts = list(ov.get('conflict_parts') or [])
+                if ov.get('replaced_official_exam') or not conflict_parts:
+                    parts_data = {}
+                else:
+                    for p in conflict_parts:
+                        parts_data.pop(p, None)
+                if not parts_data:
+                    self.repo.delete_override(exam_id)
+                    if self.catalogue is not None:
+                        self.catalogue.refresh()
+                    return {'exam_id': exam_id, 'action': action, 'sync_status': 'up_to_date', 'official_revision': official_rev}
+                manifest = self.repo.get_official_manifest() or {}
+                ov['parts_data'] = parts_data
+                ov['base_revision'] = official_rev
+                ov['base_exam_uid'] = str(eff.get('exam_uid') or '')
+                ov['base_release_id'] = manifest.get('release_id')
                 ov['sync_status'] = 'local_ahead'
                 ov['conflict_parts'] = []
                 ov['conflict_answer_units'] = []
                 ov['pending_official_revision'] = None
+                ov['replaced_official_exam'] = False
+                ov['pending_official_exam_uid'] = None
+                self.repo.save_override(exam_id, ov)
+                if self.catalogue is not None:
+                    self.catalogue.refresh()
+                return {'exam_id': exam_id, 'action': action, 'sync_status': 'local_ahead', 'official_revision': official_rev}
+
+            if action == 'keep_local':
+                official_uid = str(eff.get('exam_uid') or '').strip() or None
+                if ov.get('conflict_parts') or ov.get('parts_data'):
+                    ov['ignored_official_revision'] = official_rev
+                    ov['ignored_official_exam_uid'] = official_uid
+                if conflict_answer_units:
+                    ov['ignored_answer_official_revision'] = official_rev
+                    ov['ignored_answer_official_exam_uid'] = official_uid
+                ov['sync_status'] = 'local_ahead'
+                ov['conflict_parts'] = []
+                ov['conflict_answer_units'] = []
+                ov['pending_official_revision'] = None
+                ov['replaced_official_exam'] = False
+                ov['pending_official_exam_uid'] = None
                 if note:
                     ov['note'] = note
                 self.repo.save_override(exam_id, ov)
@@ -1427,6 +1702,7 @@ class SyncService:
             manifest = self.repo.get_official_manifest() or {}
             ov['parts_data'] = parts_data
             ov['base_revision'] = official_rev
+            ov['base_exam_uid'] = str(eff.get('exam_uid') or '')
             ov['base_release_id'] = manifest.get('release_id')
             ov['source_type'] = 'user_edit'
             ov['applied_patch_id'] = None
@@ -1435,7 +1711,11 @@ class SyncService:
             ov['conflict_answer_units'] = []
             ov['pending_official_revision'] = None
             ov['ignored_official_revision'] = None
+            ov['ignored_official_exam_uid'] = None
             ov['ignored_answer_official_revision'] = None
+            ov['ignored_answer_official_exam_uid'] = None
+            ov['replaced_official_exam'] = False
+            ov['pending_official_exam_uid'] = None
             if note:
                 ov['note'] = note
             saved = self.repo.save_override(exam_id, ov)

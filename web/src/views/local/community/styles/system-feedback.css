@@ -51,7 +51,7 @@
   color: #9a5d14;
 }
 
-/* 提示横幅 */
+/* 表单内嵌相似改进提示条 */
 .usf-banner {
   padding: 10px 14px;
   border-radius: 8px;
@@ -63,32 +63,10 @@
   flex-shrink: 0;
 }
 
-.usf-banner.ok {
-  background: #e8f3ec;
-  border: 1px solid #c5e0cf;
-  color: #1f5c43;
-}
-
-.usf-banner.err {
-  background: #fdecec;
-  border: 1px solid #f2c2c2;
-  color: #a12c2c;
-}
-
 .usf-banner.hint {
   background: #fdf3e2;
   border: 1px solid #efd5a6;
   color: #825218;
-}
-
-.usf-banner-close {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 2px 6px;
 }
 
 /* 筛选条 */

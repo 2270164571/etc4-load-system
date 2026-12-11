@@ -60,7 +60,7 @@ export function useWorkbench(){
   const settingsTab=ref<'content'|'layout'>('content'),tasksOpen=ref(false),previewJobId=ref<string|null>(null)
   const clearingJobs=ref(false),jobNotice=ref(''),jobError=ref(''),syncAlertCount=ref(0)
   const previewPending=computed(()=>previewJobId.value!==null)
-  let timer:ReturnType<typeof setInterval>|undefined,hbTimer:ReturnType<typeof setInterval>|undefined,previewVersion=0,polling=false,jobsVersion=0
+  let timer:ReturnType<typeof setInterval>|undefined,previewVersion=0,polling=false,jobsVersion=0
   const visible=computed(()=>exams.value.filter(e=>e.level===level.value&&(!selectedYears.value.length||selectedYears.value.includes(e.year))&&(!query.value||(e.title+`${e.year}年${e.month}月第${e.set_number}套`).replace(/\s/g,'').includes(query.value.replace(/\s/g,'')))&&(status.value==='all'||e.status===status.value)))
   const selected=computed(()=>exams.value.filter(e=>selectedIds.value.includes(e.id)))
   const completion=useCompletion(selected,activeExam,parts,exams)
@@ -196,8 +196,7 @@ export function useWorkbench(){
     if(format.value==='txt'||format.value==='source_pdf')settingsTab.value='content'
     if(format.value==='source_pdf')tab.value='source'
   })
-  async function backgroundSyncAndHeartbeat(){
-    try{await communityApi.heartbeat()}catch{/* silent */}
+  async function backgroundSync(){
     try{
       const st=await communityApi.syncStatus()
       let alerts=st.conflict_count||0
@@ -216,8 +215,8 @@ export function useWorkbench(){
     },delay)
   }
   function catalogueChanged(){void load()}
-  onMounted(async()=>{window.addEventListener('exam-catalogue-changed',catalogueChanged);await load();await pollJobs();void backgroundSyncAndHeartbeat();scheduleNextPoll();hbTimer=setInterval(()=>{if(typeof document==='undefined'||!document.hidden)void communityApi.heartbeat().catch(()=>{})},240000)})
-  onUnmounted(()=>{if(timer)clearTimeout(timer);if(hbTimer)clearInterval(hbTimer);window.removeEventListener('exam-catalogue-changed',catalogueChanged)})
+  onMounted(async()=>{window.addEventListener('exam-catalogue-changed',catalogueChanged);await load();await pollJobs();void backgroundSync();scheduleNextPoll()})
+  onUnmounted(()=>{if(timer)clearTimeout(timer);window.removeEventListener('exam-catalogue-changed',catalogueChanged)})
   return {...completion,exams,level,years,selectedYears,selectedIds,parts,query,status,format,mode,allowWarnings,includeAudio,includeAnswers,answerMode,layout,jobs,tasks,taskCounts,busyTaskCount,loading,submitting,error,counts,pdfAvailable,activeExam,preview,previewLoading,pdfPreview,previewPending,tab,settingsTab,tasksOpen,clearingJobs,jobNotice,jobError,syncAlertCount,clearJobs,cancelTask,clearTasks,visible,selected,allSelected,problems,hasMissing,canExport,busyJobs,toggleExam,toggleAll,toggleYear,togglePart,toggleReading,openExam,submit,refresh,resetLayout:()=>Object.assign(layout,defaultLayout)}
 }
 

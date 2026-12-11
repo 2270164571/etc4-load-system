@@ -80,10 +80,10 @@ class AnswersTest(AnswersFixture):
         self.assertEqual(run['status'],'failed')
         self.assertEqual(self.document('reading_c-0'),before)
 
-    def test_changed_source_marks_saved_answer_stale(self):
+    def test_changed_source_does_not_mark_saved_answer_stale(self):
         self.generate('reading_a')
         self.catalogue.row['_data']['reading']['section_a']['paragraphs'][0]+=' New information.'
-        self.assertTrue(self.document('reading_a')['stale'])
+        self.assertFalse(self.document('reading_a')['stale'])
 
     def test_changed_source_during_generation_does_not_publish(self):
         changed=False

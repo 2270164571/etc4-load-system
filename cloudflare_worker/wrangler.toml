@@ -17,3 +17,8 @@ INBOX_REPO_BRANCH = "main"
 # [[kv_namespaces]]
 # binding = "ADMIN_KEYS"
 # id = "<你的KV_NAMESPACE_ID>"
+
+# 大文件媒体（PDF / 音频 / 图片）私有 R2 存储桶
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "etc46-exam-media"

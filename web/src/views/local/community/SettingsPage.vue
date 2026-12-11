@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onActivated, onDeactivated, onBeforeUnmount } from 'vue'
-import type { MediaSummary, RemoteAuthStatus, SyncSettings } from '../../../api/community-types'
+import type { MediaSummary, PdfModelsStatus, RemoteAuthStatus, SyncSettings } from '../../../api/community-types'
 import type { AnswerModelSettings } from '../../../api/answer-types'
 import { communityApi } from '../../../api/modules/community'
 import { answersApi } from '../../../api/modules/answers'
@@ -9,21 +9,19 @@ import {
   type SpeakLabModelsConfig,
   type SpeakLabModelsStatus,
 } from '../../../api/modules/speaklab'
-import { useWorkbenchContext } from '../workbench/composables/useWorkbench'
 import { showPopup } from '../../../composables/useFeedbackPopup'
 import Icon from '../../../components/Icon.vue'
+import GithubAuthArt from '../../../components/GithubAuthArt.vue'
 import SpeechModelCard, { type SpeechModelFormState } from './components/SpeechModelCard.vue'
 import './styles/community.css'
 
-const { exams } = useWorkbenchContext()
 const syncForm = ref<SyncSettings | null>(null)
 const remoteAuth = ref<RemoteAuthStatus | null>(null)
 const manualAccessKey = ref('')
 const mediaSum = ref<MediaSummary | null>(null)
-const mediaExamId = ref('')
-const mediaType = ref<'exam_pdf' | 'answer_pdf' | 'audio'>('exam_pdf')
-const mediaFile = ref<File | null>(null)
-const packFolder = ref('')
+const pdfModels = ref<PdfModelsStatus | null>(null)
+const pdfDetecting = ref(false)
+const pdfPythonPath = ref('')
 
 const aiForm = ref<AnswerModelSettings & { api_key: string; clear_key: boolean }>({
   provider: 'compatible',
@@ -174,6 +172,9 @@ async function loadAll() {
   void communityApi
     .getSyncSettings()
     .then((s) => {
+      if (!s.local_sync_available) {
+        s.mode = 'remote_http'
+      }
       syncForm.value = s
     })
     .catch(onLoadError)
@@ -189,9 +190,15 @@ async function loadAll() {
     .mediaSummary()
     .then((m) => {
       mediaSum.value = m
-      if (!mediaExamId.value && exams.value[0]) mediaExamId.value = exams.value[0].id
     })
     .catch(onLoadError)
+
+  void communityApi
+    .getPdfModels()
+    .then((res) => {
+      applyPdfModels(res)
+    })
+    .catch(() => {})
 
   void answersApi
     .settings()
@@ -216,6 +223,38 @@ async function loadAll() {
     .catch(() => {
       scheduleStatusPoll()
     })
+}
+
+const DEFAULT_REMOTE_RELEASE_URL = 'https://api.2270164.xyz'
+const DEFAULT_REMOTE_INBOX_URL = 'https://api.2270164.xyz/inbox'
+
+function onSyncModeChange() {
+  if (!syncForm.value) return
+  if (syncForm.value.mode === 'remote_http') {
+    if (!syncForm.value.release_base_url?.trim()) {
+      syncForm.value.release_base_url = DEFAULT_REMOTE_RELEASE_URL
+    }
+    if (!syncForm.value.inbox_api_url?.trim()) {
+      syncForm.value.inbox_api_url = DEFAULT_REMOTE_INBOX_URL
+    }
+  } else if (syncForm.value.mode === 'local_dir') {
+    if (!syncForm.value.releases_dir?.trim()) {
+      syncForm.value.releases_dir = '../四六级试卷管理系统/data/releases/current'
+    }
+    if (!syncForm.value.inbox_dir?.trim()) {
+      syncForm.value.inbox_dir = '../四六级试卷管理系统/data/remote_inbox'
+    }
+  } else if (syncForm.value.mode === 'local_http') {
+    if (!syncForm.value.admin_base_url?.trim()) {
+      syncForm.value.admin_base_url = 'http://127.0.0.1:8766'
+    }
+  }
+}
+
+function resetRemoteSyncUrls() {
+  if (!syncForm.value) return
+  syncForm.value.release_base_url = DEFAULT_REMOTE_RELEASE_URL
+  syncForm.value.inbox_api_url = DEFAULT_REMOTE_INBOX_URL
 }
 
 async function saveSync() {
@@ -325,36 +364,39 @@ function onAuthWindowMessage(ev: MessageEvent) {
   }
 }
 
-async function uploadMedia() {
-  if (!mediaExamId.value || !mediaFile.value) return
-  busy.value = true
+function applyPdfModels(res: PdfModelsStatus) {
+  pdfModels.value = res
+  pdfPythonPath.value = res.config.python_executable
+}
+
+async function detectPdfModels() {
+  pdfDetecting.value = true
   try {
-    await communityApi.uploadLocalMedia(mediaExamId.value, mediaType.value, mediaFile.value)
-    mediaFile.value = null
-    mediaSum.value = await communityApi.mediaSummary()
-    window.dispatchEvent(new Event('exam-catalogue-changed'))
-    await showPopup('success', '媒体导入成功', '已导入本地媒体文件并更新挂载索引。')
+    const res = await communityApi.detectPdfModels()
+    applyPdfModels(res)
+    const okCount = Number(res.rapidocr.available) + Number(res.marker.available) + Number(res.mineru.available)
+    await showPopup(
+      okCount === 3 ? 'success' : okCount > 0 ? 'info' : 'warn',
+      'PDF 识别模型检测完成',
+      `RapidOCR：${res.rapidocr.available ? '可用' : '未安装'}；Marker：${res.marker.available ? '可用' : '未安装'}；MinerU：${res.mineru.available ? '可用' : '未安装'}`,
+    )
   } catch (e) {
-    await showPopup('error', '导入本地媒体失败', (e as Error).message)
+    await showPopup('error', '检测 PDF 模型失败', (e as Error).message)
   } finally {
-    busy.value = false
+    pdfDetecting.value = false
   }
 }
 
-async function importPack() {
-  if (!packFolder.value.trim()) return
+async function savePdfModels() {
   busy.value = true
   try {
-    const res = await communityApi.importMediaPack(packFolder.value.trim())
-    mediaSum.value = await communityApi.mediaSummary()
-    window.dispatchEvent(new Event('exam-catalogue-changed'))
-    await showPopup(
-      res.errors.length ? 'warn' : 'success',
-      '资源包导入完成',
-      `成功 ${res.imported} 个，跳过 ${res.skipped} 个${res.errors.length ? `，失败 ${res.errors.length} 个` : ''}。`,
-    )
+    const res = await communityApi.savePdfModels({
+      python_executable: pdfPythonPath.value,
+    })
+    applyPdfModels(res)
+    await showPopup('success', 'Python 环境已保存', '已更新 PDF 识别 Python 路径并完成重新检测。')
   } catch (e) {
-    await showPopup('error', '批量导入资源包失败', (e as Error).message)
+    await showPopup('error', '保存 Python 配置失败', (e as Error).message)
   } finally {
     busy.value = false
   }
@@ -572,54 +614,273 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <!-- Top-row Media Coverage KPIs -->
+    <div v-if="mediaSum" class="comm-grid-4" style="margin-bottom:14px">
+      <div class="comm-kpi"><div class="comm-kpi-label">原卷 PDF 覆盖</div><div class="comm-kpi-value">{{ mediaSum.coverage.exam_pdf }} / {{ mediaSum.total_exams }}</div></div>
+      <div class="comm-kpi"><div class="comm-kpi-label">答案 PDF 覆盖</div><div class="comm-kpi-value">{{ mediaSum.coverage.answer_pdf }} / {{ mediaSum.total_exams }}</div></div>
+      <div class="comm-kpi"><div class="comm-kpi-label">听力音频覆盖</div><div class="comm-kpi-value">{{ mediaSum.coverage.audio }} / {{ mediaSum.total_exams }}</div></div>
+      <div class="comm-kpi">
+        <div class="comm-kpi-label">官方同步 / 本地覆盖占用</div>
+        <div class="comm-kpi-value" style="font-size:15px">{{ fmtBytes(mediaSum.disk_bytes.official_media) }}</div>
+        <div class="small muted">本地覆盖：{{ fmtBytes(mediaSum.disk_bytes.local_media) }}</div>
+      </div>
+    </div>
+
     <div class="comm-grid-2">
       <!-- Sync & Telemetry -->
-      <div v-if="syncForm" class="comm-card">
-        <h2>同步通道与匿名统计</h2>
-        <p class="small muted" style="margin:4px 0 12px">本机匿名客户端 ID：<code>{{ syncForm.client_id }}</code>（纯随机 UUID，不含任何个人或路径信息）</p>
-
-        <div class="comm-form-row">
-          <label>传输模式</label>
-          <input class="comm-input" value="云端开源分发（GitHub 私有库网关）" readonly />
+      <div v-if="syncForm" class="comm-card sync-channel-card">
+        <div class="sl-ai-head">
+          <div>
+            <h2>同步通道与匿名统计</h2>
+            <p class="small muted" style="margin:4px 0 0">
+              本机匿名客户端 ID：<code>{{ syncForm.client_id }}</code>（纯随机 UUID，不含任何个人或路径信息）
+            </p>
+          </div>
+          <span class="sl-ai-save-pill" :class="syncForm.mode === 'remote_http' ? 'saved' : 'neutral'">
+            {{ syncForm.mode === 'remote_http' ? '云端分发' : syncForm.mode === 'local_dir' ? '本地目录' : '本地服务' }}
+          </span>
         </div>
 
-        <div class="comm-form-row"><label>远端发布清单基址 URL（Cloudflare Worker 地址）</label><input v-model="syncForm.release_base_url" class="comm-input" placeholder="https://api.2270164.xyz" /></div>
-        <div class="comm-form-row"><label>远端上行中转接口 URL（可选）</label><input v-model="syncForm.inbox_api_url" class="comm-input" placeholder="https://api.example.com" /></div>
+        <div class="comm-form-row">
+          <label for="sync-mode-select">传输模式</label>
+          <select
+            v-if="syncForm.local_sync_available"
+            id="sync-mode-select"
+            v-model="syncForm.mode"
+            class="comm-input"
+            @change="onSyncModeChange"
+          >
+            <option value="remote_http">云端开源分发（GitHub 私有库网关）</option>
+            <option value="local_dir">本地目录直连（同机管理端）</option>
+            <option value="local_http">本地管理端服务（HTTP 127.0.0.1:8766）</option>
+          </select>
+          <input id="sync-mode-select" v-else class="comm-input" value="云端开源分发（GitHub 私有库网关）" readonly />
+        </div>
 
-        <div class="comm-form-row" style="padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;margin-top:8px">
-          <label style="margin-bottom:6px;display:block">GitHub 点赞授权与 30 天访问密钥</label>
-          <p v-if="remoteAuth?.has_access_key" class="small" style="margin:0 0 8px">
-            当前状态：
-            <strong v-if="remoteAuth.expired" style="color:#dc2626">已过期，请重新验证</strong>
-            <strong v-else-if="remoteAuth.permanent" style="color:#16a34a">已授权（永久密钥）</strong>
-            <strong v-else style="color:#16a34a">已授权</strong>
-            <span v-if="remoteAuth.github_login">（{{ remoteAuth.permanent ? '来源' : 'GitHub' }}：<code>{{ remoteAuth.github_login }}</code>）</span>
-            <span v-if="remoteAuth.permanent">· 永不过期</span>
-            <span v-else-if="!remoteAuth.expired && remoteAuth.days_left">· 剩余 {{ remoteAuth.days_left }} 天</span>
-            · 密钥：<code>{{ remoteAuth.access_key_masked }}</code>
-          </p>
-          <p v-else class="small muted" style="margin:0 0 8px">
-            尚未获取访问密钥。请点击下方按钮完成 GitHub Star 验证（单次验证有效期 30 天，支持同一账号多设备各自签发）。
-          </p>
-          <div class="community-actions" style="margin-bottom:10px">
-            <button type="button" class="primary-button" :disabled="busy" @click="startGithubStarAuth">使用 GitHub 验证并获取密钥</button>
-            <button v-if="remoteAuth?.has_access_key" type="button" class="secondary-button" :disabled="busy" @click="refreshRemoteAuth(true)">校验密钥</button>
-            <button v-if="remoteAuth?.has_access_key" type="button" class="secondary-button" :disabled="busy" @click="clearRemoteAccessKey">清除密钥</button>
+        <template v-if="syncForm.mode === 'remote_http' || !syncForm.local_sync_available">
+          <div class="comm-form-row">
+            <label for="sync-release-url">远端发布清单基址 URL（Cloudflare Worker 地址）</label>
+            <input id="sync-release-url" v-model="syncForm.release_base_url" class="comm-input" placeholder="https://api.2270164.xyz" />
           </div>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input v-model="manualAccessKey" class="comm-input" placeholder="或手动粘贴访问密钥（etc46.v1.... / etc46.adm.v1....）" style="flex:1" />
+          <div class="comm-form-row">
+            <label for="sync-inbox-url">远端上行中转接口 URL（可选）</label>
+            <input id="sync-inbox-url" v-model="syncForm.inbox_api_url" class="comm-input" placeholder="https://api.2270164.xyz/inbox" />
+          </div>
+        </template>
+
+        <template v-else-if="syncForm.mode === 'local_dir'">
+          <div class="comm-form-row">
+            <label for="sync-releases-dir">本地发布目录（releases_dir）</label>
+            <input id="sync-releases-dir" v-model="syncForm.releases_dir" class="comm-input" placeholder="../四六级试卷管理系统/data/releases/current" />
+          </div>
+          <div class="comm-form-row">
+            <label for="sync-inbox-dir">本地收件箱目录（inbox_dir）</label>
+            <input id="sync-inbox-dir" v-model="syncForm.inbox_dir" class="comm-input" placeholder="../四六级试卷管理系统/data/remote_inbox" />
+          </div>
+        </template>
+
+        <template v-else-if="syncForm.mode === 'local_http'">
+          <div class="comm-form-row">
+            <label for="sync-admin-url">本地管理端服务地址（admin_base_url）</label>
+            <input id="sync-admin-url" v-model="syncForm.admin_base_url" class="comm-input" placeholder="http://127.0.0.1:8766" />
+          </div>
+        </template>
+
+        <div class="comm-form-row">
+          <label class="comm-check-label"><input v-model="syncForm.auto_check_on_startup" type="checkbox" />启动工作台时后台静默检查官方更新</label>
+          <label class="comm-check-label"><input v-model="syncForm.telemetry_enabled" type="checkbox" />允许上报轻量匿名使用事件（仅 5 类：心跳/浏览/导出/查更/补丁应用）</label>
+        </div>
+
+        <div class="sync-actions-bar">
+          <button
+            v-if="syncForm.mode === 'remote_http' || !syncForm.local_sync_available"
+            type="button"
+            class="secondary-button"
+            :disabled="busy || (syncForm.release_base_url.trim() === DEFAULT_REMOTE_RELEASE_URL && syncForm.inbox_api_url.trim() === DEFAULT_REMOTE_INBOX_URL)"
+            title="恢复两个远端仓库网关的默认 URL"
+            @click="resetRemoteSyncUrls"
+          >
+            恢复默认
+          </button>
+          <div class="sync-actions-right">
+            <button type="button" class="secondary-button" :disabled="busy" @click="testSync"><Icon name="sync" />测试通道连通性</button>
+            <button type="button" class="primary-button" :disabled="busy" @click="saveSync"><Icon name="check" />保存同步设置</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standalone GitHub Star Auth & Access Key Card -->
+      <div class="comm-card gh-auth-card">
+        <div class="sl-ai-head">
+          <div>
+            <h2>GitHub 点赞授权与访问密钥</h2>
+            <p class="small muted" style="margin:4px 0 0">通过 GitHub Star 验证获取 30 天访问密钥，或手动粘贴管理端签发的永久密钥。</p>
+          </div>
+          <span
+            class="sl-ai-save-pill"
+            :class="!remoteAuth?.has_access_key ? 'neutral' : remoteAuth.expired ? 'error' : 'saved'"
+          >
+            {{
+              !remoteAuth?.has_access_key
+                ? '未授权'
+                : remoteAuth.expired
+                  ? '已过期'
+                  : remoteAuth.permanent
+                    ? '永久密钥'
+                    : remoteAuth.days_left
+                      ? `剩余 ${remoteAuth.days_left} 天`
+                      : '已授权'
+            }}
+          </span>
+        </div>
+
+        <div class="comm-form-row" style="margin-bottom:14px">
+          <label for="manual-access-key">访问密钥</label>
+          <div class="gh-manual-row">
+            <input
+              id="manual-access-key"
+              v-model="manualAccessKey"
+              class="comm-input"
+              placeholder="粘贴访问密钥（etc46.v1.... / etc46.adm.v1....）"
+            />
             <button type="button" class="secondary-button" :disabled="busy || !manualAccessKey.trim()" @click="saveManualAccessKey">保存密钥</button>
           </div>
         </div>
 
-        <div class="comm-form-row">
-          <label style="display:flex;align-items:center;gap:8px;font-weight:500"><input v-model="syncForm.auto_check_on_startup" type="checkbox" />启动工作台时后台静默检查官方更新</label>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:500"><input v-model="syncForm.telemetry_enabled" type="checkbox" />允许上报轻量匿名使用事件（仅 5 类：心跳/浏览/导出/查更/补丁应用）</label>
+        <GithubAuthArt
+          :activated="Boolean(remoteAuth?.has_access_key)"
+          :expired="Boolean(remoteAuth?.expired)"
+        />
+
+        <div v-if="remoteAuth?.has_access_key" class="gh-auth-status-box">
+          <div class="gh-auth-status-row">
+            <span class="gh-auth-label">授权状态</span>
+            <strong :class="remoteAuth.expired ? 'gh-text-danger' : 'gh-text-ok'">
+              {{
+                remoteAuth.expired
+                  ? '已过期，请重新验证'
+                  : remoteAuth.permanent
+                    ? '已授权（永久有效）'
+                    : '已授权（30 天有效）'
+              }}
+            </strong>
+          </div>
+          <div v-if="remoteAuth.github_login" class="gh-auth-status-row">
+            <span class="gh-auth-label">{{ remoteAuth.permanent ? '密钥来源' : 'GitHub 账号' }}</span>
+            <code>{{ remoteAuth.github_login }}</code>
+          </div>
+          <div v-if="remoteAuth.access_key_masked" class="gh-auth-status-row">
+            <span class="gh-auth-label">当前密钥</span>
+            <code>{{ remoteAuth.access_key_masked }}</code>
+          </div>
         </div>
 
-        <div class="community-actions">
-          <button class="primary-button" :disabled="busy" @click="saveSync"><Icon name="check" />保存同步设置</button>
-          <button class="secondary-button" :disabled="busy" @click="testSync"><Icon name="sync" />测试通道连通性</button>
+        <div class="gh-auth-actions-right">
+          <button v-if="remoteAuth?.has_access_key" type="button" class="secondary-button" :disabled="busy" @click="refreshRemoteAuth(true)">校验密钥</button>
+          <button v-if="remoteAuth?.has_access_key" type="button" class="secondary-button" :disabled="busy" @click="clearRemoteAccessKey">清除密钥</button>
+          <button type="button" class="primary-button" :disabled="busy" @click="startGithubStarAuth">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            前往 GitHub 点赞获取密钥
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: PDF Recognition Models (left) + Personal AI Model (right) -->
+    <div class="comm-grid-2">
+      <!-- PDF Recognition Models Detection & Config -->
+      <div class="comm-card sync-channel-card">
+        <div class="sl-ai-head">
+          <div>
+            <h2>PDF 识别模型检测与配置</h2>
+            <p class="small muted" style="margin:4px 0 0">检测 RapidOCR、Marker 与 MinerU 三个 PDF 识别模型的安装状态，可指定 Python 解释器路径。</p>
+          </div>
+          <span
+            v-if="pdfModels"
+            class="sl-ai-save-pill"
+            :class="pdfModels.rapidocr.available && pdfModels.marker.available && pdfModels.mineru.available ? 'saved' : pdfModels.rapidocr.available || pdfModels.marker.available || pdfModels.mineru.available ? 'saving' : 'error'"
+          >
+            {{
+              pdfModels.rapidocr.available && pdfModels.marker.available && pdfModels.mineru.available
+                ? '三引擎就绪'
+                : pdfModels.rapidocr.available || pdfModels.marker.available || pdfModels.mineru.available
+                  ? '部分可用'
+                  : '未检测到'
+            }}
+          </span>
+        </div>
+
+        <div class="pdf-engine-list">
+          <div class="pdf-engine-item">
+            <div class="pdf-engine-head">
+              <div>
+                <strong>RapidOCR</strong>
+                <span class="small muted" style="margin-left:6px">快速区域文字与公式 OCR</span>
+              </div>
+              <span class="sl-ai-save-pill" :class="pdfModels?.rapidocr.available ? 'saved' : 'error'">
+                {{ pdfModels?.rapidocr.available ? `已就绪${pdfModels.rapidocr.version ? ` v${pdfModels.rapidocr.version}` : ''}` : '未安装' }}
+              </span>
+            </div>
+            <p class="small muted" style="margin:6px 0 0">
+              {{ pdfModels?.rapidocr.message || '正在检测 RapidOCR 环境…' }}
+            </p>
+          </div>
+
+          <div class="pdf-engine-item">
+            <div class="pdf-engine-head">
+              <div>
+                <strong>Marker</strong>
+                <span class="small muted" style="margin-left:6px">高精度 PDF 版面解析（marker-pdf）</span>
+              </div>
+              <span class="sl-ai-save-pill" :class="pdfModels?.marker.available ? 'saved' : 'error'">
+                {{ pdfModels?.marker.available ? `已就绪${pdfModels.marker.version ? ` v${pdfModels.marker.version}` : ''}` : '未安装' }}
+              </span>
+            </div>
+            <p class="small muted" style="margin:6px 0 0">
+              {{ pdfModels?.marker.message || '正在检测 Marker 环境…' }}
+            </p>
+          </div>
+
+          <div class="pdf-engine-item">
+            <div class="pdf-engine-head">
+              <div>
+                <strong>MinerU</strong>
+                <span class="small muted" style="margin-left:6px">版面结构化与深度 OCR 提取</span>
+              </div>
+              <span class="sl-ai-save-pill" :class="pdfModels?.mineru.available ? 'saved' : 'error'">
+                {{ pdfModels?.mineru.available ? `已就绪${pdfModels.mineru.version ? ` (${pdfModels.mineru.version})` : ''}` : '未安装' }}
+              </span>
+            </div>
+            <p class="small muted" style="margin:6px 0 0">
+              {{ pdfModels?.mineru.message || '正在检测 MinerU 环境…' }}
+            </p>
+          </div>
+        </div>
+
+        <div class="comm-form-row" style="margin-top:12px">
+          <label for="pdf-python-input">Python 解释器路径（留空默认使用当前环境）</label>
+          <input
+            id="pdf-python-input"
+            v-model="pdfPythonPath"
+            class="comm-input"
+            placeholder="例如：.venv/Scripts/python.exe 或 D:\conda\envs\pdf\python.exe"
+          />
+          <p v-if="pdfModels?.resolved_python" class="small muted" style="margin:6px 0 0;word-break:break-all">
+            当前检测解释器：<code>{{ pdfModels.resolved_python }}</code>
+          </p>
+        </div>
+
+        <div class="sync-actions-bar">
+          <div class="sync-actions-right">
+            <button type="button" class="secondary-button" :disabled="busy || pdfDetecting" @click="detectPdfModels">
+              <Icon name="sync" />{{ pdfDetecting ? '检测中…' : '重新检测' }}
+            </button>
+            <button type="button" class="primary-button" :disabled="busy || pdfDetecting" @click="savePdfModels">
+              <Icon name="check" />保存配置
+            </button>
+          </div>
         </div>
       </div>
 
@@ -810,57 +1071,6 @@ onBeforeUnmount(() => {
         @refresh-status="refreshSpeechStatus"
       />
     </div>
-
-    <!-- Official + Local Large-File Media Manager -->
-    <div class="comm-card">
-      <h2>大文件媒体管理（原卷 PDF / 答案 PDF / 听力音频）</h2>
-      <p class="small muted" style="margin:4px 0 12px">官方原卷 PDF、答案 PDF、听力音频与写作插图会在首次冷启动时自动全量拉取，后续拉取更新时按 SHA256 自动增量同步；下方仅用于个人本地覆盖替换或导入外部补充包。</p>
-      <div v-if="mediaSum" class="comm-grid-4" style="margin-bottom:14px">
-        <div class="comm-kpi"><div class="comm-kpi-label">原卷 PDF 覆盖</div><div class="comm-kpi-value">{{ mediaSum.coverage.exam_pdf }} / {{ mediaSum.total_exams }}</div></div>
-        <div class="comm-kpi"><div class="comm-kpi-label">答案 PDF 覆盖</div><div class="comm-kpi-value">{{ mediaSum.coverage.answer_pdf }} / {{ mediaSum.total_exams }}</div></div>
-        <div class="comm-kpi"><div class="comm-kpi-label">听力音频覆盖</div><div class="comm-kpi-value">{{ mediaSum.coverage.audio }} / {{ mediaSum.total_exams }}</div></div>
-        <div class="comm-kpi">
-          <div class="comm-kpi-label">官方同步 / 本地覆盖占用</div>
-          <div class="comm-kpi-value" style="font-size:15px">{{ fmtBytes(mediaSum.disk_bytes.official_media) }}</div>
-          <div class="small muted">本地覆盖：{{ fmtBytes(mediaSum.disk_bytes.local_media) }}</div>
-        </div>
-      </div>
-
-      <div class="comm-grid-2">
-        <div class="comm-diff-item">
-          <h3>单套试卷导入本地媒体</h3>
-          <div class="comm-form-row" style="margin-top:8px">
-            <label>选择试卷</label>
-            <select v-model="mediaExamId" class="comm-select">
-              <option v-for="e in exams" :key="e.id" :value="e.id">{{ e.title }}（{{ e.id }}）</option>
-            </select>
-          </div>
-          <div class="comm-form-row">
-            <label>媒体类型</label>
-            <select v-model="mediaType" class="comm-select">
-              <option value="exam_pdf">原卷 PDF</option>
-              <option value="answer_pdf">答案 PDF</option>
-              <option value="audio">听力音频</option>
-            </select>
-          </div>
-          <div class="comm-form-row">
-            <label>本地文件</label>
-            <input type="file" class="comm-input" @change="(e) => { mediaFile = (e.target as HTMLInputElement).files?.[0] || null }" />
-          </div>
-          <button class="primary-button" :disabled="busy || !mediaExamId || !mediaFile" @click="uploadMedia"><Icon name="upload" />导入并挂载</button>
-        </div>
-
-        <div class="comm-diff-item">
-          <h3>批量导入本地资源包目录</h3>
-          <p class="small muted" style="margin:6px 0 10px">支持包含 <code>index.json</code> 的音频/媒体目录，或按 <code>cet4-2025-06-1.mp3 / -exam.pdf / -answer.pdf</code> 命名的文件夹。</p>
-          <div class="comm-form-row">
-            <label>本地资源包文件夹路径</label>
-            <input v-model="packFolder" class="comm-input" placeholder="例如：output/library/audio 或 D:\cet-media-pack" />
-          </div>
-          <button class="secondary-button" :disabled="busy || !packFolder.trim()" @click="importPack"><Icon name="download" />扫描并批量导入</button>
-        </div>
-      </div>
-    </div>
   </section>
 </template>
 
@@ -897,6 +1107,103 @@ onBeforeUnmount(() => {
   background: #fdecec;
   color: #a12c2c;
   border-color: #f2c0c0;
+}
+.sl-ai-save-pill.neutral {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+.comm-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sync-channel-card {
+  display: flex;
+  flex-direction: column;
+}
+.sync-actions-bar {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sync-actions-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gh-auth-card {
+  display: flex;
+  flex-direction: column;
+}
+.gh-auth-actions-right {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gh-auth-status-box {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gh-auth-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+.gh-auth-label {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.gh-text-ok {
+  color: #1c5b43;
+}
+.gh-text-danger {
+  color: #a12c2c;
+}
+.gh-manual-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gh-manual-row .comm-input {
+  flex: 1;
+  min-width: 0;
+}
+.pdf-engine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pdf-engine-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.pdf-engine-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 .sl-ai-slider {
   position: relative;

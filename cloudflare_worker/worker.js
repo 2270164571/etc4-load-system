@@ -38,6 +38,9 @@ export default {
       if (path === '/admin/inbox' || path.startsWith('/admin/inbox/')) {
         return handleAdminInbox(request, url, path, env);
       }
+      if (path === '/admin/online' && request.method === 'GET') {
+        return handleAdminOnline(request, url, env);
+      }
       if (path.startsWith('/inbox/') && request.method === 'POST') {
         return handleInboxPost(request, path, env);
       }
@@ -241,25 +244,44 @@ async function verifyRequestAuth(request, env) {
     return { ok: false, status: 401, error: '访问密钥无效或已损坏，请重新验证获取。' };
   }
   const now = Math.floor(Date.now() / 1000);
-  if (payload.v !== 1 || !payload.uid || !payload.cid || !payload.exp) {
+  if (payload.v !== 1 || !payload.uid || !payload.cid) {
     return { ok: false, status: 401, error: '访问密钥载荷不完整。' };
   }
   if (payload.cid !== clientId) {
     return { ok: false, status: 403, error: '该密钥绑定的是其他设备，请在当前设备重新验证 GitHub 点赞状态获取专属密钥。' };
   }
-  if (now >= Number(payload.exp)) {
-    return { ok: false, status: 401, error: '访问密钥已过期（有效期 30 天），请重新验证 GitHub 点赞状态续签。' };
+  if (env.ADMIN_KEYS) {
+    if (!payload.kid) {
+      return { ok: false, status: 401, error: '该旧版访问密钥已失效，请重新前往 GitHub 点赞验证获取新版永久密钥。' };
+    }
+    const recordRaw = await env.ADMIN_KEYS.get(`key:${payload.kid}`);
+    if (!recordRaw) {
+      return { ok: false, status: 401, error: '该访问密钥已被管理员删除，无法继续使用。' };
+    }
+    try {
+      const record = JSON.parse(recordRaw);
+      if (!record.enabled) {
+        return { ok: false, status: 403, error: '该访问密钥已被管理员禁用。' };
+      }
+    } catch {
+      return { ok: false, status: 500, error: '访问密钥状态记录损坏。' };
+    }
   }
-  const daysLeft = Math.max(0, Math.ceil((Number(payload.exp) - now) / 86400));
+  const isPermanent = Boolean(payload.permanent) || !payload.exp || Number(payload.exp) <= 0;
+  if (!isPermanent && now >= Number(payload.exp)) {
+    return { ok: false, status: 401, error: '访问密钥已过期，请重新验证 GitHub 点赞状态续签。' };
+  }
+  const daysLeft = isPermanent ? 0 : Math.max(0, Math.ceil((Number(payload.exp) - now) / 86400));
   return {
     ok: true,
     key_type: 'star',
-    permanent: false,
+    permanent: isPermanent,
+    kid: payload.kid || '',
     uid: payload.uid,
     login: payload.login,
     cid: payload.cid,
     iat: payload.iat,
-    exp: payload.exp,
+    exp: isPermanent ? 0 : Number(payload.exp),
     days_left: daysLeft,
   };
 }
@@ -361,17 +383,42 @@ async function handleAuthCallback(url, env) {
     );
   }
 
-  const ttlDays = Math.max(1, Number(env.TOKEN_TTL_DAYS || DEFAULT_TTL_DAYS));
   const iat = Math.floor(Date.now() / 1000);
-  const exp = iat + ttlDays * 86400;
+  const kid = `star-${toB64Url(crypto.getRandomValues(new Uint8Array(6)))}`;
+  if (env.ADMIN_KEYS) {
+    const issuedStamp = new Date(iat * 1000).toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
+    const record = {
+      kid,
+      label: `GitHub Star · ${ghUser.login}`,
+      key_type: 'star',
+      source: 'github_star',
+      enabled: true,
+      permanent: true,
+      github_login: ghUser.login,
+      github_uid: ghUser.id,
+      client_id: state.cid,
+      meta: {
+        key_code: kid,
+        header_prefix: 'GITHUB',
+        issued_time: issuedStamp,
+        note: `GitHub 点赞自动签发 · 账号 @${ghUser.login} · 设备 ${state.cid}`,
+      },
+      created_at: iat,
+      updated_at: iat,
+    };
+    await env.ADMIN_KEYS.put(`key:${kid}`, JSON.stringify(record));
+  }
   const accessKey = await encryptPayload(
     {
       v: 1,
+      type: 'star',
+      kid,
       uid: ghUser.id,
       login: ghUser.login,
       cid: state.cid,
+      permanent: true,
       iat,
-      exp,
+      exp: 0,
     },
     env
   );
@@ -380,14 +427,15 @@ async function handleAuthCallback(url, env) {
     const target = new URL(state.redirect);
     target.searchParams.set('key', accessKey);
     target.searchParams.set('login', ghUser.login);
-    target.searchParams.set('expires_at', String(exp));
+    target.searchParams.set('expires_at', '0');
+    target.searchParams.set('permanent', '1');
     return Response.redirect(target.toString(), 302);
   }
 
   return htmlResponse(
-    '验证成功，已签发 30 天访问密钥',
+    '验证成功，已签发永久访问密钥',
     `<p>你好 <strong>${escapeHtml(ghUser.login)}</strong>，已确认你为项目点亮 Star！</p>
-     <p>请复制下方专属访问密钥并粘贴到工作台「设置 → 同步通道与匿名统计」中（有效期 ${ttlDays} 天，绑定当前设备）：</p>
+     <p>请复制下方专属访问密钥并粘贴到工作台「设置 → GitHub 点赞授权与访问密钥」中（永久有效，绑定当前设备）：</p>
      <textarea rows="4" readonly onclick="this.select()">${escapeHtml(accessKey)}</textarea>`
   );
 }
@@ -459,13 +507,21 @@ async function handleAdminKeys(request, path, env) {
     }
     const label = String(body.label || '管理端永久密钥').trim().slice(0, 64) || '管理端永久密钥';
     const enabled = body.enabled !== false;
-    const kid = `adm-${toB64Url(crypto.getRandomValues(new Uint8Array(6)))}`;
+    const rawKid = typeof body.kid === 'string' ? body.kid.trim() : '';
+    let kid = /^[A-Za-z0-9_-]{4,64}$/.test(rawKid)
+      ? rawKid
+      : `adm-${toB64Url(crypto.getRandomValues(new Uint8Array(6)))}`;
+    if (rawKid && (await env.ADMIN_KEYS.get(`key:${kid}`))) {
+      kid = `${kid.slice(0, 56)}-${toB64Url(crypto.getRandomValues(new Uint8Array(3)))}`;
+    }
     const now = Math.floor(Date.now() / 1000);
+    const meta = body.meta && typeof body.meta === 'object' ? body.meta : undefined;
     const record = {
       kid,
       label,
       enabled,
       permanent: true,
+      ...(meta ? { meta } : {}),
       created_at: now,
       updated_at: now,
     };
@@ -535,6 +591,31 @@ async function handleDataProxy(request, url, env) {
   }
   if (!relPath || relPath.includes('..') || relPath.startsWith('.git')) {
     return jsonResponse({ ok: false, error: '非法文件路径' }, 400);
+  }
+
+  // Prefer private Cloudflare R2 bucket for media/ assets (zero egress, no GitHub raw limits).
+  // Falls back to GitHub raw if an object is not yet migrated to R2.
+  if (relPath.startsWith('media/') && env.MEDIA_BUCKET) {
+    const r2Obj = request.method === 'HEAD'
+      ? await env.MEDIA_BUCKET.head(relPath)
+      : await env.MEDIA_BUCKET.get(relPath);
+    if (r2Obj) {
+      const r2Headers = new Headers(corsHeaders());
+      const ct = r2Obj.httpMetadata?.contentType || guessContentType(relPath);
+      r2Headers.set('Content-Type', ct);
+      if (typeof r2Obj.size === 'number') {
+        r2Headers.set('Content-Length', String(r2Obj.size));
+      }
+      if (r2Obj.httpEtag) {
+        r2Headers.set('ETag', r2Obj.httpEtag);
+      }
+      r2Headers.set('Cache-Control', 'private, max-age=300');
+      r2Headers.set('X-Storage-Backend', 'r2');
+      return new Response(request.method === 'HEAD' ? null : r2Obj.body, {
+        status: 200,
+        headers: r2Headers,
+      });
+    }
   }
 
   const owner = env.DATA_REPO_OWNER || '2270164571';
@@ -624,6 +705,19 @@ function base64ToBytes(b64) {
     bytes[i] = bin.charCodeAt(i);
   }
   return bytes;
+}
+
+function guessContentType(relPath) {
+  const lower = String(relPath || '').toLowerCase();
+  if (lower.endsWith('.pdf')) return 'application/pdf';
+  if (lower.endsWith('.mp3')) return 'audio/mpeg';
+  if (lower.endsWith('.wav')) return 'audio/wav';
+  if (lower.endsWith('.m4a')) return 'audio/mp4';
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.json')) return 'application/json; charset=utf-8';
+  return 'application/octet-stream';
 }
 
 function sanitizeFilename(name) {
@@ -754,8 +848,80 @@ async function handleInboxPost(request, path, env) {
     return jsonResponse({ ok: true, patch_id: itemId, action: 'withdraw' });
   }
 
+  if (subPath === '/analytics/heartbeat') {
+    const kv = env.ONLINE_KV || env.ADMIN_KEYS;
+    const cid = String(body.client_id || clientId || '').trim();
+    if (!cid) {
+      return jsonResponse({ ok: false, error: '缺少 client_id' }, 400);
+    }
+    const appVersion = String(body.app_version || body?.meta?.app_version || '').trim().slice(0, 40);
+    if (kv) {
+      await recordOnlineHeartbeat(kv, env, { clientId: cid, login, appVersion });
+      return jsonResponse({ ok: true, storage: 'kv', client_id: cid });
+    }
+    const itemId = `ana-${Date.now()}`;
+    await insertInboxEvent(env, {
+      category: 'analytics',
+      itemId,
+      action: 'batch',
+      clientId: cid,
+      login,
+      payload: {
+        events: [
+          {
+            id: `evt-${Date.now()}`,
+            type: 'heartbeat',
+            client_id: cid,
+            timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+            meta: appVersion ? { app_version: appVersion } : undefined,
+          },
+        ],
+      },
+    });
+    return jsonResponse({ ok: true, storage: 'github', client_id: cid });
+  }
+
   if (subPath === '/analytics/events/batch') {
     const events = Array.isArray(body.events) ? body.events : [];
+    const kv = env.ONLINE_KV || env.ADMIN_KEYS;
+    if (kv) {
+      const heartbeats = [];
+      const otherEvents = [];
+      for (const ev of events) {
+        if (ev && typeof ev === 'object' && ev.type === 'heartbeat') {
+          heartbeats.push(ev);
+        } else if (ev && typeof ev === 'object') {
+          otherEvents.push(ev);
+        }
+      }
+      const seenHbClients = new Map();
+      for (const hb of heartbeats) {
+        const cid = String(hb.client_id || clientId || '').trim();
+        if (!cid) continue;
+        const ver = String(hb?.meta?.app_version || '').trim().slice(0, 40);
+        seenHbClients.set(cid, ver);
+      }
+      for (const [cid, appVersion] of seenHbClients.entries()) {
+        await recordOnlineHeartbeat(kv, env, { clientId: cid, login, appVersion });
+      }
+      if (otherEvents.length > 0) {
+        const itemId = `ana-${Date.now()}`;
+        await insertInboxEvent(env, {
+          category: 'analytics',
+          itemId,
+          action: 'batch',
+          clientId,
+          login,
+          payload: { events: otherEvents },
+        });
+      }
+      return jsonResponse({
+        ok: true,
+        count: events.length,
+        heartbeats_kv: seenHbClients.size,
+        persisted_events: otherEvents.length,
+      });
+    }
     const itemId = `ana-${Date.now()}`;
     await insertInboxEvent(env, {
       category: 'analytics',
@@ -855,4 +1021,77 @@ async function handleAdminInbox(request, url, path, env) {
   }
 
   return jsonResponse({ ok: false, error: 'Method Not Allowed' }, 405);
+}
+
+const ONLINE_KV_PREFIX = 'online:';
+
+function getOnlineTtlSeconds(env) {
+  const n = Number(env.ONLINE_TTL_SECONDS || 300);
+  if (!Number.isFinite(n) || n < 60) return 300;
+  return Math.min(3600, Math.floor(n));
+}
+
+async function recordOnlineHeartbeat(kv, env, { clientId, login = '', appVersion = '' }) {
+  const ttl = getOnlineTtlSeconds(env);
+  const nowSec = Math.floor(Date.now() / 1000);
+  const nowIso = new Date(nowSec * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const safeCid = String(clientId || '').trim().slice(0, 128);
+  if (!safeCid) return;
+  const meta = {
+    cid: safeCid,
+    ver: String(appVersion || '').slice(0, 40),
+    login: String(login || '').slice(0, 64),
+    ts: nowSec,
+    last_seen: nowIso,
+  };
+  await kv.put(`${ONLINE_KV_PREFIX}${safeCid}`, JSON.stringify(meta), {
+    expirationTtl: ttl,
+    metadata: meta,
+  });
+}
+
+async function handleAdminOnline(request, url, env) {
+  const adminSecret = String(env.ADMIN_API_SECRET || '').trim();
+  if (!adminSecret) {
+    return jsonResponse({ ok: false, error: '服务端未配置 ADMIN_API_SECRET' }, 500);
+  }
+  const supplied = (request.headers.get('X-Admin-Secret') || '').trim();
+  if (!constantTimeEqual(supplied, adminSecret)) {
+    return jsonResponse({ ok: false, error: '管理员口令错误（X-Admin-Secret）' }, 401);
+  }
+  const kv = env.ONLINE_KV || env.ADMIN_KEYS;
+  if (!kv) {
+    return jsonResponse({ ok: false, error: '服务端未绑定 ONLINE_KV 或 ADMIN_KEYS KV 命名空间' }, 500);
+  }
+
+  const windowSec = Number(url.searchParams.get('window_seconds') || 0);
+  const nowSec = Math.floor(Date.now() / 1000);
+  const cutoffSec = Number.isFinite(windowSec) && windowSec > 0 ? nowSec - Math.floor(windowSec) : 0;
+
+  const clients = [];
+  let cursor = undefined;
+  for (let page = 0; page < 20; page++) {
+    const listRes = await kv.list({ prefix: ONLINE_KV_PREFIX, cursor });
+    for (const entry of listRes.keys || []) {
+      const meta = entry.metadata && typeof entry.metadata === 'object' ? entry.metadata : null;
+      const cid = (meta && meta.cid) || entry.name.slice(ONLINE_KV_PREFIX.length);
+      const ts = meta && Number(meta.ts) ? Number(meta.ts) : nowSec;
+      if (cutoffSec > 0 && ts < cutoffSec) continue;
+      clients.push({
+        client_id: cid,
+        app_version: (meta && meta.ver) || '',
+        login: (meta && meta.login) || '',
+        last_seen: (meta && meta.last_seen) || new Date(ts * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      });
+    }
+    if (listRes.list_complete || !listRes.cursor) break;
+    cursor = listRes.cursor;
+  }
+
+  return jsonResponse({
+    ok: true,
+    count: clients.length,
+    ttl_seconds: getOnlineTtlSeconds(env),
+    clients,
+  });
 }

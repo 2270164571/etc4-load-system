@@ -1,11 +1,12 @@
 /* Fixed workbench frame; long content scrolls inside its own region. */
 .app-shell{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .topbar{height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 28px;border-bottom:1px solid var(--line);background:var(--paper)}
-.brand{display:flex;align-items:center;gap:12px;font-family:'SimSun',serif;font-size:27px;font-weight:bold;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px;font-family:'SimSun',serif;font-size:27px;font-weight:bold;white-space:nowrap;flex-shrink:0}
 .brand-mark{background:var(--ink);color:#faf6e7;width:36px;height:40px;display:grid;place-items:center;border-radius:4px 4px 10px 4px}
 .brand-mark svg{width:24px;height:24px}
 .brand-sub{font:12px 'Microsoft YaHei',sans-serif;margin-left:16px;font-weight:400;color:var(--muted)}
-.step-nav{display:flex;align-items:center;gap:16px}
+.step-nav{display:flex;align-items:center;gap:16px;min-width:0}
+.task-button{flex-shrink:0}
 .step-link{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:6px;font-size:13px;color:var(--muted);white-space:nowrap}
 .step-link:hover{background:#f0f3ec}
 .step-link.step-static{cursor:default;user-select:none}
@@ -272,6 +273,31 @@
 .answer-mode-switch button strong{font-size:12.5px;font-weight:600;line-height:1.25}
 .answer-mode-switch button span{font-size:11px;color:#526747;line-height:1.35}
 @media(prefers-reduced-motion:reduce){.answer-mode-group{animation:none}}
+
+/* Responsive topbar: collapse subtitle first, then switch nav/task items to icon-only when unable to fit */
+.topbar.topbar--brand-compact .brand-sub{display:none}
+.topbar.topbar--icon-only{gap:12px;padding:0 16px}
+.topbar.topbar--icon-only .step-nav{gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.topbar.topbar--icon-only .step-nav::-webkit-scrollbar{display:none}
+.topbar.topbar--icon-only .step-connector{width:12px;flex-shrink:0}
+.topbar.topbar--icon-only .nav-label{display:none}
+.topbar.topbar--icon-only .step-link{position:relative;justify-content:center;gap:0;width:38px;height:38px;padding:0;flex-shrink:0}
+.topbar.topbar--icon-only .task-button{position:relative;justify-content:center;gap:0;width:38px;height:38px;padding:0}
+.topbar.topbar--icon-only .task-button svg{width:18px;height:18px}
+.topbar.topbar--icon-only .selection-count,
+.topbar.topbar--icon-only .nav-dot,
+.topbar.topbar--icon-only .task-badge{position:absolute;top:1px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;font-size:10px;line-height:16px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px var(--paper);pointer-events:none}
+.topbar.topbar--icon-only .step-link.active .selection-count,
+.topbar.topbar--icon-only .step-link.active .nav-dot{box-shadow:0 0 0 1.5px #e9f0e4}
+.topbar.topbar--brand-icon-only .brand-title{display:none}
+@media(max-width:700px){
+  .topbar.topbar--icon-only{padding:4px 12px;gap:0 12px}
+  .topbar.topbar--icon-only .step-nav{gap:4px}
+  .topbar.topbar--icon-only .step-connector{width:8px}
+  .topbar.topbar--icon-only .step-link,
+  .topbar.topbar--icon-only .task-button{width:34px;height:34px}
+}
+
 
 
 

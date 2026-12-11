@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,6 +11,9 @@ from typing import Any
 from uuid import uuid4
 
 from .transport import SyncConfigStore, build_configured_transport
+
+BATCH_MAX_SIZE = 20
+BATCH_FLUSH_INTERVAL_SEC = 180.0
 
 ALLOWED_EVENT_TYPES = {
     'heartbeat',
@@ -35,6 +39,8 @@ class TelemetryService:
         self.app_version = app_version
         self.lock = RLock()
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix='wb-telemetry')
+        self._last_flush_mono: float = time.monotonic()
+        self._pending_count: int = 0
 
     def is_enabled(self) -> bool:
         return bool(self.config_store.get_sync_settings().get('telemetry_enabled', True))
@@ -70,15 +76,47 @@ class TelemetryService:
         if merged_meta:
             event['meta'] = merged_meta
 
+        should_flush = False
+        if etype == 'heartbeat':
+            if sync_flush:
+                self._push_heartbeat_only(event)
+                self.flush()
+            else:
+                self.executor.submit(self._dispatch_heartbeat, event)
+            return event
+
         with self.lock:
             with self.pending_path.open('a', encoding='utf-8') as fh:
                 fh.write(json.dumps(event, ensure_ascii=False) + '\n')
+            self._pending_count += 1
+            elapsed = time.monotonic() - self._last_flush_mono
+            if sync_flush or self._pending_count >= BATCH_MAX_SIZE or elapsed >= BATCH_FLUSH_INTERVAL_SEC:
+                should_flush = True
 
         if sync_flush:
             self.flush()
-        else:
+        elif should_flush:
             self.executor.submit(self.flush)
         return event
+
+    def _push_heartbeat_only(self, event: dict[str, Any]) -> int:
+        if not self.is_enabled():
+            return 0
+        try:
+            transport = build_configured_transport(self.config_store)
+            return transport.push_analytics_events([event])
+        except Exception:
+            return 0
+
+    def _dispatch_heartbeat(self, event: dict[str, Any]) -> None:
+        self._push_heartbeat_only(event)
+        with self.lock:
+            elapsed = time.monotonic() - self._last_flush_mono
+            need_flush = self._pending_count > 0 and (
+                self._pending_count >= BATCH_MAX_SIZE or elapsed >= BATCH_FLUSH_INTERVAL_SEC
+            )
+        if need_flush:
+            self.flush()
 
     def record_heartbeat(self, *, sync_flush: bool = False) -> dict[str, Any] | None:
         return self.record_event('heartbeat', sync_flush=sync_flush)
@@ -108,6 +146,8 @@ class TelemetryService:
                 sent = transport.push_analytics_events(events)
                 if sent > 0:
                     self.pending_path.write_text('', encoding='utf-8')
+                    self._pending_count = 0
+                    self._last_flush_mono = time.monotonic()
                 return sent
             except Exception:
                 # Fail-silent: keep events queued for next flush

@@ -30,3 +30,6 @@ docs/
 .agent/
 .claude/
 archive/
+
+# Local-only sync profile overrides (never commit to GitHub)
+config/*.local.json
