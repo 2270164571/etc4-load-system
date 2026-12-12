@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import os
 from pathlib import Path
 import threading
 
@@ -9,6 +10,7 @@ import fitz
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, Response
 
+from .app_updater import AppUpdateService
 from .catalogue import Catalogue
 from .community_api import install_community_apis
 from .community_patches import CommunityPatchConsumer
@@ -30,6 +32,7 @@ from .system_feedback_api import install_system_feedback_apis
 from .system_feedback_client import SystemFeedbackClientService
 from .telemetry import TelemetryService
 from .transport import SyncConfigStore
+from .version import APP_VERSION
 
 
 def create_app(data_dir: Path | None = None, *, auto_bootstrap: bool = True):
@@ -47,6 +50,7 @@ def create_app(data_dir: Path | None = None, *, auto_bootstrap: bool = True):
     feedback_service = FeedbackClientService(repo, config_store)
     system_feedback_service = SystemFeedbackClientService(repo, config_store)
     submission_service = SubmissionClientService(repo, config_store, override_service, patch_consumer=patch_consumer, media_store=media)
+    app_updater = AppUpdateService(base_dir, config_store)
 
     if auto_bootstrap:
         if config_store.get_sync_settings().get('mode') == 'remote_http':
@@ -73,7 +77,7 @@ def create_app(data_dir: Path | None = None, *, auto_bootstrap: bool = True):
         jobs.shutdown()
         telemetry.shutdown()
 
-    app = FastAPI(title='四六级试卷工作台', version='2.0.0', lifespan=lifespan)
+    app = FastAPI(title='四六级试卷工作台', version=APP_VERSION, lifespan=lifespan)
     app.state.data_dir = base_dir
     app.state.repo = repo
     app.state.media = media
@@ -86,6 +90,7 @@ def create_app(data_dir: Path | None = None, *, auto_bootstrap: bool = True):
     app.state.feedback = feedback_service
     app.state.system_feedback = system_feedback_service
     app.state.submissions = submission_service
+    app.state.app_updater = app_updater
     app.state.jobs = jobs
 
     from .audio import install_audio
@@ -119,6 +124,7 @@ def create_app(data_dir: Path | None = None, *, auto_bootstrap: bool = True):
         feedback_service=feedback_service,
         submission_service=submission_service,
         telemetry_service=telemetry,
+        app_updater=app_updater,
     )
     install_system_feedback_apis(app, system_feedback_service)
 
@@ -128,7 +134,7 @@ def create_app(data_dir: Path | None = None, *, auto_bootstrap: bool = True):
         settings = config_store.get_sync_settings()
         return {
             'service': 'exam-workbench',
-            'version': '2.0.0',
+            'version': app_updater.get_status()['app_version'],
             'status': 'ready',
             'lightweight_mode': True,
             'official_release_id': manifest.get('release_id'),
@@ -331,7 +337,8 @@ def create_app(data_dir: Path | None = None, *, auto_bootstrap: bool = True):
     def api_not_found(rest: str):
         raise HTTPException(404, f'接口不存在：/api/{rest}')
 
-    dist = ROOT / 'web/dist'
+    override_dist = os.environ.get('EXAM_WORKBENCH_FRONTEND_DIR', '').strip()
+    dist = Path(override_dist) if override_dist and Path(override_dist).is_dir() else (ROOT / 'web/dist')
     if dist.exists():
         app.mount('/', FrontendFiles(directory=dist, html=True), name='web')
     return app

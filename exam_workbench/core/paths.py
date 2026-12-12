@@ -4,8 +4,21 @@ from __future__ import annotations
 import os
 import re
 from pathlib import Path
+import sys
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+APP_DATA_FOLDER_NAME = 'CET-Exam-Workbench'
+
+
+def _detect_project_root() -> Path:
+    if getattr(sys, 'frozen', False):
+        meipass = getattr(sys, '_MEIPASS', '')
+        if meipass:
+            return Path(meipass).resolve()
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parents[2]
+
+
+PROJECT_ROOT = _detect_project_root()
 
 DEFAULT_UPSTREAM_RELEASES_REL = '../四六级试卷管理系统/data/releases/current'
 DEFAULT_UPSTREAM_INBOX_REL = '../四六级试卷管理系统/data/remote_inbox'
@@ -31,14 +44,35 @@ def is_explicit_abs_path(raw: str) -> bool:
     return bool(_WIN_DRIVE_RE.match(s) or s.startswith('\\\\') or s.startswith('/'))
 
 
+def _default_frozen_data_dir() -> Path:
+    exe_dir = Path(sys.executable).resolve().parent
+    # Portable mode: if a sibling workbench_data folder already exists next to the executable, use it.
+    portable = exe_dir / 'workbench_data'
+    if portable.is_dir():
+        return portable
+    if os.name == 'nt':
+        local_app = os.environ.get('LOCALAPPDATA', '').strip()
+        if local_app:
+            return (Path(local_app) / APP_DATA_FOLDER_NAME / 'workbench_data').resolve()
+        return (Path.home() / 'AppData' / 'Local' / APP_DATA_FOLDER_NAME / 'workbench_data').resolve()
+    if sys.platform == 'darwin':
+        return (Path.home() / 'Library' / 'Application Support' / APP_DATA_FOLDER_NAME / 'workbench_data').resolve()
+    xdg = os.environ.get('XDG_DATA_HOME', '').strip()
+    if xdg:
+        return (Path(xdg) / APP_DATA_FOLDER_NAME / 'workbench_data').resolve()
+    return (Path.home() / '.local' / 'share' / APP_DATA_FOLDER_NAME / 'workbench_data').resolve()
+
+
 def get_data_dir(explicit: Path | str | None = None, *, root: Path = PROJECT_ROOT) -> Path:
-    """Resolve the active workbench_data directory dynamically (supporting relative WORKBENCH_DATA_DIR)."""
+    """Resolve the active workbench_data directory dynamically (supporting frozen desktop bundles)."""
     if explicit is not None:
         p = Path(explicit)
         return p.resolve() if p.is_absolute() else (root / p).resolve()
     env_val = os.environ.get('WORKBENCH_DATA_DIR', '').strip()
     if env_val:
         return resolve_portable_path(env_val, base=root)
+    if getattr(sys, 'frozen', False):
+        return _default_frozen_data_dir()
     return (root / 'workbench_data').resolve()
 
 

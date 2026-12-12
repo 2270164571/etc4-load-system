@@ -245,6 +245,35 @@ class RemoteAuthTestCase(unittest.TestCase):
             self.assertEqual(r_detect.status_code, 200)
             self.assertTrue(r_detect.json()['resolved_python'])
 
+            r_api = client.put(
+                '/api/settings/pdf-models',
+                json={
+                    'mode': 'remote_api',
+                    'local_engine': 'marker',
+                    'base_url': 'https://mineru.example.com/api/v4',
+                    'model': 'mineru-v2',
+                    'timeout': 90,
+                    'api_key': 'secret-pdf-key',
+                },
+            )
+            self.assertEqual(r_api.status_code, 200)
+            api_cfg = r_api.json()['config']
+            self.assertEqual(api_cfg['mode'], 'remote_api')
+            self.assertEqual(api_cfg['local_engine'], 'marker')
+            self.assertEqual(api_cfg['base_url'], 'https://mineru.example.com/api/v4')
+            self.assertEqual(api_cfg['model'], 'mineru-v2')
+            self.assertEqual(api_cfg['timeout'], 90)
+            self.assertTrue(api_cfg['has_key'])
+            self.assertNotIn('api_key', api_cfg)
+
+            r_clear = client.put('/api/settings/pdf-models', json={'base_url': '', 'clear_key': True})
+            self.assertEqual(r_clear.status_code, 200)
+            self.assertFalse(r_clear.json()['config']['has_key'])
+
+            r_test_empty = client.post('/api/settings/pdf-models/test')
+            self.assertEqual(r_test_empty.status_code, 200)
+            self.assertFalse(r_test_empty.json()['ok'])
+
 
 if __name__ == '__main__':
     unittest.main()

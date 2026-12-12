@@ -658,18 +658,103 @@ export interface RemoteAuthStatus {
   verified?: RemoteAuthVerifyResult | null
 }
 
+export type PdfModelRunMode = 'builtin' | 'local' | 'remote_api'
+export type PdfLocalEngine = 'mineru' | 'marker'
+
 export interface PdfModelEngineStatus {
   available: boolean
   version: string
   message: string
 }
 
+export interface PdfModelsConfig {
+  mode: PdfModelRunMode
+  local_engine: PdfLocalEngine
+  python_executable: string
+  base_url: string
+  model: string
+  timeout: number
+  has_key: boolean
+}
+
+export interface PdfModelsConfigUpdate {
+  mode?: PdfModelRunMode
+  local_engine?: PdfLocalEngine
+  python_executable?: string
+  base_url?: string
+  model?: string
+  timeout?: number
+  api_key?: string
+  clear_key?: boolean
+}
+
 export interface PdfModelsStatus {
-  config: {
-    python_executable: string
-  }
+  config: PdfModelsConfig
   resolved_python: string
   rapidocr: PdfModelEngineStatus
   marker: PdfModelEngineStatus
   mineru: PdfModelEngineStatus
+}
+
+export interface PdfModelApiTestResult {
+  ok: boolean
+  latency_ms: number | null
+  status_code: number | null
+  message: string
+}
+
+export type AppInstallMode = 'source' | 'windows_exe' | 'macos_app' | 'linux_bin'
+
+export interface AppUpdateStatus {
+  app_version: string
+  builtin_version: string
+  staged_version: string
+  runtime_version: number
+  install_mode: AppInstallMode
+  update_base_url: string
+  effective_base_url: string
+  active_overlay: boolean
+  has_staged_overlay: boolean
+  has_previous_overlay: boolean
+  pending_restart: boolean
+  last_checked_at: string
+}
+
+export interface AppUpdateCheckResult {
+  ok: boolean
+  checked_at: string
+  current_version: string
+  staged_version: string
+  latest_version: string
+  tag: string
+  published_at: string
+  min_runtime_version: number
+  runtime_version: number
+  install_mode: AppInstallMode
+  update_available: boolean
+  update_type: 'none' | 'incremental' | 'installer_required'
+  changelog: string[]
+  bundle: {
+    filename: string
+    size: number
+    sha256: string
+    download_url: string
+  }
+  installer_download_url: string
+  message: string
+}
+
+export interface AppUpdateApplyResult {
+  ok: boolean
+  applied: boolean
+  pending_restart: boolean
+  applied_version: string
+  message: string
+}
+
+export interface AppUpdateRollbackResult {
+  ok: boolean
+  pending_restart: boolean
+  restored_version: string
+  message: string
 }

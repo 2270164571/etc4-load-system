@@ -8,10 +8,12 @@ __pycache__/
 # Generated artifacts, runtime data, and local model weights
 output/
 temp/
+build/pyinstaller-*/
 workbench_data/local/
 workbench_data/runtime/
 workbench_data/official/
 workbench_data/models/
+workbench_data/app_updates/
 
 # Local Python environments, shortcuts, and web build outputs
 .venv/

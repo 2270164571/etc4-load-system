@@ -44,6 +44,9 @@ export default {
       if (path.startsWith('/inbox/') && request.method === 'POST') {
         return handleInboxPost(request, path, env);
       }
+      if ((path === '/app/manifest.json' || path.startsWith('/app/releases/')) && (request.method === 'GET' || request.method === 'HEAD')) {
+        return handleAppUpdateProxy(request, path, env);
+      }
 
       if (request.method === 'GET' || request.method === 'HEAD') {
         return handleDataProxy(request, url, env);
@@ -1093,5 +1096,102 @@ async function handleAdminOnline(request, url, env) {
     count: clients.length,
     ttl_seconds: getOnlineTtlSeconds(env),
     clients,
+  });
+}
+
+
+/**
+ * Authenticated proxy for software updates from GitHub Releases.
+ * - GET /app/manifest.json
+ * - GET /app/releases/<tag>/<filename>
+ */
+async function handleAppUpdateProxy(request, path, env) {
+  const authRes = await verifyRequestAuth(request, env);
+  if (!authRes.ok) {
+    return jsonResponse({ ok: false, error: authRes.error }, authRes.status);
+  }
+
+  const owner = String(env.APP_REPO_OWNER || env.STAR_REPO_OWNER || '2270164571').trim();
+  const repo = String(env.APP_REPO_NAME || env.STAR_REPO_NAME || 'etc4-load-system').trim();
+
+  let upstreamUrl = '';
+  let cacheTtl = 300;
+  let isManifest = false;
+
+  if (path === '/app/manifest.json') {
+    upstreamUrl = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/latest/download/app_manifest.json`;
+    cacheTtl = 300;
+    isManifest = true;
+  } else {
+    const rest = path.slice('/app/releases/'.length);
+    const parts = rest.split('/').filter(Boolean);
+    if (parts.length !== 2) {
+      return jsonResponse({ ok: false, error: '无效的发布文件路径，应为 /app/releases/<tag>/<filename>' }, 400);
+    }
+    const [tag, filename] = parts;
+    const safeSeg = /^[A-Za-z0-9._-]+$/;
+    if (!safeSeg.test(tag) || !safeSeg.test(filename) || filename.includes('..') || tag.includes('..')) {
+      return jsonResponse({ ok: false, error: '发布路径包含非法字符' }, 400);
+    }
+    upstreamUrl = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`;
+    cacheTtl = 86400;
+  }
+
+  const upstreamHeaders = {
+    'User-Agent': 'etc46-exam-gateway/1.0',
+    Accept: isManifest ? 'application/json' : 'application/octet-stream',
+  };
+  const rangeHeader = request.headers.get('Range');
+  if (rangeHeader && !isManifest) {
+    upstreamHeaders.Range = rangeHeader;
+  }
+
+  const upstream = await fetch(upstreamUrl, {
+    method: request.method === 'HEAD' ? 'HEAD' : 'GET',
+    headers: upstreamHeaders,
+    redirect: 'follow',
+    cf: { cacheEverything: true, cacheTtl },
+  });
+
+  if (!upstream.ok) {
+    if (upstream.status === 404) {
+      return jsonResponse(
+        {
+          ok: false,
+          error: isManifest ? '远端尚未发布 app_manifest.json' : '请求的软件发布文件不存在',
+        },
+        404
+      );
+    }
+    return jsonResponse(
+      { ok: false, error: `拉取 GitHub Release 失败（HTTP ${upstream.status}）` },
+      upstream.status >= 500 ? 502 : upstream.status
+    );
+  }
+
+  const outHeaders = new Headers(corsHeaders());
+  const passThrough = [
+    'content-type',
+    'content-length',
+    'content-disposition',
+    'content-range',
+    'accept-ranges',
+    'etag',
+    'last-modified',
+  ];
+  for (const key of passThrough) {
+    const val = upstream.headers.get(key);
+    if (val) outHeaders.set(key, val);
+  }
+  if (isManifest) {
+    outHeaders.set('Content-Type', 'application/json; charset=utf-8');
+    outHeaders.set('Cache-Control', 'public, max-age=180');
+  } else {
+    outHeaders.set('Cache-Control', 'public, max-age=86400');
+  }
+
+  return new Response(request.method === 'HEAD' ? null : upstream.body, {
+    status: upstream.status,
+    headers: outHeaders,
   });
 }

@@ -167,9 +167,16 @@ export const communityApi = {
     req<RemoteAuthStatus>('/api/settings/sync/auth/key', 'POST', body),
   getRemoteAuthLoginUrl: () => req<{ login_url: string }>('/api/settings/sync/auth/login-url'),
   getPdfModels: () => req<PdfModelsStatus>('/api/settings/pdf-models'),
-  savePdfModels: (body: { python_executable?: string }) =>
+  savePdfModels: (body: import('../community-types').PdfModelsConfigUpdate) =>
     req<PdfModelsStatus>('/api/settings/pdf-models', 'PUT', body),
   detectPdfModels: () => req<PdfModelsStatus>('/api/settings/pdf-models/detect', 'POST', {}),
+  testPdfModels: () => req<import('../community-types').PdfModelApiTestResult>('/api/settings/pdf-models/test', 'POST', {}),
+  getAppUpdateStatus: () => req<import('../community-types').AppUpdateStatus>('/api/app-update/status'),
+  saveAppUpdateConfig: (body: { update_base_url?: string }) =>
+    req<import('../community-types').AppUpdateStatus>('/api/app-update/config', 'PUT', body),
+  checkAppUpdate: () => req<import('../community-types').AppUpdateCheckResult>('/api/app-update/check', 'POST', {}),
+  applyAppUpdate: () => req<import('../community-types').AppUpdateApplyResult>('/api/app-update/apply', 'POST', {}),
+  rollbackAppUpdate: () => req<import('../community-types').AppUpdateRollbackResult>('/api/app-update/rollback', 'POST', {}),
   heartbeat: () => req<{ enabled: boolean; recorded: boolean }>('/api/telemetry/heartbeat', 'POST', {}),
   recordEvent: (type: 'exam_view' | 'check_update' | 'patch_apply', exam_id?: string, patch_id?: string) =>
     req<{ enabled: boolean; recorded: boolean }>('/api/telemetry/events', 'POST', { type, exam_id, patch_id }),

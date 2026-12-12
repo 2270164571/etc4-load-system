@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ref, onMounted, onActivated, onDeactivated, onBeforeUnmount } from 'vue'
-import type { MediaSummary, PdfModelsStatus, RemoteAuthStatus, SyncSettings } from '../../../api/community-types'
+import type {
+  AppUpdateCheckResult,
+  AppUpdateStatus,
+  MediaSummary,
+  PdfModelsStatus,
+  RemoteAuthStatus,
+  SyncSettings,
+} from '../../../api/community-types'
 import type { AnswerModelSettings } from '../../../api/answer-types'
 import { communityApi } from '../../../api/modules/community'
 import { answersApi } from '../../../api/modules/answers'
@@ -12,6 +19,8 @@ import {
 import { showPopup } from '../../../composables/useFeedbackPopup'
 import Icon from '../../../components/Icon.vue'
 import GithubAuthArt from '../../../components/GithubAuthArt.vue'
+import AppUpdateCard from './components/AppUpdateCard.vue'
+import PdfModelCard, { type PdfModelFormState } from './components/PdfModelCard.vue'
 import SpeechModelCard, { type SpeechModelFormState } from './components/SpeechModelCard.vue'
 import './styles/community.css'
 
@@ -19,9 +28,31 @@ const syncForm = ref<SyncSettings | null>(null)
 const remoteAuth = ref<RemoteAuthStatus | null>(null)
 const manualAccessKey = ref('')
 const mediaSum = ref<MediaSummary | null>(null)
+const appUpdateStatus = ref<AppUpdateStatus | null>(null)
+const appUpdateCheck = ref<AppUpdateCheckResult | null>(null)
+const appUpdateChecking = ref(false)
+const appUpdateApplying = ref(false)
+const appUpdateRollingBack = ref(false)
+const appUpdateSaveState = ref<'idle' | 'saving' | 'saved' | 'error'>('idle')
+const appUpdateSaveMessage = ref('')
+const appUpdateBanner = ref<{ tone: 'ok' | 'error' | 'info'; text: string } | null>(null)
 const pdfModels = ref<PdfModelsStatus | null>(null)
 const pdfDetecting = ref(false)
-const pdfPythonPath = ref('')
+const pdfTesting = ref(false)
+const pdfSaveState = ref<'idle' | 'saving' | 'saved' | 'error'>('idle')
+const pdfSaveMessage = ref('')
+const pdfTestBanner = ref<{ tone: 'ok' | 'error' | 'info'; text: string } | null>(null)
+const pdfForm = ref<PdfModelFormState>({
+  mode: 'builtin',
+  local_engine: 'mineru',
+  python_executable: '',
+  base_url: '',
+  model: 'mineru',
+  timeout: 120,
+  has_key: false,
+  api_key: '',
+  clear_key: false,
+})
 
 const aiForm = ref<AnswerModelSettings & { api_key: string; clear_key: boolean }>({
   provider: 'compatible',
@@ -200,6 +231,13 @@ async function loadAll() {
     })
     .catch(() => {})
 
+  void communityApi
+    .getAppUpdateStatus()
+    .then((st) => {
+      appUpdateStatus.value = st
+    })
+    .catch(() => {})
+
   void answersApi
     .settings()
     .then((ai) => {
@@ -364,41 +402,167 @@ function onAuthWindowMessage(ev: MessageEvent) {
   }
 }
 
+async function saveAppUpdateGateway(url: string) {
+  appUpdateSaveState.value = 'saving'
+  appUpdateSaveMessage.value = ''
+  try {
+    appUpdateStatus.value = await communityApi.saveAppUpdateConfig({ update_base_url: url })
+    appUpdateSaveState.value = 'saved'
+    appUpdateSaveMessage.value = '已自动保存'
+  } catch (e) {
+    appUpdateSaveState.value = 'error'
+    appUpdateSaveMessage.value = (e as Error).message
+  }
+}
+
+async function checkAppUpdate() {
+  if (appUpdateChecking.value) return
+  appUpdateChecking.value = true
+  appUpdateBanner.value = null
+  try {
+    const res = await communityApi.checkAppUpdate()
+    appUpdateCheck.value = res
+    appUpdateStatus.value = await communityApi.getAppUpdateStatus()
+    appUpdateBanner.value = {
+      tone: res.update_available ? 'info' : 'ok',
+      text: res.message,
+    }
+  } catch (e) {
+    appUpdateBanner.value = {
+      tone: 'error',
+      text: (e as Error).message || '检查软件更新失败',
+    }
+  } finally {
+    appUpdateChecking.value = false
+  }
+}
+
+async function applyAppUpdate() {
+  if (appUpdateApplying.value) return
+  appUpdateApplying.value = true
+  appUpdateBanner.value = null
+  try {
+    const res = await communityApi.applyAppUpdate()
+    appUpdateStatus.value = await communityApi.getAppUpdateStatus()
+    appUpdateCheck.value = null
+    appUpdateBanner.value = {
+      tone: 'ok',
+      text: res.message,
+    }
+  } catch (e) {
+    appUpdateBanner.value = {
+      tone: 'error',
+      text: (e as Error).message || '拉取增量更新失败',
+    }
+  } finally {
+    appUpdateApplying.value = false
+  }
+}
+
+async function rollbackAppUpdate() {
+  if (appUpdateRollingBack.value) return
+  appUpdateRollingBack.value = true
+  appUpdateBanner.value = null
+  try {
+    const res = await communityApi.rollbackAppUpdate()
+    appUpdateStatus.value = await communityApi.getAppUpdateStatus()
+    appUpdateCheck.value = null
+    appUpdateBanner.value = {
+      tone: 'ok',
+      text: res.message,
+    }
+  } catch (e) {
+    appUpdateBanner.value = {
+      tone: 'error',
+      text: (e as Error).message || '回滚版本失败',
+    }
+  } finally {
+    appUpdateRollingBack.value = false
+  }
+}
+
 function applyPdfModels(res: PdfModelsStatus) {
   pdfModels.value = res
-  pdfPythonPath.value = res.config.python_executable
+  pdfForm.value = {
+    mode: res.config.mode || 'builtin',
+    local_engine: res.config.local_engine || 'mineru',
+    python_executable: res.config.python_executable || '',
+    base_url: res.config.base_url || '',
+    model: res.config.model || 'mineru',
+    timeout: res.config.timeout || 120,
+    has_key: Boolean(res.config.has_key),
+    api_key: '',
+    clear_key: false,
+  }
+}
+
+async function autoSavePdfModels() {
+  pdfSaveState.value = 'saving'
+  pdfSaveMessage.value = ''
+  try {
+    const res = await communityApi.savePdfModels({
+      mode: pdfForm.value.mode,
+      local_engine: pdfForm.value.local_engine,
+      python_executable: pdfForm.value.python_executable,
+      base_url: pdfForm.value.base_url,
+      model: pdfForm.value.model,
+      timeout: pdfForm.value.timeout,
+      api_key: pdfForm.value.api_key || undefined,
+      clear_key: pdfForm.value.clear_key,
+    })
+    applyPdfModels(res)
+    pdfSaveState.value = 'saved'
+    pdfSaveMessage.value = '已自动保存'
+  } catch (e) {
+    pdfSaveState.value = 'error'
+    pdfSaveMessage.value = (e as Error).message
+  }
 }
 
 async function detectPdfModels() {
   pdfDetecting.value = true
+  pdfTestBanner.value = null
   try {
     const res = await communityApi.detectPdfModels()
     applyPdfModels(res)
-    const okCount = Number(res.rapidocr.available) + Number(res.marker.available) + Number(res.mineru.available)
-    await showPopup(
-      okCount === 3 ? 'success' : okCount > 0 ? 'info' : 'warn',
-      'PDF 识别模型检测完成',
-      `RapidOCR：${res.rapidocr.available ? '可用' : '未安装'}；Marker：${res.marker.available ? '可用' : '未安装'}；MinerU：${res.mineru.available ? '可用' : '未安装'}`,
-    )
+    const activeEngine =
+      pdfForm.value.mode === 'builtin'
+        ? { label: 'RapidOCR', info: res.rapidocr }
+        : pdfForm.value.local_engine === 'marker'
+          ? { label: 'Marker', info: res.marker }
+          : { label: 'MinerU', info: res.mineru }
+    pdfTestBanner.value = {
+      tone: activeEngine.info.available ? 'ok' : 'error',
+      text: `${activeEngine.label}：${activeEngine.info.message}`,
+    }
   } catch (e) {
-    await showPopup('error', '检测 PDF 模型失败', (e as Error).message)
+    pdfTestBanner.value = {
+      tone: 'error',
+      text: (e as Error).message || '检测 PDF 模型失败',
+    }
   } finally {
     pdfDetecting.value = false
   }
 }
 
-async function savePdfModels() {
-  busy.value = true
+async function testPdfModelApi() {
+  if (pdfTesting.value) return
+  pdfTesting.value = true
+  pdfTestBanner.value = null
   try {
-    const res = await communityApi.savePdfModels({
-      python_executable: pdfPythonPath.value,
-    })
-    applyPdfModels(res)
-    await showPopup('success', 'Python 环境已保存', '已更新 PDF 识别 Python 路径并完成重新检测。')
+    await autoSavePdfModels()
+    const res = await communityApi.testPdfModels()
+    pdfTestBanner.value = {
+      tone: res.ok ? 'ok' : 'error',
+      text: res.message || (res.ok ? 'PDF 识别接口连接正常' : 'PDF 识别接口连接异常'),
+    }
   } catch (e) {
-    await showPopup('error', '保存 Python 配置失败', (e as Error).message)
+    pdfTestBanner.value = {
+      tone: 'error',
+      text: (e as Error).message || '测试 PDF 识别接口失败',
+    }
   } finally {
-    busy.value = false
+    pdfTesting.value = false
   }
 }
 
@@ -626,6 +790,23 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <!-- Software Version & Incremental Hot-Update Card -->
+    <AppUpdateCard
+      :status="appUpdateStatus"
+      :check-result="appUpdateCheck"
+      :busy="busy"
+      :checking="appUpdateChecking"
+      :applying="appUpdateApplying"
+      :rolling-back="appUpdateRollingBack"
+      :save-state="appUpdateSaveState"
+      :save-message="appUpdateSaveMessage"
+      :banner="appUpdateBanner"
+      @save-base-url="saveAppUpdateGateway"
+      @check="checkAppUpdate"
+      @apply="applyAppUpdate"
+      @rollback="rollbackAppUpdate"
+    />
+
     <div class="comm-grid-2">
       <!-- Sync & Telemetry -->
       <div v-if="syncForm" class="comm-card sync-channel-card">
@@ -790,99 +971,20 @@ onBeforeUnmount(() => {
 
     <!-- Row 2: PDF Recognition Models (left) + Personal AI Model (right) -->
     <div class="comm-grid-2">
-      <!-- PDF Recognition Models Detection & Config -->
-      <div class="comm-card sync-channel-card">
-        <div class="sl-ai-head">
-          <div>
-            <h2>PDF 识别模型检测与配置</h2>
-            <p class="small muted" style="margin:4px 0 0">检测 RapidOCR、Marker 与 MinerU 三个 PDF 识别模型的安装状态，可指定 Python 解释器路径。</p>
-          </div>
-          <span
-            v-if="pdfModels"
-            class="sl-ai-save-pill"
-            :class="pdfModels.rapidocr.available && pdfModels.marker.available && pdfModels.mineru.available ? 'saved' : pdfModels.rapidocr.available || pdfModels.marker.available || pdfModels.mineru.available ? 'saving' : 'error'"
-          >
-            {{
-              pdfModels.rapidocr.available && pdfModels.marker.available && pdfModels.mineru.available
-                ? '三引擎就绪'
-                : pdfModels.rapidocr.available || pdfModels.marker.available || pdfModels.mineru.available
-                  ? '部分可用'
-                  : '未检测到'
-            }}
-          </span>
-        </div>
-
-        <div class="pdf-engine-list">
-          <div class="pdf-engine-item">
-            <div class="pdf-engine-head">
-              <div>
-                <strong>RapidOCR</strong>
-                <span class="small muted" style="margin-left:6px">快速区域文字与公式 OCR</span>
-              </div>
-              <span class="sl-ai-save-pill" :class="pdfModels?.rapidocr.available ? 'saved' : 'error'">
-                {{ pdfModels?.rapidocr.available ? `已就绪${pdfModels.rapidocr.version ? ` v${pdfModels.rapidocr.version}` : ''}` : '未安装' }}
-              </span>
-            </div>
-            <p class="small muted" style="margin:6px 0 0">
-              {{ pdfModels?.rapidocr.message || '正在检测 RapidOCR 环境…' }}
-            </p>
-          </div>
-
-          <div class="pdf-engine-item">
-            <div class="pdf-engine-head">
-              <div>
-                <strong>Marker</strong>
-                <span class="small muted" style="margin-left:6px">高精度 PDF 版面解析（marker-pdf）</span>
-              </div>
-              <span class="sl-ai-save-pill" :class="pdfModels?.marker.available ? 'saved' : 'error'">
-                {{ pdfModels?.marker.available ? `已就绪${pdfModels.marker.version ? ` v${pdfModels.marker.version}` : ''}` : '未安装' }}
-              </span>
-            </div>
-            <p class="small muted" style="margin:6px 0 0">
-              {{ pdfModels?.marker.message || '正在检测 Marker 环境…' }}
-            </p>
-          </div>
-
-          <div class="pdf-engine-item">
-            <div class="pdf-engine-head">
-              <div>
-                <strong>MinerU</strong>
-                <span class="small muted" style="margin-left:6px">版面结构化与深度 OCR 提取</span>
-              </div>
-              <span class="sl-ai-save-pill" :class="pdfModels?.mineru.available ? 'saved' : 'error'">
-                {{ pdfModels?.mineru.available ? `已就绪${pdfModels.mineru.version ? ` (${pdfModels.mineru.version})` : ''}` : '未安装' }}
-              </span>
-            </div>
-            <p class="small muted" style="margin:6px 0 0">
-              {{ pdfModels?.mineru.message || '正在检测 MinerU 环境…' }}
-            </p>
-          </div>
-        </div>
-
-        <div class="comm-form-row" style="margin-top:12px">
-          <label for="pdf-python-input">Python 解释器路径（留空默认使用当前环境）</label>
-          <input
-            id="pdf-python-input"
-            v-model="pdfPythonPath"
-            class="comm-input"
-            placeholder="例如：.venv/Scripts/python.exe 或 D:\conda\envs\pdf\python.exe"
-          />
-          <p v-if="pdfModels?.resolved_python" class="small muted" style="margin:6px 0 0;word-break:break-all">
-            当前检测解释器：<code>{{ pdfModels.resolved_python }}</code>
-          </p>
-        </div>
-
-        <div class="sync-actions-bar">
-          <div class="sync-actions-right">
-            <button type="button" class="secondary-button" :disabled="busy || pdfDetecting" @click="detectPdfModels">
-              <Icon name="sync" />{{ pdfDetecting ? '检测中…' : '重新检测' }}
-            </button>
-            <button type="button" class="primary-button" :disabled="busy || pdfDetecting" @click="savePdfModels">
-              <Icon name="check" />保存配置
-            </button>
-          </div>
-        </div>
-      </div>
+      <PdfModelCard
+        :form="pdfForm"
+        :status="pdfModels"
+        :busy="busy"
+        :detecting="pdfDetecting"
+        :testing="pdfTesting"
+        :save-state="pdfSaveState"
+        :save-message="pdfSaveMessage"
+        :test-banner="pdfTestBanner"
+        @auto-save="autoSavePdfModels"
+        @detect="detectPdfModels"
+        @test="testPdfModelApi"
+        @clear-banner="pdfTestBanner = null"
+      />
 
       <!-- Personal AI Model Settings -->
       <div class="comm-card sl-ai-card">
@@ -1187,23 +1289,6 @@ onBeforeUnmount(() => {
 .gh-manual-row .comm-input {
   flex: 1;
   min-width: 0;
-}
-.pdf-engine-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.pdf-engine-item {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-}
-.pdf-engine-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
 }
 .sl-ai-slider {
   position: relative;

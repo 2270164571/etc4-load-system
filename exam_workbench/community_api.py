@@ -111,7 +111,18 @@ class RemoteAuthKeyRequest(BaseModel):
 
 
 class PdfModelsConfigRequest(BaseModel):
+    mode: Literal['builtin', 'local', 'remote_api'] | None = None
+    local_engine: Literal['mineru', 'marker'] | None = None
     python_executable: str | None = None
+    base_url: str | None = None
+    model: str | None = None
+    timeout: int | None = None
+    api_key: str | None = None
+    clear_key: bool | None = None
+
+
+class AppUpdateConfigRequest(BaseModel):
+    update_base_url: str | None = None
 
 
 class TelemetryEventRequest(BaseModel):
@@ -133,6 +144,7 @@ def install_community_apis(
     feedback_service,
     submission_service,
     telemetry_service,
+    app_updater=None,
 ) -> None:
     router = APIRouter(prefix='/api')
 
@@ -650,6 +662,52 @@ def install_community_apis(
     def detect_pdf_models():
         from .pdf_models import get_pdf_models_status
         return get_pdf_models_status(config_store)
+
+    @router.post('/settings/pdf-models/test')
+    def test_pdf_models():
+        from .pdf_models import test_pdf_model_api
+        return test_pdf_model_api(config_store)
+
+    @router.get('/app-update/status')
+    def get_app_update_status():
+        if app_updater is None:
+            raise HTTPException(503, '软件更新服务未启用')
+        return app_updater.get_status()
+
+    @router.put('/app-update/config')
+    def save_app_update_config(body: AppUpdateConfigRequest):
+        if app_updater is None:
+            raise HTTPException(503, '软件更新服务未启用')
+        try:
+            return app_updater.save_config(body.model_dump(exclude_none=True))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @router.post('/app-update/check')
+    def check_app_update():
+        if app_updater is None:
+            raise HTTPException(503, '软件更新服务未启用')
+        try:
+            return app_updater.check_update()
+        except RuntimeError as exc:
+            raise HTTPException(502, str(exc)) from exc
+
+    @router.post('/app-update/apply')
+    def apply_app_update():
+        if app_updater is None:
+            raise HTTPException(503, '软件更新服务未启用')
+        try:
+            return app_updater.apply_incremental_update()
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(502, str(exc)) from exc
+
+    @router.post('/app-update/rollback')
+    def rollback_app_update():
+        if app_updater is None:
+            raise HTTPException(503, '软件更新服务未启用')
+        return app_updater.rollback_update()
 
     @router.get('/settings/sync/auth/status')
     def get_remote_auth_status(verify: bool = Query(default=False)):

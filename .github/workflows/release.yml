@@ -1,0 +1,102 @@
+name: Build & Publish Desktop + Incremental Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install frontend dependencies & build
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Install lightweight desktop Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-desktop.txt
+      - name: Build Windows portable package
+        shell: pwsh
+        run: ./scripts/build_windows.ps1 -PythonExe python -SkipFrontend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-dist
+          path: output/desktop/windows/CET-Workbench-*-Windows-*.zip
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install frontend dependencies & build
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Install lightweight desktop Python dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements-desktop.txt
+      - name: Build macOS DMG
+        run: |
+          chmod +x scripts/build_macos.sh
+          SKIP_FRONTEND=1 PYTHON_BIN=python3 ./scripts/build_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dist
+          path: output/desktop/macos/CET-Workbench-*-macOS-*.dmg
+
+  publish-release:
+    needs: [build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Build frontend & incremental hot-update bundle
+        run: |
+          (cd web && npm ci && npm run build)
+          WIN_FILE=$(basename "$(ls artifacts/windows-dist/*.zip | head -n 1)")
+          MAC_FILE=$(basename "$(ls artifacts/macos-dist/*.dmg | head -n 1)")
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          python3 scripts/build_app_release.py \
+            --version "$VER" \
+            --tag "$TAG" \
+            --windows-installer "$WIN_FILE" \
+            --macos-installer "$MAC_FILE"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            output/app_release/app_manifest.json
+            output/app_release/app-bundle-*.zip
+            artifacts/windows-dist/*.zip
+            artifacts/macos-dist/*.dmg

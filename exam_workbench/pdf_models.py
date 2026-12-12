@@ -1,4 +1,4 @@
-"""Detection and configuration helpers for RapidOCR, Marker, and MinerU PDF recognition models."""
+"""Detection, configuration, and API connectivity helpers for PDF recognition models."""
 from __future__ import annotations
 
 import importlib.metadata
@@ -9,16 +9,37 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
 from typing import Any
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import ProxyHandler, Request, build_opener, urlopen
 
 from .core.config_store import WorkbenchConfigStore
 from .core.io import read_json, write_json
 
+VALID_MODES = ('builtin', 'local', 'remote_api')
+VALID_LOCAL_ENGINES = ('mineru', 'marker')
+
 
 def _default_pdf_models_config() -> dict[str, Any]:
     return {
+        'mode': 'builtin',
+        'local_engine': 'mineru',
         'python_executable': '',
+        'base_url': '',
+        'model': 'mineru',
+        'timeout': 120,
+        'api_key': '',
     }
+
+
+def _normalize_timeout(value: Any, default: int = 120) -> int:
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError):
+        return default
+    return max(10, min(600, parsed))
 
 
 def read_pdf_models_config(store: WorkbenchConfigStore) -> dict[str, Any]:
@@ -27,8 +48,21 @@ def read_pdf_models_config(store: WorkbenchConfigStore) -> dict[str, Any]:
     if path.is_file():
         try:
             saved = read_json(path)
-            if isinstance(saved, dict) and saved.get('python_executable') is not None:
-                base['python_executable'] = str(saved['python_executable']).strip()
+            if isinstance(saved, dict):
+                if saved.get('mode') in VALID_MODES:
+                    base['mode'] = str(saved['mode'])
+                if saved.get('local_engine') in VALID_LOCAL_ENGINES:
+                    base['local_engine'] = str(saved['local_engine'])
+                if saved.get('python_executable') is not None:
+                    base['python_executable'] = str(saved['python_executable']).strip()
+                if saved.get('base_url') is not None:
+                    base['base_url'] = str(saved['base_url']).strip()
+                if saved.get('model') is not None:
+                    base['model'] = str(saved['model']).strip()
+                if saved.get('timeout') is not None:
+                    base['timeout'] = _normalize_timeout(saved['timeout'])
+                if saved.get('api_key') is not None:
+                    base['api_key'] = str(saved['api_key']).strip()
         except Exception:
             pass
     return base
@@ -36,8 +70,30 @@ def read_pdf_models_config(store: WorkbenchConfigStore) -> dict[str, Any]:
 
 def write_pdf_models_config(store: WorkbenchConfigStore, payload: dict[str, Any]) -> dict[str, Any]:
     cur = read_pdf_models_config(store)
+    if 'mode' in payload and payload['mode'] is not None:
+        mode = str(payload['mode']).strip()
+        if mode not in VALID_MODES:
+            raise ValueError(f'不支持的 PDF 识别模式：{mode}')
+        cur['mode'] = mode
+    if 'local_engine' in payload and payload['local_engine'] is not None:
+        engine = str(payload['local_engine']).strip()
+        if engine not in VALID_LOCAL_ENGINES:
+            raise ValueError(f'不支持的本地 PDF 解析引擎：{engine}')
+        cur['local_engine'] = engine
     if 'python_executable' in payload and payload['python_executable'] is not None:
         cur['python_executable'] = str(payload['python_executable']).strip()
+    if 'base_url' in payload and payload['base_url'] is not None:
+        cur['base_url'] = str(payload['base_url']).strip()
+    if 'model' in payload and payload['model'] is not None:
+        cur['model'] = str(payload['model']).strip()
+    if 'timeout' in payload and payload['timeout'] is not None:
+        cur['timeout'] = _normalize_timeout(payload['timeout'])
+    if payload.get('clear_key'):
+        cur['api_key'] = ''
+    elif 'api_key' in payload and payload['api_key'] is not None:
+        new_key = str(payload['api_key']).strip()
+        if new_key:
+            cur['api_key'] = new_key
     write_json(store.config_dir / 'pdf_models.json', cur)
     return cur
 
@@ -223,17 +279,93 @@ def get_pdf_models_status(store: WorkbenchConfigStore) -> dict[str, Any]:
         resolved_python = ''
     elif not configured or os.path.normcase(str(python_exe)) == os.path.normcase(str(Path(sys.executable).resolve())):
         rapid, marker, mineru = _detect_in_current_python(python_exe)
-        resolved_python = str(python_exe)
+        resolved_python = '内置运行时（已打包）' if getattr(sys, 'frozen', False) else str(python_exe)
     else:
         rapid, marker, mineru = _detect_via_subprocess(python_exe)
         resolved_python = str(python_exe)
 
     return {
         'config': {
+            'mode': cfg['mode'],
+            'local_engine': cfg['local_engine'],
             'python_executable': configured,
+            'base_url': cfg['base_url'],
+            'model': cfg['model'],
+            'timeout': cfg['timeout'],
+            'has_key': bool(cfg['api_key']),
         },
         'resolved_python': resolved_python,
         'rapidocr': rapid,
         'marker': marker,
         'mineru': mineru,
+    }
+
+
+def _is_loopback(url: str) -> bool:
+    try:
+        host = (urlparse(url).hostname or '').lower()
+    except Exception:
+        return False
+    return host in ('127.0.0.1', 'localhost', '0.0.0.0', '::1')
+
+
+def test_pdf_model_api(store: WorkbenchConfigStore) -> dict[str, Any]:
+    cfg = read_pdf_models_config(store)
+    base_url = cfg['base_url'].strip().rstrip('/')
+    if not base_url:
+        return {'ok': False, 'latency_ms': None, 'status_code': None, 'message': '请先填写 PDF 识别 API 服务地址（Base URL）。'}
+    parsed = urlparse(base_url)
+    if parsed.scheme not in ('http', 'https') or not parsed.netloc:
+        return {'ok': False, 'latency_ms': None, 'status_code': None, 'message': '服务地址格式无效，请以 http:// 或 https:// 开头。'}
+
+    headers = {'Accept': 'application/json'}
+    if cfg['api_key']:
+        headers['Authorization'] = f"Bearer {cfg['api_key']}"
+
+    timeout = min(15, max(3, int(cfg['timeout'])))
+    candidates = [f'{base_url}/health', base_url]
+    opener = build_opener(ProxyHandler({})) if _is_loopback(base_url) else None
+
+    last_error = ''
+    for target in candidates:
+        req = Request(target, headers=headers, method='GET')
+        started = time.perf_counter()
+        try:
+            resp = opener.open(req, timeout=timeout) if opener else urlopen(req, timeout=timeout)
+            with resp:
+                latency_ms = int((time.perf_counter() - started) * 1000)
+                code = getattr(resp, 'status', 200)
+                return {
+                    'ok': True,
+                    'latency_ms': latency_ms,
+                    'status_code': code,
+                    'message': f'接口连通正常（HTTP {code}，延迟 {latency_ms} ms）。',
+                }
+        except HTTPError as exc:
+            latency_ms = int((time.perf_counter() - started) * 1000)
+            if exc.code in (401, 403):
+                return {
+                    'ok': False,
+                    'latency_ms': latency_ms,
+                    'status_code': exc.code,
+                    'message': f'接口可达但鉴权失败（HTTP {exc.code}），请检查 API Key。',
+                }
+            if exc.code == 405 and target == base_url:
+                return {
+                    'ok': True,
+                    'latency_ms': latency_ms,
+                    'status_code': exc.code,
+                    'message': f'接口服务可达（HTTP 405，仅接受 POST 请求，延迟 {latency_ms} ms）。',
+                }
+            last_error = f'HTTP {exc.code}'
+        except URLError as exc:
+            last_error = str(exc.reason or exc)
+        except Exception as exc:
+            last_error = str(exc)
+
+    return {
+        'ok': False,
+        'latency_ms': None,
+        'status_code': None,
+        'message': f'无法连接到 PDF 识别 API：{last_error or "连接失败"}',
     }
