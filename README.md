@@ -15,8 +15,9 @@
 
 <p><sub><a href="#-快速开始">快速开始</a> &nbsp;·&nbsp; <a href="#-核心功能">核心功能</a> &nbsp;·&nbsp; <a href="#-界面预览">界面预览</a> &nbsp;·&nbsp; <a href="#-常见问题">常见问题</a></sub></p>
 
-<!-- 建议后续在这里放一张工作台主界面的清晰截图或 GIF 演示图 -->
-<!-- ![工作台主界面](assets/screenshots/hero.png) -->
+<br />
+
+<img src="assets/screenshots/library.png" alt="四六级试卷工作台主界面" width="92%" />
 
 </div>
 
@@ -64,37 +65,35 @@
 
 ## 🖼️ 界面预览
 
-> 截图持续补充中：将对应界面截图保存至 `assets/screenshots/` 目录并取消下方注释即可展示。
-
 <table>
   <tr>
     <td align="center" width="50%">
-      <!-- <img src="assets/screenshots/library.png" alt="题库浏览与选卷" width="100%" /> -->
-      <sub><b>题库浏览与选卷</b> · 按四六级与年份多维筛选，直观查看各板块完整度</sub>
+      <img src="assets/screenshots/library.png" alt="题库浏览与选卷" width="100%" />
+      <br /><sub><b>题库浏览与选卷</b> · 按四六级与年份多维筛选，直观查看各板块完整度</sub>
     </td>
     <td align="center" width="50%">
-      <!-- <img src="assets/screenshots/export.png" alt="自由组卷与排版导出" width="100%" /> -->
-      <sub><b>自由组卷与排版导出</b> · 按题型自由组合，自定义字号/页边距并实时预览 PDF</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <!-- <img src="assets/screenshots/practice.png" alt="在线答题与模考" width="100%" /> -->
-      <sub><b>在线答题与模考</b> · 整卷/专项倒计时刷题，自动判分与 AI 主观题批改</sub>
-    </td>
-    <td align="center" width="50%">
-      <!-- <img src="assets/screenshots/answers.png" alt="答案精读与原文定位" width="100%" /> -->
-      <sub><b>答案精读与原文定位</b> · 左右分栏对照阅读，一键高亮原文依据</sub>
+      <img src="assets/screenshots/export.png" alt="自由组卷与排版导出" width="100%" />
+      <br /><sub><b>自由组卷与排版导出</b> · 按题型自由组合，自定义字号/页边距并实时预览 PDF</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <!-- <img src="assets/screenshots/speaklab.png" alt="SpeakLab 口语跟读实验室" width="100%" /> -->
-      <sub><b>SpeakLab 口语跟读</b> · 逐句原声跟读、声学波形舞台与录音评测</sub>
+      <img src="assets/screenshots/practice.png" alt="在线答题与模考" width="100%" />
+      <br /><sub><b>在线答题与模考</b> · 整卷/专项倒计时刷题，自动判分与 AI 主观题批改</sub>
     </td>
     <td align="center" width="50%">
-      <!-- <img src="assets/screenshots/sync.png" alt="云端同步中心" width="100%" /> -->
-      <sub><b>云端同步中心</b> · 增量检查题库与勘误变更，直观对比差异按需拉取</sub>
+      <img src="assets/screenshots/answers.png" alt="答案精读与原文定位" width="100%" />
+      <br /><sub><b>答案精读与原文定位</b> · 左右分栏对照阅读，一键高亮原文依据</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/speaklab.png" alt="SpeakLab 口语跟读实验室" width="100%" />
+      <br /><sub><b>SpeakLab 口语跟读</b> · 逐句原声跟读、声学波形舞台与录音评测</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/sync.png" alt="云端同步中心" width="100%" />
+      <br /><sub><b>云端同步中心</b> · 增量检查题库与勘误变更，直观对比差异按需拉取</sub>
     </td>
   </tr>
 </table>
