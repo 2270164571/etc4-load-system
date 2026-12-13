@@ -16,14 +16,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install frontend dependencies & build
         working-directory: web
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           npm run build
       - name: Install lightweight desktop Python dependencies
         run: |
@@ -43,14 +43,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install frontend dependencies & build
         working-directory: web
         run: |
-          npm ci
+          npm install --no-audit --no-fund
           npm run build
       - name: Install lightweight desktop Python dependencies
         run: |
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -81,7 +81,7 @@ jobs:
           path: artifacts
       - name: Build frontend & incremental hot-update bundle
         run: |
-          (cd web && npm ci && npm run build)
+          (cd web && npm install --no-audit --no-fund && npm run build)
           WIN_FILE=$(basename "$(ls artifacts/windows-dist/*.zip | head -n 1)")
           MAC_FILE=$(basename "$(ls artifacts/macos-dist/*.dmg | head -n 1)")
           TAG="${GITHUB_REF_NAME}"
