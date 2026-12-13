@@ -73,7 +73,7 @@
     </td>
     <td align="center" width="50%">
       <img src="assets/screenshots/export.png" alt="自由组卷与排版导出" width="100%" />
-      <br /><sub><b>自由组卷与排版导出</b> · 按题型自由组合，自定义字号/页边距并实时预览 PDF</sub>
+      <br /><sub><b>自由组卷与排版导出</b> · 按题型自由组合</sub>
     </td>
   </tr>
   <tr>
