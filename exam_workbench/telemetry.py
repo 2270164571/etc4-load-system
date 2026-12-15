@@ -31,7 +31,7 @@ def _utc_now() -> str:
 class TelemetryService:
     """Async, fail-silent telemetry strictly honoring telemetry_enabled and anonymous client_id."""
 
-    def __init__(self, telemetry_dir: Path, config_store: SyncConfigStore, app_version: str = '2.0.0') -> None:
+    def __init__(self, telemetry_dir: Path, config_store: SyncConfigStore, app_version: str = '2.1.0') -> None:
         self.telemetry_dir = telemetry_dir.resolve()
         self.telemetry_dir.mkdir(parents=True, exist_ok=True)
         self.pending_path = self.telemetry_dir / 'pending_events.jsonl'

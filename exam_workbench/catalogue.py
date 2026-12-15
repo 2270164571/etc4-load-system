@@ -103,7 +103,17 @@ class Catalogue:
     def selection(self, request):
         from .relations import choices_for, resolve_content
         with self.lock:
-            items = deepcopy(self.items)
+            needed_ids = set(request.exam_ids)
+            for choice in getattr(request, 'completion_choices', None) or ():
+                needed_ids.add(choice.exam_id)
+                needed_ids.add(choice.source_id)
+                row = self.items.get(choice.exam_id)
+                if row:
+                    omission = next((o for o in row.get('omissions', []) if o['part'] == choice.part), None)
+                    candidate = next((c for c in (omission or {}).get('candidates', []) if c['source_id'] == choice.source_id), None)
+                    for node in (candidate or {}).get('chain_evidence', []):
+                        needed_ids.add(node['exam_id'])
+            items = {eid: deepcopy(self.items[eid]) for eid in needed_ids if eid in self.items}
         choices = choices_for(request, items)
         selected = []
         warnings = []

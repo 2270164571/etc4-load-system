@@ -120,7 +120,7 @@ if sys.platform == 'darwin':
         bundle_identifier='xyz.2270164.cet-workbench',
         info_plist={
             'CFBundleDisplayName': '四六级试卷工作台',
-            'CFBundleShortVersionString': '2.0.0',
+            'CFBundleShortVersionString': '2.1.0',
             'NSHighResolutionCapable': True,
         },
     )

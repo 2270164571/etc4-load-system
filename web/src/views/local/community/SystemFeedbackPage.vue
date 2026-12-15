@@ -5,7 +5,6 @@ import Icon from '../../../components/Icon.vue'
 import { showError, showInfo, showSuccess, showWarn } from '../../../composables/useFeedbackPopup'
 import {
   fetchMySystemFeedback,
-  fetchPublicChangelog,
   fetchPublicRoadmap,
   fetchSystemFeedbackTaxonomy,
   retryMySystemFeedback,
@@ -13,7 +12,6 @@ import {
   submitSystemSuggestion,
   syncSystemFeedbackNow,
   type MySystemFeedbackItem,
-  type PublicChangelogItem,
   type PublicRoadmapItem,
   type SystemFeedbackTaxonomy,
 } from '../../../api/modules/systemFeedback'
@@ -21,13 +19,13 @@ import './styles/community.css'
 import './styles/system-feedback.css'
 
 type ModuleTab = 'bug' | 'improvement'
-type BugSubView = 'history' | 'submit' | 'mine'
-type ImpSubView = 'history' | 'roadmap' | 'submit' | 'mine'
+type BugSubView = 'submit' | 'mine'
+type ImpSubView = 'roadmap' | 'submit' | 'mine'
 
 const route = useRoute()
 const activeModule = ref<ModuleTab>('bug')
-const bugSubView = ref<BugSubView>('history')
-const impSubView = ref<ImpSubView>('history')
+const bugSubView = ref<BugSubView>('mine')
+const impSubView = ref<ImpSubView>('mine')
 
 const taxonomy = ref<SystemFeedbackTaxonomy | null>(null)
 const busy = ref(false)
@@ -57,47 +55,6 @@ const roadmapItems = computed(() =>
     if (rmFilters.status !== 'all' && item.status !== rmFilters.status) return false
     return true
   }),
-)
-
-// --- Changelog (Split by Bug Fix vs Improvement) ---
-const bugClFilters = reactive({ module: 'all', q: '' })
-const impClFilters = reactive({ module: 'all', q: '' })
-const allChangelogItems = ref<PublicChangelogItem[]>([])
-const changelogHasSynced = ref(false)
-
-function groupByVersion(items: PublicChangelogItem[]) {
-  const map = new Map<string, { version: string; release_date: string; items: PublicChangelogItem[] }>()
-  for (const item of items) {
-    const key = item.version || '历史版本'
-    if (!map.has(key)) {
-      map.set(key, { version: key, release_date: item.release_date || '', items: [] })
-    }
-    map.get(key)!.items.push(item)
-  }
-  return Array.from(map.values())
-}
-
-function filterChangelog(changeType: 'bug_fix' | 'improvement', module: string, q: string) {
-  const kw = q.trim().toLowerCase()
-  return allChangelogItems.value.filter((item) => {
-    if (item.change_type !== changeType) return false
-    if (module !== 'all' && item.module !== module) return false
-    if (kw) {
-      const hay = `${item.version} ${item.title} ${item.description} ${item.source_ids.join(' ')}`.toLowerCase()
-      if (!hay.includes(kw)) return false
-    }
-    return true
-  })
-}
-
-const bugChangelogAllCount = computed(() => allChangelogItems.value.filter((i) => i.change_type === 'bug_fix').length)
-const impChangelogAllCount = computed(() => allChangelogItems.value.filter((i) => i.change_type === 'improvement').length)
-
-const groupedBugChangelog = computed(() =>
-  groupByVersion(filterChangelog('bug_fix', bugClFilters.module, bugClFilters.q)),
-)
-const groupedImpChangelog = computed(() =>
-  groupByVersion(filterChangelog('improvement', impClFilters.module, impClFilters.q)),
 )
 
 // --- My Feedback (Split by Bug vs Suggestion, Master-Detail) ---
@@ -278,19 +235,13 @@ async function loadRoadmap() {
   roadmapUpdatedAt.value = res.updated_at
 }
 
-async function loadChangelog() {
-  const res = await fetchPublicChangelog({ change_type: 'all', module: 'all', q: '' })
-  allChangelogItems.value = res.items
-  changelogHasSynced.value = res.has_synced
-}
-
 async function loadMine() {
   const res = await fetchMySystemFeedback({ kind: 'all', status: 'all' })
   allMyItems.value = res.items
 }
 
 async function refreshAll() {
-  await Promise.all([loadRoadmap(), loadChangelog(), loadMine()])
+  await Promise.all([loadRoadmap(), loadMine()])
 }
 
 async function handleSyncNow() {
@@ -298,10 +249,13 @@ async function handleSyncNow() {
   try {
     const res = await syncSystemFeedbackNow()
     await refreshAll()
-    const parts: string[] = []
-    if (res.synced_domains.length) parts.push(`已更新 ${res.synced_domains.length} 项官方快照`)
-    if (res.retried_queued > 0) parts.push(`已补发 ${res.retried_queued} 条离线暂存反馈`)
-    void showSuccess('同步完成', parts.length ? `${parts.join('，')}。` : '当前已是最新状态。')
+    const notes: string[] = []
+    if ((res.pruned || 0) > 0) notes.push(`清理 ${res.pruned} 条远端已删除记录`)
+    if (res.retried_queued > 0) notes.push(`补发 ${res.retried_queued} 条离线暂存反馈`)
+    void showSuccess(
+      '同步完成',
+      notes.length ? `已同步最新计划与状态，并${notes.join('、')}。` : '已同步最新计划与状态。',
+    )
   } catch (err) {
     void showError('同步失败', err instanceof Error ? err.message : '同步失败，请检查同步源配置')
   } finally {
@@ -320,9 +274,6 @@ function applyRouteQuery() {
   } else if (qTab === 'roadmap') {
     activeModule.value = 'improvement'
     impSubView.value = 'roadmap'
-  } else if (qTab === 'changelog') {
-    activeModule.value = 'bug'
-    bugSubView.value = 'history'
   } else if (qTab === 'mine') {
     bugSubView.value = 'mine'
     impSubView.value = 'mine'
@@ -472,20 +423,9 @@ async function handleRetryMine(itemId: string) {
     <header class="community-header">
       <div>
         <h1>系统反馈与更新中心</h1>
-        <p>分为「Bug 模块」与「改进模块」：默认展示历史记录，支持提交反馈、查看我的反馈及即将改进计划。</p>
+        <p>分为「Bug 模块」与「改进模块」：默认展示我的反馈，支持提交反馈与查看即将改进计划。</p>
       </div>
       <div class="community-actions">
-        <div class="usf-header-stats">
-          <span class="usf-stat-chip">
-            Bug 修复 <strong>{{ bugChangelogAllCount }}</strong>
-          </span>
-          <span class="usf-stat-chip">
-            即将改进 <strong>{{ allRoadmapItems.length }}</strong>
-          </span>
-          <span class="usf-stat-chip">
-            我的反馈 <strong>{{ allMyItems.length }}</strong>
-          </span>
-        </div>
         <button class="secondary-button" type="button" :disabled="syncing" @click="handleSyncNow">
           <Icon name="sync" />
           <span>{{ syncing ? '同步中...' : '同步最新计划与状态' }}</span>
@@ -505,7 +445,7 @@ async function handleRetryMine(itemId: string) {
       >
         <span>Bug 模块</span>
         <span v-if="myBugQueuedCount" class="usf-tab-count warn">{{ myBugQueuedCount }} 待同步</span>
-        <span v-else class="usf-tab-count">{{ bugChangelogAllCount }}</span>
+        <span v-else-if="myBugItems.length" class="usf-tab-count">{{ myBugItems.length }}</span>
       </button>
       <button
         class="community-tab"
@@ -517,7 +457,7 @@ async function handleRetryMine(itemId: string) {
       >
         <span>改进模块</span>
         <span v-if="mySugQueuedCount" class="usf-tab-count warn">{{ mySugQueuedCount }} 待同步</span>
-        <span v-else class="usf-tab-count">{{ impChangelogAllCount + allRoadmapItems.length }}</span>
+        <span v-else-if="mySugItems.length" class="usf-tab-count">{{ mySugItems.length }}</span>
       </button>
     </nav>
 
@@ -525,28 +465,6 @@ async function handleRetryMine(itemId: string) {
     <template v-if="activeModule === 'bug'">
       <div class="comm-card usf-toolbar">
         <div class="usf-subnav" role="tablist" aria-label="Bug 模块功能切换">
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="bugSubView === 'history'"
-            class="usf-subnav-btn"
-            :class="{ active: bugSubView === 'history' }"
-            @click="bugSubView = 'history'"
-          >
-            <span>历史记录</span>
-            <span class="usf-subnav-count">{{ bugChangelogAllCount }}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="bugSubView === 'submit'"
-            class="usf-subnav-btn"
-            :class="{ active: bugSubView === 'submit' }"
-            @click="bugSubView = 'submit'"
-          >
-            <Icon name="alert" />
-            <span>提交 Bug</span>
-          </button>
           <button
             type="button"
             role="tab"
@@ -559,74 +477,22 @@ async function handleRetryMine(itemId: string) {
             <span v-if="myBugQueuedCount" class="usf-subnav-count warn">{{ myBugQueuedCount }} 待同步</span>
             <span v-else-if="myBugItems.length" class="usf-subnav-count">{{ myBugItems.length }}</span>
           </button>
-        </div>
-
-        <div v-if="bugSubView === 'history'" class="usf-filters">
-          <select v-model="bugClFilters.module" class="comm-select" aria-label="筛选模块">
-            <option value="all">全部模块</option>
-            <option v-for="(label, key) in taxonomy?.modules" :key="key" :value="key">{{ label }}</option>
-          </select>
-          <input
-            v-model="bugClFilters.q"
-            class="comm-input"
-            placeholder="搜索版本号、关键词或单号..."
-            aria-label="搜索 Bug 修复历史"
-          />
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="bugSubView === 'submit'"
+            class="usf-subnav-btn"
+            :class="{ active: bugSubView === 'submit' }"
+            @click="bugSubView = 'submit'"
+          >
+            <Icon name="alert" />
+            <span>提交 Bug</span>
+          </button>
         </div>
       </div>
 
-      <!-- Bug Subview 1: 历史记录（默认） -->
-      <template v-if="bugSubView === 'history'">
-        <div v-if="!groupedBugChangelog.length" class="comm-card usf-empty">
-          <p v-if="!changelogHasSynced">暂无已同步的 Bug 修复历史，请点击同步获取官方更新日志。</p>
-          <p v-else>当前筛选条件下暂无 Bug 修复记录。</p>
-          <div class="usf-empty-actions">
-            <button v-if="!changelogHasSynced" class="primary-button" type="button" :disabled="syncing" @click="handleSyncNow">
-              <Icon name="sync" />
-              <span>立即同步</span>
-            </button>
-            <button
-              v-else-if="bugClFilters.module !== 'all' || bugClFilters.q"
-              class="secondary-button"
-              type="button"
-              @click="bugClFilters.module = 'all'; bugClFilters.q = ''"
-            >
-              清空筛选条件
-            </button>
-            <button class="primary-button" type="button" @click="bugSubView = 'submit'">提交 Bug</button>
-          </div>
-        </div>
-
-        <div v-else class="usf-stack">
-          <section v-for="group in groupedBugChangelog" :key="group.version" class="comm-card usf-version-card">
-            <div class="usf-version-head">
-              <div class="usf-meta-row">
-                <span class="usf-version-num">{{ group.version }}</span>
-                <span>{{ group.release_date }}</span>
-              </div>
-              <span class="usf-meta-row">共 {{ group.items.length }} 项修复</span>
-            </div>
-            <div
-              v-for="entry in group.items"
-              :key="entry.id"
-              class="usf-cl-item"
-              :class="{ 'is-mine': entry.related_to_me }"
-            >
-              <div class="usf-meta-row">
-                <span class="comm-badge red">{{ entry.change_type_label }}</span>
-                <span class="comm-badge neutral">{{ entry.module_label }}</span>
-                <span v-if="entry.related_to_me" class="comm-badge mine">与我相关</span>
-                <span v-if="entry.source_ids.length">关联编号：{{ entry.source_ids.join(', ') }}</span>
-              </div>
-              <div class="usf-cl-title">{{ entry.title }}</div>
-              <p v-if="entry.description" class="usf-card-desc">{{ entry.description }}</p>
-            </div>
-          </section>
-        </div>
-      </template>
-
-      <!-- Bug Subview 2: 提交 Bug -->
-      <template v-else-if="bugSubView === 'submit'">
+      <!-- Bug Subview: 提交 Bug -->
+      <template v-if="bugSubView === 'submit'">
         <div class="usf-form-layout" @paste="(e) => handlePasteImages(e, 'bug', 4)">
           <form class="comm-card" @submit.prevent="handleSubmitBug">
             <div class="usf-form-grid">
@@ -957,13 +823,14 @@ async function handleRetryMine(itemId: string) {
           <button
             type="button"
             role="tab"
-            :aria-selected="impSubView === 'history'"
+            :aria-selected="impSubView === 'mine'"
             class="usf-subnav-btn"
-            :class="{ active: impSubView === 'history' }"
-            @click="impSubView = 'history'"
+            :class="{ active: impSubView === 'mine' }"
+            @click="impSubView = 'mine'"
           >
-            <span>历史记录</span>
-            <span class="usf-subnav-count">{{ impChangelogAllCount }}</span>
+            <span>我的反馈</span>
+            <span v-if="mySugQueuedCount" class="usf-subnav-count warn">{{ mySugQueuedCount }} 待同步</span>
+            <span v-else-if="mySugItems.length" class="usf-subnav-count">{{ mySugItems.length }}</span>
           </button>
           <button
             type="button"
@@ -987,34 +854,9 @@ async function handleRetryMine(itemId: string) {
             <Icon name="edit" />
             <span>提交建议</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="impSubView === 'mine'"
-            class="usf-subnav-btn"
-            :class="{ active: impSubView === 'mine' }"
-            @click="impSubView = 'mine'"
-          >
-            <span>我的反馈</span>
-            <span v-if="mySugQueuedCount" class="usf-subnav-count warn">{{ mySugQueuedCount }} 待同步</span>
-            <span v-else-if="mySugItems.length" class="usf-subnav-count">{{ mySugItems.length }}</span>
-          </button>
         </div>
 
-        <div v-if="impSubView === 'history'" class="usf-filters">
-          <select v-model="impClFilters.module" class="comm-select" aria-label="筛选模块">
-            <option value="all">全部模块</option>
-            <option v-for="(label, key) in taxonomy?.suggestion_modules" :key="key" :value="key">{{ label }}</option>
-          </select>
-          <input
-            v-model="impClFilters.q"
-            class="comm-input"
-            placeholder="搜索版本号、关键词或单号..."
-            aria-label="搜索模块改进历史"
-          />
-        </div>
-
-        <div v-else-if="impSubView === 'roadmap'" class="usf-filters">
+        <div v-if="impSubView === 'roadmap'" class="usf-filters">
           <select v-model="rmFilters.module" class="comm-select" aria-label="筛选模块">
             <option value="all">全部模块</option>
             <option v-for="(label, key) in taxonomy?.suggestion_modules" :key="key" :value="key">{{ label }}</option>
@@ -1032,59 +874,8 @@ async function handleRetryMine(itemId: string) {
         </div>
       </div>
 
-      <!-- Improvement Subview 1: 历史记录（默认） -->
-      <template v-if="impSubView === 'history'">
-        <div v-if="!groupedImpChangelog.length" class="comm-card usf-empty">
-          <p v-if="!changelogHasSynced">暂无已同步的模块改进历史，请点击同步获取官方更新日志。</p>
-          <p v-else>当前筛选条件下暂无模块改进记录。</p>
-          <div class="usf-empty-actions">
-            <button v-if="!changelogHasSynced" class="primary-button" type="button" :disabled="syncing" @click="handleSyncNow">
-              <Icon name="sync" />
-              <span>立即同步</span>
-            </button>
-            <button
-              v-else-if="impClFilters.module !== 'all' || impClFilters.q"
-              class="secondary-button"
-              type="button"
-              @click="impClFilters.module = 'all'; impClFilters.q = ''"
-            >
-              清空筛选条件
-            </button>
-            <button class="secondary-button" type="button" @click="impSubView = 'roadmap'">查看即将改进</button>
-            <button class="primary-button" type="button" @click="impSubView = 'submit'">提交建议</button>
-          </div>
-        </div>
-
-        <div v-else class="usf-stack">
-          <section v-for="group in groupedImpChangelog" :key="group.version" class="comm-card usf-version-card">
-            <div class="usf-version-head">
-              <div class="usf-meta-row">
-                <span class="usf-version-num">{{ group.version }}</span>
-                <span>{{ group.release_date }}</span>
-              </div>
-              <span class="usf-meta-row">共 {{ group.items.length }} 项改进</span>
-            </div>
-            <div
-              v-for="entry in group.items"
-              :key="entry.id"
-              class="usf-cl-item"
-              :class="{ 'is-mine': entry.related_to_me }"
-            >
-              <div class="usf-meta-row">
-                <span class="comm-badge blue">{{ entry.change_type_label }}</span>
-                <span class="comm-badge neutral">{{ entry.module_label }}</span>
-                <span v-if="entry.related_to_me" class="comm-badge mine">与我相关</span>
-                <span v-if="entry.source_ids.length">关联编号：{{ entry.source_ids.join(', ') }}</span>
-              </div>
-              <div class="usf-cl-title">{{ entry.title }}</div>
-              <p v-if="entry.description" class="usf-card-desc">{{ entry.description }}</p>
-            </div>
-          </section>
-        </div>
-      </template>
-
-      <!-- Improvement Subview 2: 即将改进 -->
-      <template v-else-if="impSubView === 'roadmap'">
+      <!-- Improvement Subview: 即将改进 -->
+      <template v-if="impSubView === 'roadmap'">
         <div v-if="!roadmapItems.length" class="comm-card usf-empty">
           <p v-if="!roadmapHasSynced">暂未获取管理员的改进计划，请点击下方按钮同步最新官方数据。</p>
           <p v-else>当前筛选条件下暂无公开的改进计划，欢迎向管理员提出你的改进想法。</p>

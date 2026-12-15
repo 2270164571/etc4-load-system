@@ -408,15 +408,12 @@ def render_reading_section_a(doc, sa, available_width):
     add_directions_paragraph(doc, sa.get('directions'))
 
     # 正文段落（带 __26__ 填空）
-    last_paragraph = None
     for para in sa.get('paragraphs', []):
-        last_paragraph = add_fill_blank_paragraph(doc, para)
+        add_fill_blank_paragraph(doc, para)
 
     # 词库表格
     word_bank = sa.get('word_bank', [])
     if word_bank:
-        if last_paragraph is not None:
-            last_paragraph.paragraph_format.keep_with_next = True
         # 词库 A-O 固定三列，避免一行过密影响可读性。
         num_cols = 3
         num_rows = (len(word_bank) + num_cols - 1) // num_cols

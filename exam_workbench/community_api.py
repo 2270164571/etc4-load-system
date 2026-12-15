@@ -439,6 +439,13 @@ def install_community_apis(
         items = feedback_service.list_mine()
         return {'count': len(items), 'items': items}
 
+    @router.post('/feedback/sync')
+    def sync_my_feedback():
+        try:
+            return feedback_service.sync_from_official()
+        except Exception as exc:
+            raise HTTPException(400, str(exc)) from exc
+
     @router.post('/feedback/{ticket_id}/withdraw')
     def withdraw_feedback(ticket_id: str):
         try:
@@ -506,6 +513,13 @@ def install_community_apis(
     def list_my_submissions():
         items = submission_service.list_mine()
         return {'count': len(items), 'items': items}
+
+    @router.post('/submissions/sync')
+    def sync_my_submissions():
+        try:
+            return submission_service.sync_from_official()
+        except Exception as exc:
+            raise HTTPException(400, str(exc)) from exc
 
     @router.post('/submissions/{submission_id}/withdraw')
     def withdraw_submission(submission_id: str):

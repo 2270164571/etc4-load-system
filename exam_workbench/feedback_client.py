@@ -372,3 +372,18 @@ class FeedbackClientService:
             remaining = [entry for entry in self._read_mine() if str(entry.get('id')) != tid]
             self._write_mine(remaining)
         return {'ticket_id': tid, 'withdrawn': True}
+
+    def sync_from_official(self) -> dict[str, Any]:
+        """Pull latest feedback_status.json from remote and reconcile local feedback records."""
+        transport = build_configured_transport(self.config_store)
+        res = self.repo.sync_official_domains(transport, ['feedback_status'])
+        if res['errors'] and not res['synced_domains']:
+            raise RuntimeError('; '.join(res['errors']))
+        items = self.list_mine()
+        return {
+            'synced_domains': res['synced_domains'],
+            'pruned': int(res['pruned'].get('feedback_status', 0)),
+            'errors': res['errors'],
+            'count': len(items),
+            'items': items,
+        }

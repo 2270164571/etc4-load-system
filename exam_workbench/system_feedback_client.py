@@ -142,7 +142,7 @@ class SystemFeedbackClientService:
             'roadmap_statuses': ROADMAP_STATUSES,
             'changelog_types': CHANGELOG_TYPES,
             'env_defaults': {
-                'app_version': '2.0.0',
+                'app_version': '2.1.0',
                 'official_release_version': manifest.get('release_version') or manifest.get('release_id') or '未同步',
                 'os': f'{platform.system()} {platform.release()}'.strip(),
                 'python_version': platform.python_version(),
@@ -572,8 +572,16 @@ class SystemFeedbackClientService:
                 except Exception:
                     continue
 
+        pruned = 0
+        if 'system_feedback_status' in synced:
+            with self.lock:
+                pruned = int(
+                    self.repo.reconcile_synced_domains(['system_feedback_status']).get('system_feedback_status', 0)
+                )
+
         return {
             'synced_domains': synced,
+            'pruned': pruned,
             'retried_queued': retried,
             'errors': errors,
             'synced_at': _utc_now(),

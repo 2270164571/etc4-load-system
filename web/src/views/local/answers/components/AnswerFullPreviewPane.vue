@@ -3,15 +3,26 @@ import { computed, ref } from 'vue'
 import type { AnswerContent, AnswerDocument, AnswerMaterial } from '../../../../api/answer-types'
 import Icon from '../../../../components/Icon.vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   examTitle?: string
   units?: AnswerMaterial[]
   documents?: Record<string, AnswerDocument | null>
-}>()
+  mode?: 'quick' | 'detailed'
+  showBar?: boolean
+}>(), {
+  showBar: true,
+})
 
-defineEmits<{ back: [] }>()
+const emit = defineEmits<{ back: []; 'update:mode': ['quick' | 'detailed'] }>()
 
-const answerMode = ref<'quick' | 'detailed'>('quick')
+const localMode = ref<'quick' | 'detailed'>('quick')
+const answerMode = computed({
+  get: () => props.mode ?? localMode.value,
+  set: (value: 'quick' | 'detailed') => {
+    localMode.value = value
+    emit('update:mode', value)
+  },
+})
 const isQuick = computed(() => answerMode.value === 'quick')
 
 function unwrapContent(raw: AnswerContent | null | undefined): AnswerContent | null {
@@ -103,7 +114,7 @@ const ERROR_TYPE_LABELS: Record<string, string> = {
 
 <template>
   <section class="answer-carousel-panel full-ans-preview" aria-label="整卷答案阅览">
-    <header class="full-ans-preview-bar">
+    <header v-if="showBar" class="full-ans-preview-bar">
       <div class="full-ans-mode-switch" role="group" aria-label="答案阅览模式">
         <button
           type="button"
@@ -126,7 +137,7 @@ const ERROR_TYPE_LABELS: Record<string, string> = {
         <span class="full-ans-preview-hint">
           {{ isQuick ? '整卷速查：紧凑答案网格 + 范文/译文' : '整卷精讲：原题中英文对照 + 逐题解析与依据' }}
         </span>
-        <button type="button" class="text-button answer-focus-button" :aria-pressed="true" @click="$emit('back')">
+        <button type="button" class="text-button answer-focus-button" :aria-pressed="true" @click="emit('back')">
           <Icon name="eye" />切换视图
         </button>
       </div>
@@ -138,6 +149,7 @@ const ERROR_TYPE_LABELS: Record<string, string> = {
     </div>
 
     <div v-else class="full-ans-preview-body" tabindex="0">
+      <article class="full-ans-paper">
       <header v-if="examTitle" class="full-ans-doc-header">
         <p class="full-ans-doc-kicker">{{ isQuick ? 'ANSWER KEY · QUICK CHECK' : 'ANSWER KEY · DETAILED GUIDE' }}</p>
         <h2>{{ examTitle }} · {{ isQuick ? '参考答案速查' : '参考答案与精讲' }}</h2>
@@ -387,6 +399,7 @@ const ERROR_TYPE_LABELS: Record<string, string> = {
           </template>
         </template>
       </section>
+      </article>
     </div>
   </section>
 </template>
@@ -395,6 +408,7 @@ const ERROR_TYPE_LABELS: Record<string, string> = {
 .full-ans-preview {
   display: flex;
   flex-direction: column;
+  flex: 1;
   height: 100%;
   min-height: 0;
   background: #fcfcfa;
@@ -470,11 +484,26 @@ const ERROR_TYPE_LABELS: Record<string, string> = {
 .full-ans-preview-body {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding: 16px 18px 32px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 24px;
+  background: #eff2ea;
+}
+.full-ans-paper {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 40px 44px;
+  box-shadow: 0 3px 14px #273b2020;
+  border-radius: 2px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  overflow-wrap: anywhere;
 }
 .full-ans-doc-header {
   text-align: center;
@@ -767,6 +796,15 @@ const ERROR_TYPE_LABELS: Record<string, string> = {
 @media (max-width: 960px) {
   .full-ans-preview-hint {
     display: none;
+  }
+}
+@media (max-width: 700px) {
+  .full-ans-preview-body {
+    padding: 12px;
+  }
+  .full-ans-paper {
+    padding: 22px 18px;
+    min-height: auto;
   }
 }
 </style>

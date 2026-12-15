@@ -143,6 +143,7 @@ export async function fetchMySystemFeedback(params: { kind?: string; status?: st
 
 export async function syncSystemFeedbackNow(): Promise<{
   synced_domains: string[]
+  pruned?: number
   retried_queued: number
   errors: string[]
   synced_at: string

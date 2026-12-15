@@ -20,6 +20,7 @@ const PART_LABELS: Record<string, string> = {
 
 const myItems = ref<MyFeedbackItem[]>([])
 const loading = ref(false)
+const syncing = ref(false)
 const withdrawingId = ref<string | null>(null)
 const statusFilter = ref<StatusFilter>('all')
 const partFilter = ref<string>('all')
@@ -176,6 +177,22 @@ async function loadMyFeedback() {
   }
 }
 
+async function syncMyFeedback() {
+  syncing.value = true
+  try {
+    const res = await communityApi.syncFeedback()
+    myItems.value = res.items
+    showSuccess(
+      '同步完成',
+      res.pruned > 0 ? `已同步最新报错状态，并清理 ${res.pruned} 条远端已删除记录。` : '已同步最新报错状态。',
+    )
+  } catch (e) {
+    showError('同步失败', (e as Error).message)
+  } finally {
+    syncing.value = false
+  }
+}
+
 async function withdraw(item: MyFeedbackItem) {
   if (item.status !== 'pending' || withdrawingId.value) return
   if (
@@ -221,7 +238,10 @@ onBeforeUnmount(() => {
         <p>查看您提交的报错工单详细信息与处理进度（如需提交新报错，请在对应试卷的「本地修订」页面中操作）。</p>
       </div>
       <div class="community-actions">
-        <button class="secondary-button" :disabled="loading" @click="loadMyFeedback"><Icon name="refresh" />刷新</button>
+        <button class="secondary-button" type="button" :disabled="loading || syncing" @click="syncMyFeedback">
+          <Icon name="sync" />
+          <span>{{ syncing ? '同步中...' : '同步最新报错状态' }}</span>
+        </button>
       </div>
     </div>
 

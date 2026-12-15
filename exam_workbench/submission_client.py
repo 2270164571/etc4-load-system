@@ -538,6 +538,21 @@ class SubmissionClientService:
             self._write_mine(remaining)
         return {'submission_id': sid, 'withdrawn': True}
 
+    def sync_from_official(self) -> dict[str, Any]:
+        """Pull latest submissions_status.json from remote and reconcile local submission records."""
+        transport = build_configured_transport(self.config_store)
+        res = self.repo.sync_official_domains(transport, ['submissions_status', 'community_patches'])
+        if res['errors'] and not res['synced_domains']:
+            raise RuntimeError('; '.join(res['errors']))
+        items = self.list_mine()
+        return {
+            'synced_domains': res['synced_domains'],
+            'pruned': int(res['pruned'].get('submissions_status', 0)),
+            'errors': res['errors'],
+            'count': len(items),
+            'items': items,
+        }
+
     def get_patch_publish_preview(self, exam_id: str) -> dict[str, Any]:
         """Inspect local exam-part & answer changes grouped by question type for publishing patches."""
         eff = self.repo.get_effective_exam(exam_id)

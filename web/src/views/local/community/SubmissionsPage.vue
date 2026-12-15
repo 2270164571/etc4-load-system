@@ -35,6 +35,7 @@ const precheckResult = ref<SubmissionPrecheck | null>(null)
 const note = ref('')
 const busy = ref(false)
 const refreshingMine = ref(false)
+const syncingMine = ref(false)
 const withdrawingId = ref<string | null>(null)
 
 const REPLACE_ALLOWED_TYPES = ['exam_pdf', 'answer_pdf', 'audio'] as const
@@ -228,6 +229,22 @@ async function refreshMine() {
     showError('刷新投稿列表失败', (e as Error).message)
   } finally {
     refreshingMine.value = false
+  }
+}
+
+async function syncMine() {
+  syncingMine.value = true
+  try {
+    const res = await communityApi.syncSubmissions()
+    myItems.value = res.items
+    showSuccess(
+      '同步完成',
+      res.pruned > 0 ? `已同步最新投稿状态，并清理 ${res.pruned} 条远端已删除记录。` : '已同步最新投稿状态。',
+    )
+  } catch (e) {
+    showError('同步失败', (e as Error).message)
+  } finally {
+    syncingMine.value = false
   }
 }
 
@@ -689,8 +706,9 @@ onActivated(() => { void refreshMine() })
             <button type="button" class="community-tab" :class="{ active: mineFilter === 'rejected' }" @click="mineFilter = 'rejected'">未通过（{{ mineCounts.rejected }}）</button>
           </div>
         </div>
-        <button type="button" class="secondary-button" :disabled="refreshingMine" @click="refreshMine">
-          <Icon name="refresh" />{{ refreshingMine ? '刷新中…' : '刷新' }}
+        <button type="button" class="secondary-button" :disabled="refreshingMine || syncingMine" @click="syncMine">
+          <Icon name="sync" />
+          <span>{{ syncingMine ? '同步中...' : '同步最新投稿状态' }}</span>
         </button>
       </div>
 

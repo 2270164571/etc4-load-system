@@ -384,3 +384,84 @@ class OverlayRepository:
                 if eid:
                     counts[eid] = counts.get(eid, 0) + 1
         return counts
+
+    def prune_local_index_against_official(
+        self,
+        domain: str,
+        index_path: Path,
+        *,
+        keep_predicate: Any = None,
+    ) -> int:
+        """Remove local index entries whose id is absent from the synced official domain."""
+        if domain not in DOMAIN_FILES:
+            return 0
+        official_file = self.official_dir / DOMAIN_FILES[domain]
+        if not official_file.is_file() or not index_path.is_file():
+            return 0
+        with self.lock:
+            try:
+                rows = read_json(index_path)
+            except Exception:
+                return 0
+            if not isinstance(rows, list) or not rows:
+                return 0
+            official_doc = self.get_official_domain(domain)
+            official_ids = {
+                str(item.get('id'))
+                for item in (official_doc.get('items') or [])
+                if isinstance(item, dict) and item.get('id')
+            }
+            kept: list[Any] = []
+            removed = 0
+            for entry in rows:
+                if not isinstance(entry, dict):
+                    continue
+                if keep_predicate is not None and keep_predicate(entry):
+                    kept.append(entry)
+                elif str(entry.get('id') or '') in official_ids:
+                    kept.append(entry)
+                else:
+                    removed += 1
+            if removed > 0:
+                write_json(index_path, kept)
+            return removed
+
+    def reconcile_synced_domains(self, synced_domains: list[str]) -> dict[str, int]:
+        """Prune local feedback/submission/system-feedback records missing from GitHub official snapshots."""
+        pruned: dict[str, int] = {}
+        domain_targets: dict[str, tuple[Path, Any]] = {
+            'feedback_status': (self.paths['local_feedback'] / 'index.json', None),
+            'submissions_status': (self.paths['local_submissions'] / 'index.json', None),
+            'system_feedback_status': (
+                self.paths['local_system_feedback'] / 'index.json',
+                lambda it: it.get('delivery_status') == 'queued',
+            ),
+        }
+        for domain in synced_domains:
+            target = domain_targets.get(domain)
+            if target is None:
+                continue
+            index_path, predicate = target
+            count = self.prune_local_index_against_official(domain, index_path, keep_predicate=predicate)
+            if count:
+                pruned[domain] = count
+        return pruned
+
+    def sync_official_domains(self, transport: Any, domains: list[str]) -> dict[str, Any]:
+        """Fetch official domain JSON files from transport, persist them, and reconcile local records."""
+        synced: list[str] = []
+        errors: list[str] = []
+        for domain in domains:
+            filename = DOMAIN_FILES.get(domain)
+            if not filename:
+                continue
+            try:
+                raw = transport.read_release_bytes(filename)
+                self.write_official_domain_bytes(domain, raw)
+                synced.append(domain)
+            except FileNotFoundError:
+                continue
+            except Exception as exc:
+                errors.append(f'{domain}: {exc}')
+        pruned = self.reconcile_synced_domains(synced) if synced else {}
+        return {'synced_domains': synced, 'pruned': pruned, 'errors': errors}

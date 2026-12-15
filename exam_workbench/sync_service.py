@@ -881,6 +881,8 @@ class SyncService:
                         except Exception as exc:
                             errors.append({'exam_id': f'domain:{domain}', 'message': str(exc)})
 
+                    self.repo.reconcile_synced_domains(synced_domains)
+
                     # Inspect lifecycle of any user-applied community patches
                     patch_notices = self._detect_applied_patch_notices()
 

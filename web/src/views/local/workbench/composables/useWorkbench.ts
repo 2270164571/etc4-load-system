@@ -12,6 +12,52 @@ export const defaultLayout:Layout={paper:'A4',orientation:'portrait',margin_top:
 const WORKBENCH_STATE_KEY = 'cet_workbench_selection_v1'
 const VALID_PARTS: Part[] = ['writing', 'listening', 'reading_a', 'reading_b', 'reading_c', 'translation']
 const VALID_FORMATS: ExportRequest['format'][] = ['txt', 'docx', 'pdf', 'source_pdf']
+const EXPORT_FORMAT_LABELS: Record<ExportRequest['format'], string> = {
+  docx: 'Word 导出',
+  pdf: 'PDF 导出',
+  source_pdf: '原卷 PDF 导出',
+  txt: 'TXT 导出',
+}
+const EXPORT_STATUS_LABELS: Record<Job['status'], string> = {
+  queued: '等待处理',
+  running: '正在生成',
+  completed: '已完成',
+  partial: '部分完成',
+  failed: '未完成',
+}
+
+function jobToUnifiedTask(job: Job, fallbackRequest: ExportRequest): UnifiedTask {
+  const req = job.request ?? fallbackRequest
+  const fmt = req.format
+  const modeLabel = req.mode === 'merged' ? '合集' : '分卷'
+  const examCount = req.exam_ids?.length ?? 0
+  const total = job.total ?? examCount
+  const completed = job.completed ?? 0
+  const status = job.status ?? 'queued'
+  const progressPct = total > 0
+    ? Math.max(0, Math.min(100, Math.round((completed / total) * 100)))
+    : (status === 'completed' ? 100 : 0)
+  const isTerminal = status === 'completed' || status === 'partial' || status === 'failed'
+  return {
+    id: job.id,
+    category: 'export',
+    title: EXPORT_FORMAT_LABELS[fmt] || `${String(fmt).toUpperCase()} 导出`,
+    subtitle: `${modeLabel} · ${examCount} 份试卷`,
+    status,
+    stage: EXPORT_STATUS_LABELS[status] || status,
+    completed,
+    total,
+    progress_pct: progressPct,
+    created_at: job.created_at,
+    finished_at: null,
+    error: job.error ?? null,
+    errors: (job.errors ?? []).map(err => `${err.title}：${err.message}`).filter(Boolean),
+    download_url: job.download_file ? `/api/jobs/${job.id}/download` : null,
+    route: !isTerminal ? '/export' : null,
+    can_cancel: false,
+    can_clear: isTerminal,
+  }
+}
 
 interface StoredWorkbenchState {
   level?: Level
@@ -112,9 +158,27 @@ export function useWorkbench(){
       const ids=previewOnly?[activeExam.value!.id]:selectedIds.value
       const request:ExportRequest={exam_ids:ids,parts:parts.value,format:previewOnly?'pdf':format.value,mode:previewOnly?'merged':mode.value,allow_warnings:allowWarnings.value,include_audio:previewOnly?false:includeAudio.value,include_answers:previewOnly?false:includeAnswers.value,answer_mode:previewOnly?undefined:answerMode.value,layout:{...layout},...completion.completionFor(ids)}
       const job=await workbenchApi.export(request)
-      if(previewOnly){previewJobId.value=job.id;tab.value='layout'}
-      else tasksOpen.value=true
+      jobsVersion++
       jobs.value=[job,...jobs.value.filter(j=>j.id!==job.id)]
+      if(previewOnly){
+        previewJobId.value=job.id;tab.value='layout'
+      }else{
+        const task=jobToUnifiedTask(job,request)
+        const existed=tasks.value.some(t=>t.category==='export'&&t.id===task.id)
+        tasks.value=[task,...tasks.value.filter(t=>!(t.category==='export'&&t.id===task.id))]
+        if(!existed){
+          taskCounts.value={
+            total:taskCounts.value.total+1,
+            active:taskCounts.value.active+(task.status==='queued'||task.status==='running'?1:0),
+            by_category:{
+              ...taskCounts.value.by_category,
+              export:(taskCounts.value.by_category.export??0)+1,
+            },
+          }
+        }
+        tasksOpen.value=true
+      }
+      triggerPollNow()
     }catch(e){error.value=(e as Error).message}finally{submitting.value=false}
   }
   async function pollJobs(){
@@ -208,12 +272,18 @@ export function useWorkbench(){
     }catch{/* silent if upstream not yet published */}
   }
   function scheduleNextPoll(){
+    if(timer) clearTimeout(timer)
     const delay=busyTaskCount.value>0||tasksOpen.value?1500:15000
     timer=setTimeout(async()=>{
       if(typeof document==='undefined'||!document.hidden) await pollJobs()
       scheduleNextPoll()
     },delay)
   }
+  function triggerPollNow(){
+    if(timer) clearTimeout(timer)
+    void pollJobs().finally(()=>scheduleNextPoll())
+  }
+  watch(tasksOpen,open=>{if(open) triggerPollNow()})
   function catalogueChanged(){void load()}
   onMounted(async()=>{window.addEventListener('exam-catalogue-changed',catalogueChanged);await load();await pollJobs();void backgroundSync();scheduleNextPoll()})
   onUnmounted(()=>{if(timer)clearTimeout(timer);window.removeEventListener('exam-catalogue-changed',catalogueChanged)})

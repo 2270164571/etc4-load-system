@@ -122,6 +122,12 @@ export const communityApi = {
   upvoteFeedback: (ticketId: string) =>
     req<{ ticket_id: string; upvoted: boolean; duplicate: boolean; message: string }>(`/api/feedback/${encodeURIComponent(ticketId)}/upvote`, 'POST', {}),
   myFeedback: () => req<{ count: number; items: MyFeedbackItem[] }>('/api/feedback/mine'),
+  syncFeedback: () =>
+    req<{ synced_domains: string[]; pruned: number; errors: string[]; count: number; items: MyFeedbackItem[] }>(
+      '/api/feedback/sync',
+      'POST',
+      {},
+    ),
   withdrawFeedback: (ticketId: string) =>
     req<{ ticket_id: string; withdrawn: boolean }>(`/api/feedback/${encodeURIComponent(ticketId)}/withdraw`, 'POST', {}),
 
@@ -141,6 +147,12 @@ export const communityApi = {
   }) => req<SubmissionPrecheck>('/api/submissions/precheck', 'POST', body),
   submitContribution: (fd: FormData) => req<MySubmissionItem>('/api/submissions', 'POST', fd),
   mySubmissions: () => req<{ count: number; items: MySubmissionItem[] }>('/api/submissions/mine'),
+  syncSubmissions: () =>
+    req<{ synced_domains: string[]; pruned: number; errors: string[]; count: number; items: MySubmissionItem[] }>(
+      '/api/submissions/sync',
+      'POST',
+      {},
+    ),
   withdrawSubmission: (submissionId: string) =>
     req<{ submission_id: string; withdrawn: boolean }>(`/api/submissions/${encodeURIComponent(submissionId)}/withdraw`, 'POST', {}),
 
