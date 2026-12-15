@@ -44,6 +44,18 @@ def is_explicit_abs_path(raw: str) -> bool:
     return bool(_WIN_DRIVE_RE.match(s) or s.startswith('\\\\') or s.startswith('/'))
 
 
+def _try_prepare_portable_dir(portable: Path) -> bool:
+    """Create `portable` if needed and verify write access via a temporary probe file."""
+    try:
+        portable.mkdir(parents=True, exist_ok=True)
+        probe = portable / f'.write_probe_{os.getpid()}'
+        probe.write_bytes(b'')
+        probe.unlink(missing_ok=True)
+        return True
+    except OSError:
+        return False
+
+
 def _default_frozen_data_dir() -> Path:
     exe_dir = Path(sys.executable).resolve().parent
     # Portable mode: if a sibling workbench_data folder already exists next to the executable, use it.
@@ -51,6 +63,10 @@ def _default_frozen_data_dir() -> Path:
     if portable.is_dir():
         return portable
     if os.name == 'nt':
+        # Windows portable zip bundles default to storing all data in the sibling workbench_data folder,
+        # falling back to %LOCALAPPDATA% only if the executable directory is read-only (e.g. Program Files).
+        if _try_prepare_portable_dir(portable):
+            return portable
         local_app = os.environ.get('LOCALAPPDATA', '').strip()
         if local_app:
             return (Path(local_app) / APP_DATA_FOLDER_NAME / 'workbench_data').resolve()

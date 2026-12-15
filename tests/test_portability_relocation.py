@@ -198,6 +198,49 @@ class PortabilityRelocationTests(unittest.TestCase):
             res = extract_part_from_regions(pdf_path, part='writing', level='cet4', strategy='pymupdf')
             self.assertIn('Standalone Region Text Check', res.raw_text)
 
+    def test_windows_frozen_defaults_to_sibling_portable_dir_with_fallback(self) -> None:
+        import os
+        import sys
+        import tempfile
+        from unittest.mock import patch
+        from exam_workbench.core import paths as core_paths
+
+        with tempfile.TemporaryDirectory() as tmp:
+            exe_dir = Path(tmp) / 'portable_bundle'
+            exe_dir.mkdir(parents=True, exist_ok=True)
+            fake_exe = exe_dir / 'CET-Workbench.exe'
+            fake_exe.write_bytes(b'')
+            fake_localappdata = Path(tmp) / 'LocalAppData'
+
+            # 1. Windows writable exe_dir -> creates and uses sibling workbench_data
+            with patch.object(sys, 'executable', str(fake_exe)), \
+                 patch.object(os, 'name', 'nt'), \
+                 patch.dict(os.environ, {'LOCALAPPDATA': str(fake_localappdata)}):
+                resolved = core_paths._default_frozen_data_dir()
+                self.assertEqual(resolved, (exe_dir / 'workbench_data').resolve())
+                self.assertTrue(resolved.is_dir())
+
+            # 2. Windows read-only exe_dir -> falls back to %LOCALAPPDATA%
+            shutil.rmtree(exe_dir / 'workbench_data')
+            with patch.object(sys, 'executable', str(fake_exe)), \
+                 patch.object(os, 'name', 'nt'), \
+                 patch.object(core_paths, '_try_prepare_portable_dir', return_value=False), \
+                 patch.dict(os.environ, {'LOCALAPPDATA': str(fake_localappdata)}):
+                resolved = core_paths._default_frozen_data_dir()
+                self.assertEqual(
+                    resolved,
+                    (fake_localappdata / core_paths.APP_DATA_FOLDER_NAME / 'workbench_data').resolve(),
+                )
+
+            # 3. Existing sibling workbench_data is always used directly (portable mode)
+            (exe_dir / 'workbench_data').mkdir(parents=True, exist_ok=True)
+            with patch.object(sys, 'executable', str(fake_exe)), \
+                 patch.object(core_paths, '_try_prepare_portable_dir') as spy_probe:
+                resolved = core_paths._default_frozen_data_dir()
+                self.assertEqual(resolved, (exe_dir / 'workbench_data').resolve())
+                spy_probe.assert_not_called()
+
+
 
 if __name__ == '__main__':
     unittest.main()
