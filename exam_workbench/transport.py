@@ -2,17 +2,22 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
+import io
 import json
 import mimetypes
+import queue
 import shutil
 import time
+import zlib
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
-from urllib.request import ProxyHandler, Request, build_opener
+from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.request import ProxyHandler, Request, build_opener, getproxies, proxy_bypass
 from uuid import uuid4
 
 from .config import (
@@ -43,6 +48,159 @@ def _http_opener(bypass_proxy_for_local: bool = True):
     if bypass_proxy_for_local:
         return build_opener(ProxyHandler({}))
     return build_opener()
+
+
+_DEFAULT_HTTP_OPENER_FN = _http_opener
+
+
+class _KeepAlivePool:
+    """Thread-safe HTTP/1.1 Keep-Alive connection pool using Python stdlib http.client."""
+
+    def __init__(self, max_per_origin: int = 16) -> None:
+        self._max_per_origin = max_per_origin
+        self._pools: dict[tuple[str, str, int, str], queue.LifoQueue] = {}
+        self._lock = Lock()
+
+    def _bucket(self, key: tuple[str, str, int, str]) -> queue.LifoQueue:
+        with self._lock:
+            q = self._pools.get(key)
+            if q is None:
+                q = queue.LifoQueue(maxsize=self._max_per_origin)
+                self._pools[key] = q
+            return q
+
+    @staticmethod
+    def _proxy_for_scheme(scheme: str, host: str) -> str:
+        if proxy_bypass(host):
+            return ''
+        proxies = getproxies()
+        raw = str(proxies.get(scheme) or proxies.get('all') or '').strip()
+        if not raw:
+            return ''
+        if '://' not in raw:
+            raw = f'http://{raw}'
+        parsed = urlsplit(raw)
+        if parsed.scheme not in ('http', 'https') or parsed.username or parsed.password:
+            raise RuntimeError('unsupported_proxy')
+        return raw
+
+    @staticmethod
+    def _make_connection(scheme: str, host: str, port: int, proxy_url: str, timeout: int) -> http.client.HTTPConnection:
+        if proxy_url:
+            p = urlsplit(proxy_url)
+            p_port = p.port or (443 if p.scheme == 'https' else 80)
+            if scheme == 'https':
+                conn: http.client.HTTPConnection = http.client.HTTPSConnection(p.hostname, p_port, timeout=timeout)
+                conn.set_tunnel(host, port)
+                return conn
+            return http.client.HTTPConnection(p.hostname, p_port, timeout=timeout)
+        if scheme == 'https':
+            return http.client.HTTPSConnection(host, port, timeout=timeout)
+        return http.client.HTTPConnection(host, port, timeout=timeout)
+
+    def _borrow(self, scheme: str, host: str, port: int, proxy_url: str, timeout: int):
+        key = (scheme, host, port, proxy_url)
+        q = self._bucket(key)
+        try:
+            conn = q.get_nowait()
+            conn.timeout = timeout
+            if conn.sock is not None:
+                conn.sock.settimeout(timeout)
+            return key, conn, True
+        except queue.Empty:
+            return key, self._make_connection(scheme, host, port, proxy_url, timeout), False
+
+    def _release(self, key: tuple[str, str, int, str], conn: http.client.HTTPConnection, keep: bool) -> None:
+        if not keep:
+            try:
+                conn.close()
+            except Exception:
+                pass
+            return
+        q = self._bucket(key)
+        try:
+            q.put_nowait(conn)
+        except queue.Full:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+    def get(
+        self,
+        url: str,
+        headers: dict[str, str],
+        *,
+        timeout: int,
+        dest_path: Path | None = None,
+        expected_sha256: str | None = None,
+    ) -> bytes | tuple[int, str]:
+        current_url = url
+        req_headers = {**headers, 'Connection': 'keep-alive', 'Accept-Encoding': 'gzip'}
+        for _ in range(5):
+            parts = urlsplit(current_url)
+            scheme = parts.scheme.lower()
+            if scheme not in ('http', 'https') or not parts.hostname:
+                raise ValueError(f'不支持的 URL：{current_url}')
+            host = parts.hostname
+            port = parts.port or (443 if scheme == 'https' else 80)
+            proxy_url = self._proxy_for_scheme(scheme, host)
+            path = (parts.path or '/') + (f'?{parts.query}' if parts.query else '')
+            target = current_url if (proxy_url and scheme == 'http') else path
+
+            last_exc: Exception | None = None
+            for attempt in range(2):
+                key, conn, reused = self._borrow(scheme, host, port, proxy_url, timeout)
+                keep = False
+                try:
+                    conn.request('GET', target, headers=req_headers)
+                    resp = conn.getresponse()
+                    status = resp.status
+                    if status in (301, 302, 303, 307, 308):
+                        loc = resp.getheader('Location')
+                        resp.read()
+                        keep = not resp.will_close
+                        self._release(key, conn, keep)
+                        if not loc:
+                            raise HTTPError(current_url, status, resp.reason, resp.headers, None)
+                        current_url = urljoin(current_url, loc)
+                        break
+                    if status >= 400:
+                        err_body = resp.read()
+                        keep = not resp.will_close
+                        self._release(key, conn, keep)
+                        raise HTTPError(current_url, status, resp.reason, resp.headers, io.BytesIO(err_body))
+
+                    encoding = (resp.getheader('Content-Encoding') or '').lower().strip()
+                    if dest_path is not None and encoding != 'gzip':
+                        result = _stream_to_atomic_file(resp, dest_path, expected_sha256=expected_sha256)
+                        keep = not resp.will_close
+                        self._release(key, conn, keep)
+                        return result
+
+                    raw = resp.read()
+                    keep = not resp.will_close
+                    self._release(key, conn, keep)
+                    if encoding == 'gzip':
+                        raw = zlib.decompress(raw, 16 + zlib.MAX_WBITS)
+                    if dest_path is not None:
+                        return _stream_to_atomic_file(io.BytesIO(raw), dest_path, expected_sha256=expected_sha256)
+                    return raw
+                except HTTPError:
+                    raise
+                except (http.client.HTTPException, ConnectionError, TimeoutError, OSError) as exc:
+                    self._release(key, conn, False)
+                    last_exc = exc
+                    if reused and attempt == 0:
+                        continue
+                    raise URLError(exc) from exc
+            else:
+                if last_exc is not None:
+                    raise URLError(last_exc) from last_exc
+        raise ValueError('远端请求重定向次数过多')
+
+
+_REMOTE_KEEPALIVE_POOL = _KeepAlivePool()
 
 
 def _stream_to_atomic_file(
@@ -729,8 +887,16 @@ class RemoteHttpTransport(SyncTransport):
         if not self.release_base_url:
             raise ValueError('尚未配置远端发布源 URL')
         rel = _safe_rel(rel_path)
-        req = Request(f'{self.release_base_url}/{rel}', headers=self._auth_headers(), method='GET')
+        url = f'{self.release_base_url}/{rel}'
+        headers = self._auth_headers()
         try:
+            if _http_opener is _DEFAULT_HTTP_OPENER_FN:
+                try:
+                    return _REMOTE_KEEPALIVE_POOL.get(url, headers, timeout=self.timeout)  # type: ignore[return-value]
+                except RuntimeError as exc:
+                    if str(exc) != 'unsupported_proxy':
+                        raise
+            req = Request(url, headers=headers, method='GET')
             with _http_opener(False).open(req, timeout=self.timeout) as resp:
                 return resp.read()
         except HTTPError as exc:
@@ -749,9 +915,24 @@ class RemoteHttpTransport(SyncTransport):
         if not self.release_base_url:
             raise ValueError('尚未配置远端发布源 URL')
         rel = _safe_rel(rel_path)
-        req = Request(f'{self.release_base_url}/{rel}', headers=self._auth_headers(), method='GET')
+        url = f'{self.release_base_url}/{rel}'
+        headers = self._auth_headers()
+        req_timeout = max(self.timeout, 120)
         try:
-            with _http_opener(False).open(req, timeout=max(self.timeout, 120)) as resp:
+            if _http_opener is _DEFAULT_HTTP_OPENER_FN:
+                try:
+                    return _REMOTE_KEEPALIVE_POOL.get(  # type: ignore[return-value]
+                        url,
+                        headers,
+                        timeout=req_timeout,
+                        dest_path=dest_path,
+                        expected_sha256=expected_sha256,
+                    )
+                except RuntimeError as exc:
+                    if str(exc) != 'unsupported_proxy':
+                        raise
+            req = Request(url, headers=headers, method='GET')
+            with _http_opener(False).open(req, timeout=req_timeout) as resp:
                 return _stream_to_atomic_file(resp, dest_path, expected_sha256=expected_sha256)
         except HTTPError as exc:
             if exc.code == 404:

@@ -388,6 +388,31 @@ class SyncService:
         modified: list[dict[str, Any]] = []
         deleted: list[dict[str, Any]] = []
 
+        prefetched_upstream_pkgs: dict[str, dict[str, Any] | None] = {}
+        if include_diffs:
+            changed_patches = [
+                (eid, u.get('patch_rel_path') or f'patches/{eid}.json')
+                for eid, u in sorted(upstream_exams.items())
+                if eid in local_exams and self._exam_body_changed(local_exams[eid], u)
+            ]
+            if len(changed_patches) == 1:
+                eid, patch_rel = changed_patches[0]
+                try:
+                    prefetched_upstream_pkgs[eid] = transport.read_release_json(patch_rel)
+                except Exception:
+                    prefetched_upstream_pkgs[eid] = None
+            elif len(changed_patches) > 1:
+                def _fetch_diff_pkg(item: tuple[str, str]) -> tuple[str, dict[str, Any] | None]:
+                    item_eid, item_rel = item
+                    try:
+                        return item_eid, transport.read_release_json(item_rel)
+                    except Exception:
+                        return item_eid, None
+
+                with ThreadPoolExecutor(max_workers=min(8, len(changed_patches)), thread_name_prefix='wb-diff-fetch') as pool:
+                    for item_eid, pkg in pool.map(_fetch_diff_pkg, changed_patches):
+                        prefetched_upstream_pkgs[item_eid] = pkg
+
         for eid, u in sorted(upstream_exams.items()):
             l = local_exams.get(eid)
             if l is None:
@@ -422,10 +447,7 @@ class SyncService:
                 upstream_pkg: dict[str, Any] | None = None
                 if include_diffs:
                     local_pkg = self.repo.get_official_package(eid)
-                    try:
-                        upstream_pkg = transport.read_release_json(patch_rel)
-                    except Exception:
-                        upstream_pkg = None
+                    upstream_pkg = prefetched_upstream_pkgs.get(eid)
 
                     if isinstance(local_pkg, dict) and isinstance(upstream_pkg, dict):
                         if not is_replaced and self._is_exam_uid_replaced(local_pkg, upstream_pkg):
@@ -734,6 +756,49 @@ class SyncService:
 
                 updated_manifest_exams = deepcopy(local_exams_map)
 
+                fetch_targets: list[tuple[str, str]] = []
+                for eid in (target_ids if include_exam_data else []):
+                    u = upstream_exams_map.get(eid)
+                    if u is None:
+                        continue
+                    l = local_exams_map.get(eid)
+                    local_file_exists = self.repo.get_official_package(eid) is not None
+                    manifest_replaced = l is not None and self._is_exam_uid_replaced(l, u)
+                    if (
+                        local_file_exists
+                        and l is not None
+                        and not manifest_replaced
+                        and l.get('exam_uid') == u.get('exam_uid')
+                        and l.get('content_sha256') == u.get('content_sha256')
+                        and l.get('version') == u.get('version')
+                        and l.get('revision') == u.get('revision')
+                    ):
+                        continue
+                    patch_rel = u.get('patch_rel_path') or f'patches/{eid}.json'
+                    fetch_targets.append((eid, patch_rel))
+
+                prefetched_raw: dict[str, tuple[bytes | None, Exception | None]] = {}
+                if len(fetch_targets) > 1:
+                    self._progress['total_files'] = len(fetch_targets)
+                    self._progress['completed_files'] = 0
+                    fetch_lock = Lock()
+                    done_count = 0
+
+                    def _fetch_exam_bytes(item: tuple[str, str]) -> tuple[str, str, bytes | None, Exception | None]:
+                        item_eid, item_rel = item
+                        try:
+                            return item_eid, item_rel, transport.read_release_bytes(item_rel), None
+                        except Exception as exc:
+                            return item_eid, item_rel, None, exc
+
+                    with ThreadPoolExecutor(max_workers=min(8, len(fetch_targets)), thread_name_prefix='wb-exam-dl') as pool:
+                        for item_eid, item_rel, raw_b, err in pool.map(_fetch_exam_bytes, fetch_targets):
+                            prefetched_raw[item_eid] = (raw_b, err)
+                            with fetch_lock:
+                                done_count += 1
+                                self._progress['completed_files'] = done_count
+                                self._progress['current_file'] = item_rel
+
                 for eid in (target_ids if include_exam_data else []):
                     u = upstream_exams_map.get(eid)
                     if u is None:
@@ -759,7 +824,13 @@ class SyncService:
                     expected_sha = u.get('content_sha256')
                     self._progress['current_file'] = patch_rel
                     try:
-                        raw_bytes = transport.read_release_bytes(patch_rel)
+                        if eid in prefetched_raw:
+                            raw_bytes, fetch_err = prefetched_raw[eid]
+                            if fetch_err is not None:
+                                raise fetch_err
+                            assert raw_bytes is not None
+                        else:
+                            raw_bytes = transport.read_release_bytes(patch_rel)
                         old_pkg = self.repo.get_official_package(eid)
                         self.repo.write_official_package_bytes(eid, raw_bytes, expected_sha256=expected_sha)
                         new_pkg = json.loads(raw_bytes.decode('utf-8'))
@@ -865,19 +936,45 @@ class SyncService:
                 synced_domains: list[str] = []
                 patch_notices: list[dict[str, Any]] = []
                 if include_exam_data:
-                    # Sync official domain snapshots (community_patches, feedback_status, submissions_status)
+                    # Sync official domain snapshots (skip unchanged sha256 when local file exists; fetch changed concurrently)
                     self._progress['phase'] = 'domains'
+                    local_domains = local.get('domains') or {}
                     upstream_domains = upstream.get('domains') or {}
+                    domain_fetch_list: list[tuple[str, str, str | None]] = []
                     for domain, default_file in DOMAIN_FILES.items():
                         d_meta = upstream_domains.get(domain) or {}
                         rel = d_meta.get('rel_path') or default_file
                         expected_d_sha = d_meta.get('sha256')
+                        local_d_sha = (local_domains.get(domain) or {}).get('sha256')
+                        local_domain_file = self.repo.official_dir / default_file
+                        if expected_d_sha and local_d_sha == expected_d_sha and local_domain_file.is_file():
+                            synced_domains.append(domain)
+                            continue
+                        domain_fetch_list.append((domain, rel, expected_d_sha))
+
+                    def _fetch_domain(entry: tuple[str, str, str | None]):
+                        dom, rel_path, exp_sha = entry
                         try:
-                            d_bytes = transport.read_release_bytes(rel)
+                            return dom, exp_sha, transport.read_release_bytes(rel_path), None
+                        except Exception as exc:
+                            return dom, exp_sha, None, exc
+
+                    if len(domain_fetch_list) > 1:
+                        with ThreadPoolExecutor(max_workers=min(8, len(domain_fetch_list)), thread_name_prefix='wb-domain-dl') as pool:
+                            domain_results = list(pool.map(_fetch_domain, domain_fetch_list))
+                    else:
+                        domain_results = [_fetch_domain(entry) for entry in domain_fetch_list]
+
+                    for domain, expected_d_sha, d_bytes, err in domain_results:
+                        if err is not None:
+                            if isinstance(err, FileNotFoundError):
+                                continue
+                            errors.append({'exam_id': f'domain:{domain}', 'message': str(err)})
+                            continue
+                        try:
+                            assert d_bytes is not None
                             self.repo.write_official_domain_bytes(domain, d_bytes, expected_sha256=expected_d_sha)
                             synced_domains.append(domain)
-                        except FileNotFoundError:
-                            continue
                         except Exception as exc:
                             errors.append({'exam_id': f'domain:{domain}', 'message': str(exc)})
 
@@ -1118,7 +1215,7 @@ class SyncService:
                 )
                 return task, actual_size, actual_sha
 
-            max_workers = min(4, len(download_tasks))
+            max_workers = min(8, len(download_tasks))
             with ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix='wb-media-dl') as pool:
                 future_map = {pool.submit(_download_one, t): t for t in download_tasks.values()}
                 for fut in as_completed(future_map):
@@ -1152,14 +1249,53 @@ class SyncService:
                                 media_errors.append({'exam_id': ref_eid, 'media_type': ref_mtype, 'message': str(exc)})
 
         if sync_figures:
+            figure_targets: list[tuple[str, str, str, Path]] = []
             for eid in target_ids:
                 pkg = self.repo.get_official_package(eid)
-                if isinstance(pkg, dict):
-                    fig_dl, fig_bytes = self._sync_exam_figures(transport, eid, pkg, official_idx=official_idx)
-                    if fig_dl > 0:
-                        downloaded += fig_dl
-                        downloaded_bytes += fig_bytes
-                        dirty = True
+                if not isinstance(pkg, dict):
+                    continue
+                writing = (pkg.get('official') or {}).get('writing') or {}
+                for fig in writing.get('figures') or []:
+                    rel = str((fig or {}).get('image_path') or '').replace('\\', '/').lstrip('/')
+                    if not rel:
+                        continue
+                    fname = Path(rel).name
+                    target_rel, dest_path = self.media.official_media_target('figure', fname)
+                    if dest_path.is_file() and dest_path.stat().st_size > 0:
+                        continue
+                    figure_targets.append((eid, rel, target_rel, dest_path))
+
+            def _download_figure(entry: tuple[str, str, str, Path]):
+                fig_eid, rel, target_rel, dest_path = entry
+                fname = Path(rel).name
+                for candidate_rel in (f'media/figures/{fname}', rel, f'media/{rel}'):
+                    try:
+                        actual_size, actual_sha = transport.download_release_file(candidate_rel, dest_path)
+                        return fig_eid, {
+                            'rel_path': target_rel,
+                            'original_filename': fname,
+                            'upstream_rel_path': candidate_rel,
+                            'sha256': actual_sha,
+                            'size': actual_size,
+                            'synced_at': _utc_now(),
+                        }, actual_size
+                    except Exception:
+                        continue
+                return fig_eid, None, 0
+
+            if len(figure_targets) > 1:
+                with ThreadPoolExecutor(max_workers=min(8, len(figure_targets)), thread_name_prefix='wb-fig-dl') as pool:
+                    fig_results = list(pool.map(_download_figure, figure_targets))
+            else:
+                fig_results = [_download_figure(entry) for entry in figure_targets]
+
+            for fig_eid, rec, actual_size in fig_results:
+                if rec is None:
+                    continue
+                official_idx.setdefault(fig_eid, {})['figure'] = rec
+                downloaded += 1
+                downloaded_bytes += actual_size
+                dirty = True
 
         for eid in list(official_idx.keys()):
             if not official_idx.get(eid):
