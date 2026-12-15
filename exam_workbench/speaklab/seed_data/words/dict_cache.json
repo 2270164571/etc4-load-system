@@ -1,0 +1,2898 @@
+{
+  "thank": {
+    "lemma": "thank",
+    "ipa": "/θæŋk/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "感谢；致谢",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201699617
+  },
+  "good": {
+    "lemma": "good",
+    "ipa": "/ɡʊd/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "好的；（用于问候）表示祝愿的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/good.wav",
+    "updated_at": 1796179043544
+  },
+  "my": {
+    "lemma": "my",
+    "ipa": "/maɪ/",
+    "definitions": [
+      {
+        "pos": "det.",
+        "meaning": "我的（第一人称单数所有格限定词）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/my.wav",
+    "updated_at": 1796179043739
+  },
+  "over": {
+    "lemma": "over",
+    "ipa": "/ˈoʊvər/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "在……期间；经过（一段时间）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……上方；覆盖于",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "结束；越过；翻转",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "结束的；完了的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/over.wav",
+    "updated_at": 1796179044275
+  },
+  "i": {
+    "lemma": "i",
+    "ipa": "/aɪ/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/i.wav",
+    "updated_at": 1796179045375
+  },
+  "what": {
+    "lemma": "what",
+    "ipa": "/wʌt/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "……的事物；所……的东西（引导主语从句，相当于 the thing that）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/what.wav",
+    "updated_at": 1796179046037
+  },
+  "morning": {
+    "lemma": "morning",
+    "ipa": "/ˈmɔːrnɪŋ/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "早晨；上午（此处用于问候语 Good morning，意为“早上好”）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/morning.wav",
+    "updated_at": 1796200871816
+  },
+  "everyone": {
+    "lemma": "everyone",
+    "ipa": "/ˈevriwʌn/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "每个人；所有人（此处作称呼语，意为“各位、大家”）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/everyone.wav",
+    "updated_at": 1796180035099
+  },
+  "and": {
+    "lemma": "and",
+    "ipa": "/ænd/",
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "和；并且；然后",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/and.wav",
+    "updated_at": 1796180036017
+  },
+  "you": {
+    "lemma": "you",
+    "ipa": "/juː/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "你；您；你们（此处指在场的大家）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/you.wav",
+    "updated_at": 1796180037367
+  },
+  "give": {
+    "lemma": "give",
+    "ipa": "/ˈɡɪvɪŋ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "给予；提供",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/give.wav",
+    "updated_at": 1796180912928
+  },
+  "for": {
+    "lemma": "for",
+    "ipa": "/fər; fɔːr/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "（表示原因）因为；为……而（感谢）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/for.wav",
+    "updated_at": 1796180048377
+  },
+  "opportunity": {
+    "lemma": "opportunity",
+    "ipa": "/ˌɒpəˈtjuːnəti/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "机会；时机",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/opportunity.wav",
+    "updated_at": 1796180040185
+  },
+  "me": {
+    "lemma": "me",
+    "ipa": "/miː/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我（宾格，作宾语）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/me.wav",
+    "updated_at": 1796180040916
+  },
+  "this": {
+    "lemma": "this",
+    "ipa": "/ðɪs/",
+    "definitions": [
+      {
+        "pos": "det.",
+        "meaning": "这个；此（指当前提到的机会）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/this.wav",
+    "updated_at": 1796180041354
+  },
+  "alex": {
+    "lemma": "alex",
+    "ipa": "/ˈælɪks/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "亚历克斯（男子名）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/alex.wav",
+    "updated_at": 1796180046946
+  },
+  "be": {
+    "lemma": "be",
+    "ipa": "/ɪz/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "是（be 的第三人称单数现在时）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201670518
+  },
+  "name": {
+    "lemma": "name",
+    "ipa": "/neɪm/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "名字；名称",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/name.wav",
+    "updated_at": 1796180050136
+  },
+  "graduate": {
+    "lemma": "graduate",
+    "ipa": "/ˈɡrædʒuˌeɪtɪŋ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "毕业；获得学位",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/graduate.wav",
+    "updated_at": 1796180052569
+  },
+  "with": {
+    "lemma": "with",
+    "ipa": "/wɪð/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "具有；持有（学位等）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/with.wav",
+    "updated_at": 1796180053127
+  },
+  "a": {
+    "lemma": "a",
+    "ipa": "/ə/",
+    "definitions": [
+      {
+        "pos": "art.",
+        "meaning": "一个（不定冠词，用于可数名词单数前）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/a.wav",
+    "updated_at": 1796180052968
+  },
+  "degree": {
+    "lemma": "degree",
+    "ipa": "/dɪˈɡriː/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "学位；大学学位",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "程度；级别",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "度；度数（角度或温度单位）",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/degree.wav",
+    "updated_at": 1796180056645
+  },
+  "in": {
+    "lemma": "in",
+    "ipa": "/ɪn/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "在……领域；以……为专业",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/in.wav",
+    "updated_at": 1796180056509
+  },
+  "computer": {
+    "lemma": "computer",
+    "ipa": "/kəmˈpjuːtər/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "计算机；电脑",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "（作定语）计算机的，如计算机科学",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/computer.wav",
+    "updated_at": 1796180054697
+  },
+  "science": {
+    "lemma": "science",
+    "ipa": "/ˈsaɪəns/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "科学；学科（此处构成 Computer Science，意为“计算机科学”）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/science.wav",
+    "updated_at": 1796180055970
+  },
+  "giving": {
+    "lemma": "giving",
+    "ipa": "/ˈɡɪvɪŋ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "给予；提供（give 的现在分词）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "给予；赠予物",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "慷慨的；乐于给予的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/giving.wav",
+    "updated_at": 1796180911843
+  },
+  "three": {
+    "lemma": "three",
+    "ipa": "/θriː/",
+    "definitions": [
+      {
+        "pos": "num.",
+        "meaning": "三；三个（用于可数名词前表示数量）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/three.wav",
+    "updated_at": 1796180917243
+  },
+  "the": {
+    "lemma": "the",
+    "ipa": "/ðə/",
+    "definitions": [
+      {
+        "pos": "art.",
+        "meaning": "定冠词，表示特指；此处特指过去三年",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/the.wav",
+    "updated_at": 1796180918345
+  },
+  "past": {
+    "lemma": "past",
+    "ipa": "/pɑːst/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "过去的；刚过去的",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "过去；往事",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "经过；晚于",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/past.wav",
+    "updated_at": 1796180919387
+  },
+  "focus": {
+    "lemma": "focus",
+    "ipa": "/ˈfoʊkəst/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "专注于；集中精力于",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/focus.wav",
+    "updated_at": 1796180921074
+  },
+  "on": {
+    "lemma": "on",
+    "ipa": "/ɒn/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "在…方面；关于（与 focus 连用，表示专注于）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/on.wav",
+    "updated_at": 1796180921423
+  },
+  "year": {
+    "lemma": "year",
+    "ipa": "/jɪərz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "年（复数形式，此处指过去三年）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/year.wav",
+    "updated_at": 1796180921556
+  },
+  "have": {
+    "lemma": "have",
+    "ipa": "/hæd/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "不得不；必须（had to）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201674841
+  },
+  "practical": {
+    "lemma": "practical",
+    "ipa": "/ˈpræktɪkəl/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "实用的；实际的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/practical.wav",
+    "updated_at": 1796180925974
+  },
+  "software": {
+    "lemma": "software",
+    "ipa": "/ˈsɒftweə(r)/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "软件；计算机程序",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/software.wav",
+    "updated_at": 1796180926847
+  },
+  "tool": {
+    "lemma": "tool",
+    "ipa": "/tuːl/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "工具（此处指软件工具）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/tool.wav",
+    "updated_at": 1796180927447
+  },
+  "build": {
+    "lemma": "build",
+    "ipa": "/bɪld/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "建造；构建；开发",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/build.wav",
+    "updated_at": 1796180928462
+  },
+  "excite": {
+    "lemma": "excite",
+    "ipa": "/ɪkˈsaɪts/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "使兴奋；使激动",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/excite.wav",
+    "updated_at": 1796180930338
+  },
+  "most": {
+    "lemma": "most",
+    "ipa": "/moʊst/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "最；最为（构成最高级）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "最多的；大多数的",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "大多数；大部分",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/most.wav",
+    "updated_at": 1796180931344
+  },
+  "turn": {
+    "lemma": "turn",
+    "ipa": "/ˈtɜːrnɪŋ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "把…转化为…；使变成（此处为动名词，作表语）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "转动；翻转；转向",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "转弯处；转变",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/turn.wav",
+    "updated_at": 1796180934368
+  },
+  "simple": {
+    "lemma": "simple",
+    "ipa": "/ˈsɪmpəl/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "简单的；不复杂的；简洁易懂的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/simple.wav",
+    "updated_at": 1796180936160
+  },
+  "problem": {
+    "lemma": "problem",
+    "ipa": "/ˈprɒbləmz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "问题；难题",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/problem.wav",
+    "updated_at": 1796180936288
+  },
+  "into": {
+    "lemma": "into",
+    "ipa": "/ˈɪntuː/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "变成；转化为",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "进入；到……里面",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/into.wav",
+    "updated_at": 1796180937013
+  },
+  "complex": {
+    "lemma": "complex",
+    "ipa": "/kəmˈpleks/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "复杂的；难懂的",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "综合体；复合体；建筑群",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/complex.wav",
+    "updated_at": 1796180938026
+  },
+  "consistent": {
+    "lemma": "consistent",
+    "ipa": "/kənˈsɪstənt/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "持续的；坚持不懈的（在此句中指长期坚持的练习）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "一致的；相符的；连贯的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/consistent.wav",
+    "updated_at": 1796180939412
+  },
+  "human-friendly": {
+    "lemma": "human-friendly",
+    "ipa": "/ˌhjuːmən ˈfrendli/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "人性化的；便于人使用和理解的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/human-friendly.wav",
+    "updated_at": 1796180940131
+  },
+  "believe": {
+    "lemma": "believe",
+    "ipa": "/bɪˈliːv/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "认为；相信",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/believe.wav",
+    "updated_at": 1796180940909
+  },
+  "workflow": {
+    "lemma": "workflow",
+    "ipa": "/ˈwɜːrkfloʊz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "工作流程；工作流",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/workflow.wav",
+    "updated_at": 1796180941611
+  },
+  "clear": {
+    "lemma": "clear",
+    "ipa": "/klɪr/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "清晰的；明确的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/clear.wav",
+    "updated_at": 1796180943030
+  },
+  "communication": {
+    "lemma": "communication",
+    "ipa": "/kəˌmjuːnɪˈkeɪʃn/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "沟通；交流；传达",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/communication.wav",
+    "updated_at": 1796180943170
+  },
+  "practice": {
+    "lemma": "practice",
+    "ipa": "/ˈpræktɪs/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "练习；实践",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/practice.wav",
+    "updated_at": 1796180943873
+  },
+  "great": {
+    "lemma": "great",
+    "ipa": "/ɡreɪt/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "出色的；卓越的；极好的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/great.wav",
+    "updated_at": 1796180947890
+  },
+  "teamwork": {
+    "lemma": "teamwork",
+    "ipa": "/ˈtiːmwɜːrk/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "团队合作；协作",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/teamwork.wav",
+    "updated_at": 1796180947910
+  },
+  "key": {
+    "lemma": "key",
+    "ipa": "/kiːz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "钥匙（复数）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201675480
+  },
+  "to": {
+    "lemma": "to",
+    "ipa": "/tuː/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "对于；表示关联或方向（此处：……的关键）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/to.wav",
+    "updated_at": 1796180952200
+  },
+  "both": {
+    "lemma": "both",
+    "ipa": "/boʊθ/",
+    "definitions": [
+      {
+        "pos": "det.",
+        "meaning": "两者都；既……又……",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/both.wav",
+    "updated_at": 1796180955480
+  },
+  "forward": {
+    "lemma": "forward",
+    "ipa": "/ˈfɔːrwərd/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "（与 look 连用）期待，盼望",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "向前；前进",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "前面的；提前的",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "转发；转寄",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/forward.wav",
+    "updated_at": 1796180955569
+  },
+  "bring": {
+    "lemma": "bring",
+    "ipa": "/ˈbrɪŋɪŋ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "带来；贡献（技能、热情等）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/bring.wav",
+    "updated_at": 1796180955758
+  },
+  "look": {
+    "lemma": "look",
+    "ipa": "/lʊk/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "（look forward to）期待，盼望",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "看，瞧",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "看；外表",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/look.wav",
+    "updated_at": 1796180957438
+  },
+  "passion": {
+    "lemma": "passion",
+    "ipa": "/ˈpæʃən/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "热情；激情；热爱",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/passion.wav",
+    "updated_at": 1796180959166
+  },
+  "technical": {
+    "lemma": "technical",
+    "ipa": "/ˈteknɪkəl/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "技术的；技能的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/technical.wav",
+    "updated_at": 1796180959814
+  },
+  "your": {
+    "lemma": "your",
+    "ipa": "/jɔːr/",
+    "definitions": [
+      {
+        "pos": "det.",
+        "meaning": "你的；你们的（第二人称所有格限定词）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/your.wav",
+    "updated_at": 1796180959989
+  },
+  "skill": {
+    "lemma": "skill",
+    "ipa": "/skɪlz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "技能；技巧",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/skill.wav",
+    "updated_at": 1796180962435
+  },
+  "team": {
+    "lemma": "team",
+    "ipa": "/tiːm/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "团队；工作小组",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "合作；协作",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/team.wav",
+    "updated_at": 1796180964098
+  },
+  "way": {
+    "lemma": "way",
+    "ipa": "/weɪz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "方面",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "方式；方法",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "道路；路线",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796201673099
+  },
+  "best": {
+    "lemma": "best",
+    "ipa": "/best/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "最好的；最佳的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "最好地；最出色地",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "最好的人（或事物）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "胜过；打败",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/best.wav",
+    "updated_at": 1796190808755
+  },
+  "predict": {
+    "lemma": "predict",
+    "ipa": "/prɪˈdɪkt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "预测；预言",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/predict.wav",
+    "updated_at": 1796190809595
+  },
+  "create": {
+    "lemma": "create",
+    "ipa": "/kriˈeɪt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "创造；创建；产生",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/create.wav",
+    "updated_at": 1796190809759
+  },
+  "future": {
+    "lemma": "future",
+    "ipa": "/ˈfjuːtʃər/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "未来；将来",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/future.wav",
+    "updated_at": 1796190811231
+  },
+  "when": {
+    "lemma": "when",
+    "ipa": "/wen/",
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "当……时；在……时候",
+        "is_contextual": true
+      },
+      {
+        "pos": "conj.",
+        "meaning": "如果；既然；考虑到",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "什么时候；何时",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "什么时候",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/when.wav",
+    "updated_at": 1796190811844
+  },
+  "articulate": {
+    "lemma": "articulate",
+    "ipa": "/ɑːrˈtɪkjuleɪt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "清楚地表达（思想、观点等）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/articulate.wav",
+    "updated_at": 1796190812408
+  },
+  "many": {
+    "lemma": "many",
+    "ipa": "/ˈmeni/",
+    "definitions": [
+      {
+        "pos": "det.",
+        "meaning": "许多的；很多的（修饰可数名词复数）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/many.wav",
+    "updated_at": 1796190813076
+  },
+  "wait": {
+    "lemma": "wait",
+    "ipa": "/weɪt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "等待；等候",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "等待；等候的时间",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/wait.wav",
+    "updated_at": 1796190813218
+  },
+  "people": {
+    "lemma": "people",
+    "ipa": "/ˈpiːpl/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "人们；众人",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/people.wav",
+    "updated_at": 1796190813263
+  },
+  "it": {
+    "lemma": "it",
+    "ipa": "/ɪt/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "它（指代前文提到的“未来”）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/it.wav",
+    "updated_at": 1796190814101
+  },
+  "clearly": {
+    "lemma": "clearly",
+    "ipa": "/ˈklɪrli/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "清楚地；清晰地",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/clearly.wav",
+    "updated_at": 1796190814303
+  },
+  "also": {
+    "lemma": "also",
+    "ipa": "/ˈɔːlsoʊ/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "也；还；而且",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/also.wav",
+    "updated_at": 1796190814424
+  },
+  "idea": {
+    "lemma": "idea",
+    "ipa": "/aɪˈdɪəz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "想法；主意；观点",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/idea.wav",
+    "updated_at": 1796190814743
+  },
+  "sharpen": {
+    "lemma": "sharpen",
+    "ipa": "/ˈʃɑːrpən/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "使锋利；磨快（刀刃等）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使敏锐；使（观点、认识等）更清晰深刻",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "加剧；增强（技能、反应等）",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/sharpen.wav",
+    "updated_at": 1796190815490
+  },
+  "moment": {
+    "lemma": "moment",
+    "ipa": "/ˈmoʊmənt/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "时刻；瞬间；片刻",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/moment.wav",
+    "updated_at": 1796190815539
+  },
+  "dramatic": {
+    "lemma": "dramatic",
+    "ipa": "/drəˈmætɪk/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "戏剧性的；突然而引人注目的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "戏剧的；与戏剧有关的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/dramatic.wav",
+    "updated_at": 1796190816988
+  },
+  "perspective": {
+    "lemma": "perspective",
+    "ipa": "/pərˈspektɪv/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "观点；视角；看法",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "透视法；透视效果",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/perspective.wav",
+    "updated_at": 1796190817400
+  },
+  "they": {
+    "lemma": "they",
+    "ipa": "/ðeɪ/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "他们；她们；它们（指代前文提到的复数人群，此处指 many people）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/they.wav",
+    "updated_at": 1796190818437
+  },
+  "inspiration": {
+    "lemma": "inspiration",
+    "ipa": "/ˌɪnspəˈreɪʃn/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "灵感",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "鼓舞；启示",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/inspiration.wav",
+    "updated_at": 1796190819297
+  },
+  "of": {
+    "lemma": "of",
+    "ipa": "/əv/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "……的；表示所属、来源或构成关系",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/of.wav",
+    "updated_at": 1796190819306
+  },
+  "before": {
+    "lemma": "before",
+    "ipa": "/bɪˈfɔːr/",
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "在……之前（引导时间状语从句）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……之前；在……面前",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "以前；过去；在前面",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/before.wav",
+    "updated_at": 1796190819644
+  },
+  "begin": {
+    "lemma": "begin",
+    "ipa": "/bɪˈɡɪn/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "开始，着手",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/begin.wav",
+    "updated_at": 1796190821163
+  },
+  "progress": {
+    "lemma": "progress",
+    "ipa": "/ˈprəʊɡres/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "进步；进展",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "前进；进展",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/progress.wav",
+    "updated_at": 1796190821471
+  },
+  "real": {
+    "lemma": "real",
+    "ipa": "/ˈriːəl/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "真正的；实质性的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/real.wav",
+    "updated_at": 1796190822373
+  },
+  "yet": {
+    "lemma": "yet",
+    "ipa": "/jɛt/",
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "然而；但是（表示转折）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/yet.wav",
+    "updated_at": 1796190823048
+  },
+  "rarely": {
+    "lemma": "rarely",
+    "ipa": "/ˈreəli/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "很少；难得",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/rarely.wav",
+    "updated_at": 1796190824250
+  },
+  "all": {
+    "lemma": "all",
+    "ipa": "/ɔːl/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "一下子；同时（all at once 表示“突然”或“同时”）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/all.wav",
+    "updated_at": 1796190826500
+  },
+  "arrive": {
+    "lemma": "arrive",
+    "ipa": "/əˈraɪvz/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "到来；出现；（逐渐）实现",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/arrive.wav",
+    "updated_at": 1796190826604
+  },
+  "at": {
+    "lemma": "at",
+    "ipa": "/æt/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "在；于（表示地点、时间等）",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "（all at once）一下子；同时",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/at.wav",
+    "updated_at": 1796190830616
+  },
+  "quiet": {
+    "lemma": "quiet",
+    "ipa": "/ˈkwaɪət/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "默默的；不张扬的；低调的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/quiet.wav",
+    "updated_at": 1796190832634
+  },
+  "shape": {
+    "lemma": "shape",
+    "ipa": "/ʃeɪpt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "塑造；形成（shape 的过去分词，被动语态中表示“被……塑造/影响”）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/shape.wav",
+    "updated_at": 1796199547800
+  },
+  "once": {
+    "lemma": "once",
+    "ipa": "/wʌns/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "一次；一下子（all at once 表示同时或一下子）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/once.wav",
+    "updated_at": 1796190833918
+  },
+  "by": {
+    "lemma": "by",
+    "ipa": "/baɪ/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "由；被；通过（表示施动者或手段）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……旁边；靠近",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "不迟于；在……之前",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "经过；在旁边",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/by.wav",
+    "updated_at": 1796190835770
+  },
+  "day": {
+    "lemma": "day",
+    "ipa": "/deɪ/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "天；日（day after day 指日复一日、一天又一天）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/day.wav",
+    "updated_at": 1796190837530
+  },
+  "repeated": {
+    "lemma": "repeated",
+    "ipa": "/rɪˈpiːtɪd/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "反复的；一再发生的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/repeated.wav",
+    "updated_at": 1796190839074
+  },
+  "effort": {
+    "lemma": "effort",
+    "ipa": "/ˈefərt/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "努力；持续的付出",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/effort.wav",
+    "updated_at": 1796190839261
+  },
+  "after": {
+    "lemma": "after",
+    "ipa": "/ˈɑːftə(r)/",
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "（用于 day after day）日复一日；一天接一天",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/after.wav",
+    "updated_at": 1796190847226
+  },
+  "start": {
+    "lemma": "start",
+    "ipa": "/stɑːrt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "开始；从……做起",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "开始；开端；起点",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/start.wav",
+    "updated_at": 1796190848858
+  },
+  "small": {
+    "lemma": "small",
+    "ipa": "/smɔːl/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "小的；少的；不大的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "小规模地；从小处开始",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/small.wav",
+    "updated_at": 1796190850368
+  },
+  "let": {
+    "lemma": "let",
+    "ipa": "/lɛt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "让；使（某人或某物做某事）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/let.wav",
+    "updated_at": 1796190851892
+  },
+  "curious": {
+    "lemma": "curious",
+    "ipa": "/ˈkjʊəriəs/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "好奇的；求知欲强的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "奇怪的；不寻常的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/curious.wav",
+    "updated_at": 1796199550227
+  },
+  "stay": {
+    "lemma": "stay",
+    "ipa": "/steɪ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "保持；继续处于（某种状态）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "停留；留下",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "停留；逗留",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/stay.wav",
+    "updated_at": 1796190854462
+  },
+  "resilience": {
+    "lemma": "resilience",
+    "ipa": "/rɪˈzɪliəns/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "韧性；恢复力；适应力（遭遇困难后重新振作并坚持下去的能力）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "（物体）回弹性；弹性",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/resilience.wav",
+    "updated_at": 1796190855942
+  },
+  "carry": {
+    "lemma": "carry",
+    "ipa": "/ˈkæri/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "携带；运送",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "支撑；推动（某人）前进",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/carry.wav",
+    "updated_at": 1796190856745
+  },
+  "repeat": {
+    "lemma": "repeat",
+    "ipa": "/rɪˈpiːtɪd/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "被重复；反复进行（repeat 的过去分词）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "反复的；一再发生的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/repeat.wav",
+    "updated_at": 1796192375323
+  },
+  "today": {
+    "lemma": "today",
+    "ipa": "/təˈdeɪ/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "今天；如今",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "今天；现今",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/today.wav",
+    "updated_at": 1796197339864
+  },
+  "topic": {
+    "lemma": "topic",
+    "ipa": "/ˈtɒpɪk/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "话题；主题",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/topic.wav",
+    "updated_at": 1796197343300
+  },
+  "smart": {
+    "lemma": "smart",
+    "ipa": "/smɑːt/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "智能的；智能化的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "聪明的；机敏的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "整洁的；漂亮的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "敏捷的；迅速的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/smart.wav",
+    "updated_at": 1796197347175
+  },
+  "world": {
+    "lemma": "world",
+    "ipa": "/wɜːrld/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "世界（此处指全球/社会整体）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/world.wav",
+    "updated_at": 1796197353590
+  },
+  "better": {
+    "lemma": "better",
+    "ipa": "/ˈbetər/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "更好的（good 的比较级）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/better.wav",
+    "updated_at": 1796197359132
+  },
+  "around": {
+    "lemma": "around",
+    "ipa": "/əˈraʊnd/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "环顾四周；到处看",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "在周围；到处",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……周围；大约",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/around.wav",
+    "updated_at": 1796197366833
+  },
+  "technology": {
+    "lemma": "technology",
+    "ipa": "/tekˈnɒlədʒi/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "科技；技术",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/technology.wav",
+    "updated_at": 1796197371821
+  },
+  "everywhere": {
+    "lemma": "everywhere",
+    "ipa": "/ˈevriweə(r)/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "到处；处处",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/everywhere.wav",
+    "updated_at": 1796197380497
+  },
+  "change": {
+    "lemma": "change",
+    "ipa": "/tʃeɪndʒd/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "改变；使发生变化",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201670338
+  },
+  "daily": {
+    "lemma": "daily",
+    "ipa": "/ˈdeɪli/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "日常的；每日的",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/daily.wav",
+    "updated_at": 1796197402571
+  },
+  "life": {
+    "lemma": "life",
+    "ipa": "/laɪvz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "生活；日常生活（life 的复数形式）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201670326
+  },
+  "make": {
+    "lemma": "make",
+    "ipa": "/meɪd/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "使……变得；使得",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201672378
+  },
+  "much": {
+    "lemma": "much",
+    "ipa": "/mʌtʃ/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "（修饰比较级）……得多；大大地",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/much.wav",
+    "updated_at": 1796197456188
+  },
+  "first": {
+    "lemma": "first",
+    "ipa": "/fɜːst/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "首先；第一",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/first.wav",
+    "updated_at": 1796197464031
+  },
+  "easy": {
+    "lemma": "easy",
+    "ipa": "/ˈiːziər/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "更容易的（easy 的比较级）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201672171
+  },
+  "go": {
+    "lemma": "go",
+    "ipa": "/wɛnt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "（go 的过去式）去；外出",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201672649
+  },
+  "out": {
+    "lemma": "out",
+    "ipa": "/aʊt/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "出去；外出（与 go 连用，表示离家到外面）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "向外；出来；不在家；熄灭",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "外面的；出局的；公开的",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "从……出来；在……之外",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/out.wav",
+    "updated_at": 1796197491108
+  },
+  "always": {
+    "lemma": "always",
+    "ipa": "/ˈɔːlweɪz/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "总是；一直",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/always.wav",
+    "updated_at": 1796200882449
+  },
+  "heavy": {
+    "lemma": "heavy",
+    "ipa": "/ˈhevi/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "重的；沉重的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "繁重的；大量的；剧烈的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/heavy.wav",
+    "updated_at": 1796197512986
+  },
+  "wallet": {
+    "lemma": "wallet",
+    "ipa": "/ˈwɒlɪt/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "钱包；皮夹",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/wallet.wav",
+    "updated_at": 1796197525121
+  },
+  "sometimes": {
+    "lemma": "sometimes",
+    "ipa": "/ˈsʌmtaɪmz/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "有时；间或",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/sometimes.wav",
+    "updated_at": 1796200884818
+  },
+  "even": {
+    "lemma": "even",
+    "ipa": "/ˈiːvən/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "甚至；连（用于强调出乎意料）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "平坦的；相等的；偶数的",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使平坦；使相等",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/even.wav",
+    "updated_at": 1796197550659
+  },
+  "forget": {
+    "lemma": "forget",
+    "ipa": "/fərˈɡɛt/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "忘记；遗忘",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201674873
+  },
+  "now": {
+    "lemma": "now",
+    "ipa": "/naʊ/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "现在；如今",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "立刻；马上",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "现在；目前",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "既然；由于",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/now.wav",
+    "updated_at": 1796197574578
+  },
+  "everything": {
+    "lemma": "everything",
+    "ipa": "/ˈevriθɪŋ/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "一切；所有事物",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/everything.wav",
+    "updated_at": 1796200886347
+  },
+  "smartphone": {
+    "lemma": "smartphone",
+    "ipa": "/ˈsmɑːrtfoʊn/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "智能手机",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/smartphone.wav",
+    "updated_at": 1796197591708
+  },
+  "pay": {
+    "lemma": "pay",
+    "ipa": "/peɪ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "支付；付款",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/pay.wav",
+    "updated_at": 1796197602188
+  },
+  "meal": {
+    "lemma": "meal",
+    "ipa": "/miːlz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "餐，饭食（复数形式，此处指日常各餐）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/meal.wav",
+    "updated_at": 1796197664679
+  },
+  "code": {
+    "lemma": "code",
+    "ipa": "/koʊd/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "码；编码（此处 QR code 指二维码）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "密码；暗码",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "法规；准则",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "编码；编程",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/code.wav",
+    "updated_at": 1796197680633
+  },
+  "open": {
+    "lemma": "open",
+    "ipa": "/ˈoʊpən/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "打开；开启",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/open.wav",
+    "updated_at": 1796197688444
+  },
+  "door": {
+    "lemma": "door",
+    "ipa": "/dɔːr/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "门；房门",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/door.wav",
+    "updated_at": 1796197699943
+  },
+  "fingerprint": {
+    "lemma": "fingerprint",
+    "ipa": "/ˈfɪŋɡərprɪnt/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "指纹",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "采集指纹；通过指纹识别",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/fingerprint.wav",
+    "updated_at": 1796197707511
+  },
+  "save": {
+    "lemma": "save",
+    "ipa": "/seɪvz/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "节省；省去",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/save.wav",
+    "updated_at": 1796197719624
+  },
+  "lot": {
+    "lemma": "lot",
+    "ipa": "/lɒt/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "大量；许多（用于 a lot of）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "一块地；一批；抽签",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/lot.wav",
+    "updated_at": 1796197751537
+  },
+  "time": {
+    "lemma": "time",
+    "ipa": "/taɪm/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "时间",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/time.wav",
+    "updated_at": 1796197757677
+  },
+  "trouble": {
+    "lemma": "trouble",
+    "ipa": "/ˈtrʌbəl/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "麻烦；费事；困难",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/trouble.wav",
+    "updated_at": 1796198695712
+  },
+  "safe": {
+    "lemma": "safe",
+    "ipa": "/ˈseɪfər/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "更安全的（safe 的比较级）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201678690
+  },
+  "green": {
+    "lemma": "green",
+    "ipa": "/ˈɡriːnər/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "更环保的；更绿色的",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201680195
+  },
+  "example": {
+    "lemma": "example",
+    "ipa": "/ɪɡˈzæmpəl/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "例子；实例（for example 表示“例如”）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/example.wav",
+    "updated_at": 1796197804972
+  },
+  "map": {
+    "lemma": "map",
+    "ipa": "/mæps/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "地图（复数形式，此处指智能地图）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201680126
+  },
+  "help": {
+    "lemma": "help",
+    "ipa": "/help/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "帮助；协助",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/help.wav",
+    "updated_at": 1796197817552
+  },
+  "driver": {
+    "lemma": "driver",
+    "ipa": "/ˈdraɪvərz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "司机；驾驶员",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/driver.wav",
+    "updated_at": 1796197824598
+  },
+  "find": {
+    "lemma": "find",
+    "ipa": "/faɪnd/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "找到；发现（此处指找到最佳路线）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "认为；觉得",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "发现物；被发现的人",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/find.wav",
+    "updated_at": 1796197830688
+  },
+  "avoid": {
+    "lemma": "avoid",
+    "ipa": "/əˈvɔɪd/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "避免；避开",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "逃避；防止",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/avoid.wav",
+    "updated_at": 1796197842588
+  },
+  "traffic": {
+    "lemma": "traffic",
+    "ipa": "/ˈtræfɪk/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "交通；车流",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/traffic.wav",
+    "updated_at": 1796197850706
+  },
+  "jam": {
+    "lemma": "jam",
+    "ipa": "/dʒæm/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "堵塞；拥挤（此处 traffic jams 指交通堵塞）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201681648
+  },
+  "city": {
+    "lemma": "city",
+    "ipa": "/ˈsɪtiz/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "城市（city 的复数形式）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/city.wav",
+    "updated_at": 1796197866172
+  },
+  "light": {
+    "lemma": "light",
+    "ipa": "/laɪts/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "灯；照明灯",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/light.wav",
+    "updated_at": 1796197874593
+  },
+  "off": {
+    "lemma": "off",
+    "ipa": "/ɒf/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "（与 turn 连用）关闭；停止运行",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "离开；脱离",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "关着的；不供应的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/off.wav",
+    "updated_at": 1796197887770
+  },
+  "automatically": {
+    "lemma": "automatically",
+    "ipa": "/ˌɔːtəˈmætɪkli/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "自动地；无需人工操作地",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/automatically.wav",
+    "updated_at": 1796197891644
+  },
+  "nobody": {
+    "lemma": "nobody",
+    "ipa": "/ˈnoʊbədi/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "没有人；无人",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/nobody.wav",
+    "updated_at": 1796197897989
+  },
+  "energy": {
+    "lemma": "energy",
+    "ipa": "/ˈenərdʒi/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "能源；能量",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "精力；活力",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/energy.wav",
+    "updated_at": 1796197903931
+  },
+  "protect": {
+    "lemma": "protect",
+    "ipa": "/prəˈtekts/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "保护；防护",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/protect.wav",
+    "updated_at": 1796197908732
+  },
+  "environment": {
+    "lemma": "environment",
+    "ipa": "/ɪnˈvaɪrənmənt/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "环境；自然环境",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201682138
+  },
+  "course": {
+    "lemma": "course",
+    "ipa": "/kɔːrs/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "当然；自然（用于 of course 固定短语）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/course.wav",
+    "updated_at": 1796197926016
+  },
+  "use": {
+    "lemma": "use",
+    "ipa": "/juːz/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "使用；利用",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/use.wav",
+    "updated_at": 1796197954641
+  },
+  "wisely": {
+    "lemma": "wisely",
+    "ipa": "/ˈwaɪzli/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "明智地；聪明地",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/wisely.wav",
+    "updated_at": 1796197960532
+  },
+  "instead": {
+    "lemma": "instead",
+    "ipa": "/ɪnˈsted/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "代替；反而；却",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "而不是；代替（用于 instead of）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/instead.wav",
+    "updated_at": 1796197966422
+  },
+  "spend": {
+    "lemma": "spend",
+    "ipa": "/ˈspendɪŋ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "花费（时间）；消耗",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/spend.wav",
+    "updated_at": 1796197972860
+  },
+  "screen": {
+    "lemma": "screen",
+    "ipa": "/skriːn/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "屏幕；显示屏（此处指电子设备屏幕）",
+        "is_contextual": true
+      }
+    ],
+    "updated_at": 1796201685998
+  },
+  "short": {
+    "lemma": "short",
+    "ipa": "/ʃɔːrt/",
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "（in short）简言之；总之",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "短的；矮的；不足的",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/short.wav",
+    "updated_at": 1796197987619
+  },
+  "convenience": {
+    "lemma": "convenience",
+    "ipa": "/kənˈviːniəns/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "便利；方便",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/convenience.wav",
+    "updated_at": 1796197997951
+  },
+  "safety": {
+    "lemma": "safety",
+    "ipa": "/ˈseɪfti/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "安全；平安",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/safety.wav",
+    "updated_at": 1796197999465
+  },
+  "hope": {
+    "lemma": "hope",
+    "ipa": "/hoʊp/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "希望",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/hope.wav",
+    "updated_at": 1796198005008
+  },
+  "truly": {
+    "lemma": "truly",
+    "ipa": "/ˈtruːli/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "真正地；确实；真诚地",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/truly.wav",
+    "updated_at": 1796198011466
+  },
+  "lead": {
+    "lemma": "lead",
+    "ipa": "/liːd/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "导致；引向（lead to）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "带领；领导；领先",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "领导；领先地位；线索",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/lead.wav",
+    "updated_at": 1796198018511
+  },
+  "listen": {
+    "lemma": "listen",
+    "ipa": "/ˈlɪsənɪŋ/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "听；倾听（listen 的现在分词/动名词）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/listen.wav",
+    "updated_at": 1796198040472
+  },
+  "we": {
+    "lemma": "we",
+    "ipa": "/wiː/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我们",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/we.wav",
+    "updated_at": 1796198651726
+  },
+  "our": {
+    "lemma": "our",
+    "ipa": "/ˈaʊər/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我们的（形容词性物主代词）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/our.wav",
+    "updated_at": 1796198653520
+  },
+  "them": {
+    "lemma": "them",
+    "ipa": "/ðəm/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "他们；她们；它们（宾格）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/them.wav",
+    "updated_at": 1796198673962
+  },
+  "but": {
+    "lemma": "but",
+    "ipa": "/bʌt/",
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "但是；然而",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/but.wav",
+    "updated_at": 1796198675301
+  },
+  "can": {
+    "lemma": "can",
+    "ipa": "/kæn/",
+    "definitions": [
+      {
+        "pos": "modal v.",
+        "meaning": "能；能够（表示能力）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/can.wav",
+    "updated_at": 1796198677462
+  },
+  "qr": {
+    "lemma": "qr",
+    "ipa": "/ˌkjuː ˈɑːr/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "快速响应（QR码中的QR，即二维码）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/qr.wav",
+    "updated_at": 1796198679221
+  },
+  "there": {
+    "lemma": "there",
+    "ipa": "/ðeə(r)/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "在那里；在场",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/there.wav",
+    "updated_at": 1796198700389
+  },
+  "just": {
+    "lemma": "just",
+    "ipa": "/dʒʌst/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "仅仅；只是",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/just.wav",
+    "updated_at": 1796198704409
+  },
+  "should": {
+    "lemma": "should",
+    "ipa": "/ʃʊd/",
+    "definitions": [
+      {
+        "pos": "modal v.",
+        "meaning": "应该；应当（表示建议或义务）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/should.wav",
+    "updated_at": 1796198707337
+  },
+  "too": {
+    "lemma": "too",
+    "ipa": "/tuː/",
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "太；过于（表示程度过分）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "也；还（用于肯定句末）",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/too.wav",
+    "updated_at": 1796198708500
+  },
+  "us": {
+    "lemma": "us",
+    "ipa": "/ʌs/",
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我们（宾格）",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/us.wav",
+    "updated_at": 1796198710104
+  },
+  "will": {
+    "lemma": "will",
+    "ipa": "/wɪl/",
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "将；会（表示将来）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "意志；意愿；遗嘱",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "愿意；决心；遗赠",
+        "is_contextual": false
+      }
+    ],
+    "audio_relpath": "words/audio/will.wav",
+    "updated_at": 1796198716292
+  },
+  "trouble.second": {
+    "lemma": "trouble.second",
+    "ipa": "/ˈtrʌbəl; ˈsekənd/",
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "麻烦；困难",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "其次；第二",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/trouble.second.wav",
+    "updated_at": 1796200899620
+  },
+  "welcome": {
+    "lemma": "welcome",
+    "ipa": "/welcome/",
+    "definitions": [
+      {
+        "pos": "词条",
+        "meaning": "可配置工作台文本大模型以获取完整语境释义与音标",
+        "is_contextual": true
+      }
+    ],
+    "audio_relpath": "words/audio/welcome.wav",
+    "updated_at": 1796201083060
+  }
+}

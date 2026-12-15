@@ -1,0 +1,1040 @@
+{
+  "good": {
+    "word": "good",
+    "size_bytes": 59114,
+    "duration_sec": 1.34,
+    "updated_at": 1796354613881
+  },
+  "morning": {
+    "word": "morning",
+    "size_bytes": 71900,
+    "duration_sec": 1.63,
+    "updated_at": 1796354613926
+  },
+  "everyone": {
+    "word": "everyone",
+    "size_bytes": 72562,
+    "duration_sec": 1.64,
+    "updated_at": 1796354613957
+  },
+  "today": {
+    "word": "today",
+    "size_bytes": 61098,
+    "duration_sec": 1.38,
+    "updated_at": 1796354613996
+  },
+  "topic": {
+    "word": "topic",
+    "size_bytes": 69034,
+    "duration_sec": 1.56,
+    "updated_at": 1796354614035
+  },
+  "is": {
+    "word": "is",
+    "size_bytes": 31244,
+    "duration_sec": 0.65,
+    "updated_at": 1796292564839
+  },
+  "smart": {
+    "word": "smart",
+    "size_bytes": 71680,
+    "duration_sec": 1.62,
+    "updated_at": 1796354620156
+  },
+  "world": {
+    "word": "world",
+    "size_bytes": 64626,
+    "duration_sec": 1.46,
+    "updated_at": 1796354614112
+  },
+  "better": {
+    "word": "better",
+    "size_bytes": 61318,
+    "duration_sec": 1.39,
+    "updated_at": 1796354614144
+  },
+  "when": {
+    "word": "when",
+    "size_bytes": 36044,
+    "duration_sec": 0.75,
+    "updated_at": 1796292564882
+  },
+  "look": {
+    "word": "look",
+    "size_bytes": 62202,
+    "duration_sec": 1.41,
+    "updated_at": 1796354614186
+  },
+  "around": {
+    "word": "around",
+    "size_bytes": 67932,
+    "duration_sec": 1.54,
+    "updated_at": 1796354614244
+  },
+  "technology": {
+    "word": "technology",
+    "size_bytes": 78516,
+    "duration_sec": 1.78,
+    "updated_at": 1796354614295
+  },
+  "everywhere": {
+    "word": "everywhere",
+    "size_bytes": 69694,
+    "duration_sec": 1.58,
+    "updated_at": 1796354614367
+  },
+  "changed": {
+    "word": "changed",
+    "size_bytes": 77416,
+    "duration_sec": 1.75,
+    "updated_at": 1796354614409
+  },
+  "daily": {
+    "word": "daily",
+    "size_bytes": 63082,
+    "duration_sec": 1.43,
+    "updated_at": 1796354614461
+  },
+  "lives": {
+    "word": "lives",
+    "size_bytes": 75212,
+    "duration_sec": 1.7,
+    "updated_at": 1796354614501
+  },
+  "many": {
+    "word": "many",
+    "size_bytes": 59554,
+    "duration_sec": 1.35,
+    "updated_at": 1796354614531
+  },
+  "ways": {
+    "word": "ways",
+    "size_bytes": 65510,
+    "duration_sec": 1.48,
+    "updated_at": 1796354614567
+  },
+  "and": {
+    "word": "and",
+    "size_bytes": 37244,
+    "duration_sec": 0.78,
+    "updated_at": 1796299167010
+  },
+  "made": {
+    "word": "made",
+    "size_bytes": 59556,
+    "duration_sec": 1.35,
+    "updated_at": 1796354614603
+  },
+  "much": {
+    "word": "much",
+    "size_bytes": 65510,
+    "duration_sec": 1.48,
+    "updated_at": 1796354614635
+  },
+  "first": {
+    "word": "first",
+    "size_bytes": 71902,
+    "duration_sec": 1.63,
+    "updated_at": 1796354614670
+  },
+  "makes": {
+    "word": "makes",
+    "size_bytes": 68376,
+    "duration_sec": 1.55,
+    "updated_at": 1796354614713
+  },
+  "life": {
+    "word": "life",
+    "size_bytes": 65510,
+    "duration_sec": 1.48,
+    "updated_at": 1796354614763
+  },
+  "easier": {
+    "word": "easier",
+    "size_bytes": 67052,
+    "duration_sec": 1.52,
+    "updated_at": 1796354614800
+  },
+  "past": {
+    "word": "past",
+    "size_bytes": 69918,
+    "duration_sec": 1.58,
+    "updated_at": 1796354614840
+  },
+  "went": {
+    "word": "went",
+    "size_bytes": 64406,
+    "duration_sec": 1.46,
+    "updated_at": 1796354614877
+  },
+  "out": {
+    "word": "out",
+    "size_bytes": 57130,
+    "duration_sec": 1.29,
+    "updated_at": 1796354614917
+  },
+  "always": {
+    "word": "always",
+    "size_bytes": 69916,
+    "duration_sec": 1.58,
+    "updated_at": 1796354614956
+  },
+  "carry": {
+    "word": "carry",
+    "size_bytes": 62200,
+    "duration_sec": 1.41,
+    "updated_at": 1796354614991
+  },
+  "heavy": {
+    "word": "heavy",
+    "size_bytes": 61538,
+    "duration_sec": 1.39,
+    "updated_at": 1796354615024
+  },
+  "wallet": {
+    "word": "wallet",
+    "size_bytes": 67712,
+    "duration_sec": 1.53,
+    "updated_at": 1796354615064
+  },
+  "keys": {
+    "word": "keys",
+    "size_bytes": 65510,
+    "duration_sec": 1.48,
+    "updated_at": 1796354615100
+  },
+  "sometimes": {
+    "word": "sometimes",
+    "size_bytes": 82926,
+    "duration_sec": 1.88,
+    "updated_at": 1796354615150
+  },
+  "even": {
+    "word": "even",
+    "size_bytes": 67052,
+    "duration_sec": 1.52,
+    "updated_at": 1796354615219
+  },
+  "forgot": {
+    "word": "forgot",
+    "size_bytes": 70138,
+    "duration_sec": 1.59,
+    "updated_at": 1796354615256
+  },
+  "them": {
+    "word": "them",
+    "size_bytes": 37244,
+    "duration_sec": 0.78,
+    "updated_at": 1796292565227
+  },
+  "now": {
+    "word": "now",
+    "size_bytes": 55366,
+    "duration_sec": 1.25,
+    "updated_at": 1796354615293
+  },
+  "everything": {
+    "word": "everything",
+    "size_bytes": 75868,
+    "duration_sec": 1.72,
+    "updated_at": 1796354615330
+  },
+  "smartphone": {
+    "word": "smartphone",
+    "size_bytes": 89320,
+    "duration_sec": 2.02,
+    "updated_at": 1796354615379
+  },
+  "pay": {
+    "word": "pay",
+    "size_bytes": 55366,
+    "duration_sec": 1.25,
+    "updated_at": 1796354615423
+  },
+  "for": {
+    "word": "for",
+    "size_bytes": 31244,
+    "duration_sec": 0.65,
+    "updated_at": 1796299181751
+  },
+  "meals": {
+    "word": "meals",
+    "size_bytes": 67712,
+    "duration_sec": 1.53,
+    "updated_at": 1796354615471
+  },
+  "simple": {
+    "word": "simple",
+    "size_bytes": 67932,
+    "duration_sec": 1.54,
+    "updated_at": 1796354615503
+  },
+  "code": {
+    "word": "code",
+    "size_bytes": 59336,
+    "duration_sec": 1.34,
+    "updated_at": 1796354615540
+  },
+  "open": {
+    "word": "open",
+    "size_bytes": 68154,
+    "duration_sec": 1.54,
+    "updated_at": 1796354615579
+  },
+  "door": {
+    "word": "door",
+    "size_bytes": 61098,
+    "duration_sec": 1.38,
+    "updated_at": 1796354615605
+  },
+  "fingerprint": {
+    "word": "fingerprint",
+    "size_bytes": 82704,
+    "duration_sec": 1.87,
+    "updated_at": 1796354615657
+  },
+  "saves": {
+    "word": "saves",
+    "size_bytes": 77636,
+    "duration_sec": 1.76,
+    "updated_at": 1796354615694
+  },
+  "lot": {
+    "word": "lot",
+    "size_bytes": 61540,
+    "duration_sec": 1.39,
+    "updated_at": 1796354615730
+  },
+  "time": {
+    "word": "time",
+    "size_bytes": 63304,
+    "duration_sec": 1.43,
+    "updated_at": 1796354615765
+  },
+  "trouble": {
+    "word": "trouble",
+    "size_bytes": 64624,
+    "duration_sec": 1.46,
+    "updated_at": 1796354615805
+  },
+  "second": {
+    "word": "second",
+    "size_bytes": 74106,
+    "duration_sec": 1.68,
+    "updated_at": 1796354615840
+  },
+  "also": {
+    "word": "also",
+    "size_bytes": 67714,
+    "duration_sec": 1.53,
+    "updated_at": 1796354615869
+  },
+  "safer": {
+    "word": "safer",
+    "size_bytes": 71240,
+    "duration_sec": 1.61,
+    "updated_at": 1796354615910
+  },
+  "greener": {
+    "word": "greener",
+    "size_bytes": 62860,
+    "duration_sec": 1.42,
+    "updated_at": 1796354615946
+  },
+  "example": {
+    "word": "example",
+    "size_bytes": 72120,
+    "duration_sec": 1.63,
+    "updated_at": 1796354615983
+  },
+  "maps": {
+    "word": "maps",
+    "size_bytes": 68596,
+    "duration_sec": 1.55,
+    "updated_at": 1796354616010
+  },
+  "help": {
+    "word": "help",
+    "size_bytes": 60876,
+    "duration_sec": 1.38,
+    "updated_at": 1796354616036
+  },
+  "drivers": {
+    "word": "drivers",
+    "size_bytes": 73884,
+    "duration_sec": 1.67,
+    "updated_at": 1796354616061
+  },
+  "find": {
+    "word": "find",
+    "size_bytes": 67274,
+    "duration_sec": 1.52,
+    "updated_at": 1796354616090
+  },
+  "best": {
+    "word": "best",
+    "size_bytes": 69918,
+    "duration_sec": 1.58,
+    "updated_at": 1796354616121
+  },
+  "way": {
+    "word": "way",
+    "size_bytes": 55808,
+    "duration_sec": 1.26,
+    "updated_at": 1796354616150
+  },
+  "avoid": {
+    "word": "avoid",
+    "size_bytes": 67934,
+    "duration_sec": 1.54,
+    "updated_at": 1796354616175
+  },
+  "traffic": {
+    "word": "traffic",
+    "size_bytes": 75208,
+    "duration_sec": 1.7,
+    "updated_at": 1796354616216
+  },
+  "jams": {
+    "word": "jams",
+    "size_bytes": 71020,
+    "duration_sec": 1.61,
+    "updated_at": 1796354616262
+  },
+  "cities": {
+    "word": "cities",
+    "size_bytes": 73006,
+    "duration_sec": 1.65,
+    "updated_at": 1796354616306
+  },
+  "lights": {
+    "word": "lights",
+    "size_bytes": 69478,
+    "duration_sec": 1.57,
+    "updated_at": 1796354616343
+  },
+  "turn": {
+    "word": "turn",
+    "size_bytes": 63304,
+    "duration_sec": 1.43,
+    "updated_at": 1796354616372
+  },
+  "off": {
+    "word": "off",
+    "size_bytes": 61100,
+    "duration_sec": 1.38,
+    "updated_at": 1796354616396
+  },
+  "automatically": {
+    "word": "automatically",
+    "size_bytes": 78954,
+    "duration_sec": 1.79,
+    "updated_at": 1796354616427
+  },
+  "nobody": {
+    "word": "nobody",
+    "size_bytes": 65064,
+    "duration_sec": 1.47,
+    "updated_at": 1796354616462
+  },
+  "there": {
+    "word": "there",
+    "size_bytes": 33644,
+    "duration_sec": 0.7,
+    "updated_at": 1796292565682
+  },
+  "helps": {
+    "word": "helps",
+    "size_bytes": 67270,
+    "duration_sec": 1.52,
+    "updated_at": 1796354616490
+  },
+  "save": {
+    "word": "save",
+    "size_bytes": 67934,
+    "duration_sec": 1.54,
+    "updated_at": 1796354616542
+  },
+  "energy": {
+    "word": "energy",
+    "size_bytes": 65508,
+    "duration_sec": 1.48,
+    "updated_at": 1796354616581
+  },
+  "protects": {
+    "word": "protects",
+    "size_bytes": 76970,
+    "duration_sec": 1.74,
+    "updated_at": 1796354616611
+  },
+  "environment": {
+    "word": "environment",
+    "size_bytes": 83142,
+    "duration_sec": 1.88,
+    "updated_at": 1796354616644
+  },
+  "course": {
+    "word": "course",
+    "size_bytes": 66170,
+    "duration_sec": 1.5,
+    "updated_at": 1796354616672
+  },
+  "tool": {
+    "word": "tool",
+    "size_bytes": 61540,
+    "duration_sec": 1.39,
+    "updated_at": 1796354616725
+  },
+  "use": {
+    "word": "use",
+    "size_bytes": 65510,
+    "duration_sec": 1.48,
+    "updated_at": 1796354616791
+  },
+  "wisely": {
+    "word": "wisely",
+    "size_bytes": 67712,
+    "duration_sec": 1.53,
+    "updated_at": 1796354616841
+  },
+  "instead": {
+    "word": "instead",
+    "size_bytes": 74548,
+    "duration_sec": 1.69,
+    "updated_at": 1796354616887
+  },
+  "spending": {
+    "word": "spending",
+    "size_bytes": 77412,
+    "duration_sec": 1.75,
+    "updated_at": 1796354616916
+  },
+  "screens": {
+    "word": "screens",
+    "size_bytes": 83808,
+    "duration_sec": 1.9,
+    "updated_at": 1796354616959
+  },
+  "short": {
+    "word": "short",
+    "size_bytes": 67712,
+    "duration_sec": 1.53,
+    "updated_at": 1796354616995
+  },
+  "brings": {
+    "word": "brings",
+    "size_bytes": 74106,
+    "duration_sec": 1.68,
+    "updated_at": 1796354617020
+  },
+  "convenience": {
+    "word": "convenience",
+    "size_bytes": 82700,
+    "duration_sec": 1.87,
+    "updated_at": 1796354617049
+  },
+  "safety": {
+    "word": "safety",
+    "size_bytes": 69916,
+    "duration_sec": 1.58,
+    "updated_at": 1796354617081
+  },
+  "hope": {
+    "word": "hope",
+    "size_bytes": 67714,
+    "duration_sec": 1.53,
+    "updated_at": 1796354617110
+  },
+  "believe": {
+    "word": "believe",
+    "size_bytes": 69918,
+    "duration_sec": 1.58,
+    "updated_at": 1796354617145
+  },
+  "truly": {
+    "word": "truly",
+    "size_bytes": 64624,
+    "duration_sec": 1.46,
+    "updated_at": 1796354617195
+  },
+  "lead": {
+    "word": "lead",
+    "size_bytes": 59336,
+    "duration_sec": 1.34,
+    "updated_at": 1796354617236
+  },
+  "all": {
+    "word": "all",
+    "size_bytes": 57130,
+    "duration_sec": 1.29,
+    "updated_at": 1796354617283
+  },
+  "thank": {
+    "word": "thank",
+    "size_bytes": 67712,
+    "duration_sec": 1.53,
+    "updated_at": 1796354617316
+  },
+  "listening": {
+    "word": "listening",
+    "size_bytes": 73222,
+    "duration_sec": 1.66,
+    "updated_at": 1796354617345
+  },
+  "heavywallet": {
+    "word": "heavywallet",
+    "size_bytes": 12044,
+    "duration_sec": 0.25,
+    "updated_at": 1796297466804
+  },
+  "living": {
+    "word": "living",
+    "size_bytes": 51644,
+    "duration_sec": 1.07,
+    "updated_at": 1796298047041
+  },
+  "nowadays": {
+    "word": "nowadays",
+    "size_bytes": 60044,
+    "duration_sec": 1.25,
+    "updated_at": 1796298047181
+  },
+  "artificial": {
+    "word": "artificial",
+    "size_bytes": 79244,
+    "duration_sec": 1.65,
+    "updated_at": 1796298047364
+  },
+  "intelligence": {
+    "word": "intelligence",
+    "size_bytes": 90044,
+    "duration_sec": 1.88,
+    "updated_at": 1796298047533
+  },
+  "longer": {
+    "word": "longer",
+    "size_bytes": 48044,
+    "duration_sec": 1.0,
+    "updated_at": 1796298047710
+  },
+  "word": {
+    "word": "word",
+    "size_bytes": 43244,
+    "duration_sec": 0.9,
+    "updated_at": 1796298047862
+  },
+  "science": {
+    "word": "science",
+    "size_bytes": 51644,
+    "duration_sec": 1.07,
+    "updated_at": 1796298048053
+  },
+  "fiction": {
+    "word": "fiction",
+    "size_bytes": 51644,
+    "duration_sec": 1.07,
+    "updated_at": 1796298048198
+  },
+  "movies": {
+    "word": "movies",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298048400
+  },
+  "already": {
+    "word": "already",
+    "size_bytes": 57644,
+    "duration_sec": 1.2,
+    "updated_at": 1796298048564
+  },
+  "become": {
+    "word": "become",
+    "size_bytes": 56444,
+    "duration_sec": 1.18,
+    "updated_at": 1796298048718
+  },
+  "helpful": {
+    "word": "helpful",
+    "size_bytes": 51644,
+    "duration_sec": 1.07,
+    "updated_at": 1796298048857
+  },
+  "partner": {
+    "word": "partner",
+    "size_bytes": 55244,
+    "duration_sec": 1.15,
+    "updated_at": 1796298049014
+  },
+  "great": {
+    "word": "great",
+    "size_bytes": 43244,
+    "duration_sec": 0.9,
+    "updated_at": 1796298049163
+  },
+  "helper": {
+    "word": "helper",
+    "size_bytes": 43244,
+    "duration_sec": 0.9,
+    "updated_at": 1796298049303
+  },
+  "study": {
+    "word": "study",
+    "size_bytes": 45644,
+    "duration_sec": 0.95,
+    "updated_at": 1796298049465
+  },
+  "read": {
+    "word": "read",
+    "size_bytes": 37244,
+    "duration_sec": 0.78,
+    "updated_at": 1796298049677
+  },
+  "difficult": {
+    "word": "difficult",
+    "size_bytes": 55244,
+    "duration_sec": 1.15,
+    "updated_at": 1796298049864
+  },
+  "english": {
+    "word": "english",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298050037
+  },
+  "articles": {
+    "word": "articles",
+    "size_bytes": 61244,
+    "duration_sec": 1.27,
+    "updated_at": 1796298050235
+  },
+  "tools": {
+    "word": "tools",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298050447
+  },
+  "translate": {
+    "word": "translate",
+    "size_bytes": 69644,
+    "duration_sec": 1.45,
+    "updated_at": 1796298050610
+  },
+  "new": {
+    "word": "new",
+    "size_bytes": 44444,
+    "duration_sec": 0.93,
+    "updated_at": 1796298050776
+  },
+  "words": {
+    "word": "words",
+    "size_bytes": 49244,
+    "duration_sec": 1.02,
+    "updated_at": 1796298050938
+  },
+  "explain": {
+    "word": "explain",
+    "size_bytes": 64844,
+    "duration_sec": 1.35,
+    "updated_at": 1796298051072
+  },
+  "grammar": {
+    "word": "grammar",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298051220
+  },
+  "few": {
+    "word": "few",
+    "size_bytes": 39644,
+    "duration_sec": 0.82,
+    "updated_at": 1796298051404
+  },
+  "seconds": {
+    "word": "seconds",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298051595
+  },
+  "questions": {
+    "word": "questions",
+    "size_bytes": 64844,
+    "duration_sec": 1.35,
+    "updated_at": 1796298051720
+  },
+  "about": {
+    "word": "about",
+    "size_bytes": 48044,
+    "duration_sec": 1.0,
+    "updated_at": 1796298051881
+  },
+  "homework": {
+    "word": "homework",
+    "size_bytes": 52844,
+    "duration_sec": 1.1,
+    "updated_at": 1796298052104
+  },
+  "gives": {
+    "word": "gives",
+    "size_bytes": 44444,
+    "duration_sec": 0.93,
+    "updated_at": 1796298052286
+  },
+  "clear": {
+    "word": "clear",
+    "size_bytes": 42044,
+    "duration_sec": 0.88,
+    "updated_at": 1796298052465
+  },
+  "steps": {
+    "word": "steps",
+    "size_bytes": 43244,
+    "duration_sec": 0.9,
+    "updated_at": 1796298052622
+  },
+  "solve": {
+    "word": "solve",
+    "size_bytes": 43244,
+    "duration_sec": 0.9,
+    "updated_at": 1796298052754
+  },
+  "feels": {
+    "word": "feels",
+    "size_bytes": 51644,
+    "duration_sec": 1.07,
+    "updated_at": 1796298052933
+  },
+  "like": {
+    "word": "like",
+    "size_bytes": 38444,
+    "duration_sec": 0.8,
+    "updated_at": 1796298053135
+  },
+  "having": {
+    "word": "having",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298053308
+  },
+  "patient": {
+    "word": "patient",
+    "size_bytes": 55244,
+    "duration_sec": 1.15,
+    "updated_at": 1796298053452
+  },
+  "teacher": {
+    "word": "teacher",
+    "size_bytes": 45644,
+    "duration_sec": 0.95,
+    "updated_at": 1796298053685
+  },
+  "home": {
+    "word": "home",
+    "size_bytes": 44444,
+    "duration_sec": 0.93,
+    "updated_at": 1796298053848
+  },
+  "free": {
+    "word": "free",
+    "size_bytes": 42044,
+    "duration_sec": 0.88,
+    "updated_at": 1796298054019
+  },
+  "more": {
+    "word": "more",
+    "size_bytes": 39644,
+    "duration_sec": 0.82,
+    "updated_at": 1796298054174
+  },
+  "fun": {
+    "word": "fun",
+    "size_bytes": 42044,
+    "duration_sec": 0.88,
+    "updated_at": 1796298054304
+  },
+  "music": {
+    "word": "music",
+    "size_bytes": 49244,
+    "duration_sec": 1.02,
+    "updated_at": 1796298054449
+  },
+  "video": {
+    "word": "video",
+    "size_bytes": 51644,
+    "duration_sec": 1.07,
+    "updated_at": 1796298054639
+  },
+  "apps": {
+    "word": "apps",
+    "size_bytes": 40844,
+    "duration_sec": 0.85,
+    "updated_at": 1796298054810
+  },
+  "learn": {
+    "word": "learn",
+    "size_bytes": 49244,
+    "duration_sec": 1.02,
+    "updated_at": 1796298054947
+  },
+  "recommend": {
+    "word": "recommend",
+    "size_bytes": 81644,
+    "duration_sec": 1.7,
+    "updated_at": 1796298055107
+  },
+  "songs": {
+    "word": "songs",
+    "size_bytes": 49244,
+    "duration_sec": 1.02,
+    "updated_at": 1796298055258
+  },
+  "homes": {
+    "word": "homes",
+    "size_bytes": 45644,
+    "duration_sec": 0.95,
+    "updated_at": 1796298055404
+  },
+  "speakers": {
+    "word": "speakers",
+    "size_bytes": 54044,
+    "duration_sec": 1.12,
+    "updated_at": 1796298055595
+  },
+  "play": {
+    "word": "play",
+    "size_bytes": 38444,
+    "duration_sec": 0.8,
+    "updated_at": 1796298055737
+  },
+  "set": {
+    "word": "set",
+    "size_bytes": 38444,
+    "duration_sec": 0.8,
+    "updated_at": 1796298055895
+  },
+  "alarms": {
+    "word": "alarms",
+    "size_bytes": 60044,
+    "duration_sec": 1.25,
+    "updated_at": 1796298056080
+  },
+  "tell": {
+    "word": "tell",
+    "size_bytes": 39644,
+    "duration_sec": 0.82,
+    "updated_at": 1796298056273
+  },
+  "weather": {
+    "word": "weather",
+    "size_bytes": 46844,
+    "duration_sec": 0.97,
+    "updated_at": 1796298056489
+  },
+  "voice": {
+    "word": "voice",
+    "size_bytes": 44444,
+    "duration_sec": 0.93,
+    "updated_at": 1796298056663
+  },
+  "replacement": {
+    "word": "replacement",
+    "size_bytes": 80444,
+    "duration_sec": 1.68,
+    "updated_at": 1796298056840
+  },
+  "human": {
+    "word": "human",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298057030
+  },
+  "brains": {
+    "word": "brains",
+    "size_bytes": 52844,
+    "duration_sec": 1.1,
+    "updated_at": 1796298057192
+  },
+  "still": {
+    "word": "still",
+    "size_bytes": 40844,
+    "duration_sec": 0.85,
+    "updated_at": 1796298057397
+  },
+  "think": {
+    "word": "think",
+    "size_bytes": 42044,
+    "duration_sec": 0.88,
+    "updated_at": 1796298057551
+  },
+  "ourselves": {
+    "word": "ourselves",
+    "size_bytes": 55244,
+    "duration_sec": 1.15,
+    "updated_at": 1796298057725
+  },
+  "never": {
+    "word": "never",
+    "size_bytes": 45644,
+    "duration_sec": 0.95,
+    "updated_at": 1796298057853
+  },
+  "lazy": {
+    "word": "lazy",
+    "size_bytes": 56444,
+    "duration_sec": 1.18,
+    "updated_at": 1796298058032
+  },
+  "colorful": {
+    "word": "colorful",
+    "size_bytes": 56444,
+    "duration_sec": 1.18,
+    "updated_at": 1796298058190
+  },
+  "right": {
+    "word": "right",
+    "size_bytes": 42044,
+    "duration_sec": 0.88,
+    "updated_at": 1796298058367
+  },
+  "create": {
+    "word": "create",
+    "size_bytes": 50444,
+    "duration_sec": 1.05,
+    "updated_at": 1796298058520
+  },
+  "brighter": {
+    "word": "brighter",
+    "size_bytes": 54044,
+    "duration_sec": 1.12,
+    "updated_at": 1796298058695
+  },
+  "future": {
+    "word": "future",
+    "size_bytes": 48044,
+    "duration_sec": 1.0,
+    "updated_at": 1796298058845
+  },
+  "my": {
+    "word": "my",
+    "size_bytes": 34844,
+    "duration_sec": 0.72,
+    "updated_at": 1796299135418
+  },
+  "can": {
+    "word": "can",
+    "size_bytes": 42044,
+    "duration_sec": 0.88,
+    "updated_at": 1796299165462
+  },
+  "qr": {
+    "word": "qr",
+    "size_bytes": 12044,
+    "duration_sec": 0.25,
+    "updated_at": 1796299169499
+  },
+  "with": {
+    "word": "with",
+    "size_bytes": 42044,
+    "duration_sec": 0.88,
+    "updated_at": 1796299177029
+  }
+}

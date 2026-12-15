@@ -1,0 +1,301 @@
+{
+  "id": "speech-1796201934611-8f7a02",
+  "title": "Unit 1: Smart World, Better World",
+  "created_at": 1796201934611,
+  "updated_at": 1796298024288,
+  "sentences": [
+    {
+      "id": "s1-62b2",
+      "en": "Good morning, everyone.",
+      "zh": "各位早上好。",
+      "paragraph_idx": 0,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s2-c77f",
+      "en": "Today, my topic is \"Smart World, Better World.\"",
+      "zh": "今天，我演讲的主题是“智能世界，美好世界”。",
+      "paragraph_idx": 0,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s3-e764",
+      "en": "When we look around, smart technology is everywhere.",
+      "zh": "环顾四周，智能科技无处不在。",
+      "paragraph_idx": 1,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s4-f7f8",
+      "en": "It has changed our daily lives in many ways and made our world much better.",
+      "zh": "它在很多方面改变了我们的日常生活，也让我们的世界变得更加美好。",
+      "paragraph_idx": 1,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s5-ff40",
+      "en": "First, smart technology makes our life much easier.",
+      "zh": "首先，智能科技让我们的生活便利了许多。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s6-997f",
+      "en": "In the past, when I went out, I always had to carry a heavy wallet and many keys.",
+      "zh": "过去，我出门时总是要带着沉重的钱包和许多钥匙。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s7-46bf",
+      "en": "Sometimes I even forgot them.",
+      "zh": "有时候我甚至会忘带。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s8-96d1",
+      "en": "But now, everything is in my smartphone.",
+      "zh": "但现在，一切都在我的智能手机里。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s9-510b",
+      "en": "I can pay for my meals with a simple QR code, and I can open my door with my fingerprint.",
+      "zh": "我只需扫一下二维码就能付餐费，用指纹就能开门。",
+      "paragraph_idx": 3,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s10-bc2e",
+      "en": "It saves me a lot of time and trouble.",
+      "zh": "这为我节省了大量时间和麻烦。",
+      "paragraph_idx": 3,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s11-f8f9",
+      "en": "Second, a smart world is also a safer and greener world.",
+      "zh": "其次，智能世界也是一个更安全、更绿色的世界。",
+      "paragraph_idx": 4,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s12-97a6",
+      "en": "For example, smart maps help drivers find the best way and avoid traffic jams.",
+      "zh": "例如，智能地图帮助司机找到最佳路线，避开交通拥堵。",
+      "paragraph_idx": 4,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s13-9a04",
+      "en": "In many cities, smart lights turn off automatically when nobody is there.",
+      "zh": "在许多城市，智能灯在无人时会自动关闭。",
+      "paragraph_idx": 4,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s14-688f",
+      "en": "This helps save a lot of energy and protects our environment.",
+      "zh": "这有助于节省大量能源，保护我们的环境。",
+      "paragraph_idx": 4,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s15-7f6e",
+      "en": "Of course, technology is just a tool.",
+      "zh": "当然，技术只是一种工具。",
+      "paragraph_idx": 5,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s16-47c7",
+      "en": "We should use it wisely instead of spending too much time on screens.",
+      "zh": "我们应该合理利用它，而不是把太多时间花在屏幕上。",
+      "paragraph_idx": 5,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s17-2e37",
+      "en": "In short, smart technology brings us convenience, safety, and hope.",
+      "zh": "总之，智能科技给我们带来便利、安全和希望。",
+      "paragraph_idx": 5,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s18-364c",
+      "en": "I believe a smart world will truly lead to a better world for all of us.",
+      "zh": "我相信，智能世界将真正为我们所有人带来一个更美好的世界。",
+      "paragraph_idx": 5,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s19-a053",
+      "en": "Thank you for listening!",
+      "zh": "感谢大家的聆听！",
+      "paragraph_idx": 5,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    }
+  ],
+  "sentence_archives": {
+    "Good morning, everyone.": {
+      "en": "Good morning, everyone.",
+      "zh": "各位早上好。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "Today, my topic is \"Smart World, Better World.\"": {
+      "en": "Today, my topic is \"Smart World, Better World.\"",
+      "zh": "今天，我演讲的主题是“智能世界，美好世界”。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "When we look around, smart technology is everywhere.": {
+      "en": "When we look around, smart technology is everywhere.",
+      "zh": "环顾四周，智能科技无处不在。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "It has changed our daily lives in many ways and made our world much better.": {
+      "en": "It has changed our daily lives in many ways and made our world much better.",
+      "zh": "它在很多方面改变了我们的日常生活，也让我们的世界变得更加美好。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "First, smart technology makes our life much easier.": {
+      "en": "First, smart technology makes our life much easier.",
+      "zh": "首先，智能科技让我们的生活便利了许多。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "In the past, when I went out, I always had to carry a heavy wallet and many keys.": {
+      "en": "In the past, when I went out, I always had to carry a heavy wallet and many keys.",
+      "zh": "过去，我出门时总是要带着沉重的钱包和许多钥匙。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "Sometimes I even forgot them.": {
+      "en": "Sometimes I even forgot them.",
+      "zh": "有时候我甚至会忘带。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "But now, everything is in my smartphone.": {
+      "en": "But now, everything is in my smartphone.",
+      "zh": "但现在，一切都在我的智能手机里。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "I can pay for my meals with a simple QR code, and I can open my door with my fingerprint.": {
+      "en": "I can pay for my meals with a simple QR code, and I can open my door with my fingerprint.",
+      "zh": "我只需扫一下二维码就能付餐费，用指纹就能开门。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "It saves me a lot of time and trouble.": {
+      "en": "It saves me a lot of time and trouble.",
+      "zh": "这为我节省了大量时间和麻烦。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "Second, a smart world is also a safer and greener world.": {
+      "en": "Second, a smart world is also a safer and greener world.",
+      "zh": "其次，智能世界也是一个更安全、更绿色的世界。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "For example, smart maps help drivers find the best way and avoid traffic jams.": {
+      "en": "For example, smart maps help drivers find the best way and avoid traffic jams.",
+      "zh": "例如，智能地图帮助司机找到最佳路线，避开交通拥堵。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "In many cities, smart lights turn off automatically when nobody is there.": {
+      "en": "In many cities, smart lights turn off automatically when nobody is there.",
+      "zh": "在许多城市，智能灯在无人时会自动关闭。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "This helps save a lot of energy and protects our environment.": {
+      "en": "This helps save a lot of energy and protects our environment.",
+      "zh": "这有助于节省大量能源，保护我们的环境。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "Of course, technology is just a tool.": {
+      "en": "Of course, technology is just a tool.",
+      "zh": "当然，技术只是一种工具。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "We should use it wisely instead of spending too much time on screens.": {
+      "en": "We should use it wisely instead of spending too much time on screens.",
+      "zh": "我们应该合理利用它，而不是把太多时间花在屏幕上。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "In short, smart technology brings us convenience, safety, and hope.": {
+      "en": "In short, smart technology brings us convenience, safety, and hope.",
+      "zh": "总之，智能科技给我们带来便利、安全和希望。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "I believe a smart world will truly lead to a better world for all of us.": {
+      "en": "I believe a smart world will truly lead to a better world for all of us.",
+      "zh": "我相信，智能世界将真正为我们所有人带来一个更美好的世界。",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "Thank you for listening!": {
+      "en": "Thank you for listening!",
+      "zh": "感谢大家的聆听！",
+      "is_key": false,
+      "updated_at": 1796298024288
+    },
+    "Today, my topic is \"Smart World, Better World.\" When we look around, smart technology is everywhere.": {
+      "en": "Today, my topic is \"Smart World, Better World.\" When we look around, smart technology is everywhere.",
+      "zh": "",
+      "is_key": false,
+      "updated_at": 1796211994056
+    }
+  }
+}

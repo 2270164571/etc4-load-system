@@ -14,6 +14,7 @@ datas = [
 for rel_dir in (
     'exam_workbench/answer_prompts',
     'exam_workbench/speaklab/voice_samples',
+    'exam_workbench/speaklab/seed_data',
 ):
     cand = ROOT / rel_dir
     if cand.is_dir():

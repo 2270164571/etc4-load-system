@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "speech-1796201934611-8f7a02",
+      "title": "Unit 1: Smart World, Better World",
+      "sentence_count": 19,
+      "practiced_count": 0,
+      "avg_score": 0,
+      "created_at": 1796201934611,
+      "updated_at": 1796298024288
+    },
+    {
+      "id": "speech-1796213818120-ccdeb5",
+      "title": "Unit 2: Living with AI",
+      "sentence_count": 17,
+      "practiced_count": 0,
+      "avg_score": 0,
+      "created_at": 1796213818120,
+      "updated_at": 1796293683756
+    }
+  ]
+}

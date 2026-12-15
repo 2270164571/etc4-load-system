@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import re
 import shutil
+import sys
 import time
 import uuid
 
@@ -72,8 +73,24 @@ class SpeakLabStore:
         self.cleanup_expired_temp_audio()
         self._bootstrap_samples_if_empty()
 
+    def _seed_data_dir(self) -> Path | None:
+        local_seed = Path(__file__).resolve().parent / 'seed_data'
+        if (local_seed / 'index.json').is_file() or (local_seed / 'speeches').is_dir():
+            return local_seed
+        meipass = getattr(sys, '_MEIPASS', '')
+        if meipass:
+            frozen_seed = Path(meipass) / 'exam_workbench' / 'speaklab' / 'seed_data'
+            if (frozen_seed / 'index.json').is_file() or (frozen_seed / 'speeches').is_dir():
+                return frozen_seed
+        return None
+
     def _bootstrap_samples_if_empty(self) -> None:
         if self.index_path.is_file():
+            return
+        seed_dir = self._seed_data_dir()
+        if seed_dir is not None:
+            shutil.copytree(seed_dir, self.root, dirs_exist_ok=True)
+            self._rebuild_index()
             return
         samples = _sample_speeches()
         for doc in samples:

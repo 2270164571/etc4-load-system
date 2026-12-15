@@ -1,0 +1,5921 @@
+{
+  "everyone": {
+    "lemma": "everyone",
+    "ipa": "/ˈevriwʌn/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "大家；各位（用于向在场所有听众打招呼、称呼全体在场者）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "每个人；人人；所有人",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "大家；各位（用作称呼语）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "大家；各位（用于向在场所有听众打招呼、称呼全体在场者）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "每个人；人人；所有人",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "大家；各位（用作称呼语）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213860603
+  },
+  "today": {
+    "lemma": "today",
+    "ipa": "/təˈdeɪ/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "今天；在此次演讲的当天",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "今天；在今天",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "现今；当今；现在",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "今天；今日",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "今天；在此次演讲的当天",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "今天；在今天",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "现今；当今；现在",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "今天；今日",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213861451
+  },
+  "morning": {
+    "lemma": "morning",
+    "ipa": "/ˈmɔːrnɪŋ/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "用于问候语 Good morning 中，表示“早上好”的早晨/上午",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "早晨，上午",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "黎明，清晨",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "早期，初期",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "用于问候语 Good morning 中，表示“早上好”的早晨/上午",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "早晨，上午",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "黎明，清晨",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "早期，初期",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213861834
+  },
+  "good": {
+    "lemma": "good",
+    "ipa": "/ɡʊd/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "好的；用于问候语“Good morning”中，表示“早上好”",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "好的；优良的；令人满意的；擅长的；善良的；健康的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "好处；善行；利益",
+        "is_contextual": false
+      },
+      {
+        "pos": "interj.",
+        "meaning": "好；棒",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "好的；用于问候语“Good morning”中，表示“早上好”",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "好的；优良的；令人满意的；擅长的；善良的；健康的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "好处；善行；利益",
+        "is_contextual": false
+      },
+      {
+        "pos": "interj.",
+        "meaning": "好；棒",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213862130
+  },
+  "topic": {
+    "lemma": "topic",
+    "ipa": "/ˈtɒpɪk/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "话题；主题（此处指演讲的主题）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "话题，主题",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（文章、讨论、演讲等的）题目，论题",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "话题；主题（此处指演讲的主题）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "话题，主题",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（文章、讨论、演讲等的）题目，论题",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213862929
+  },
+  "artificial": {
+    "lemma": "artificial",
+    "ipa": "/ˌɑːtɪˈfɪʃl/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "人工的；人造的（与 intelligence 连用，构成 artificial intelligence，意为“人工智能”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "人造的；人工的；非天然的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "虚假的；做作的；不自然的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "人为的；非自然发生的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "人工的；人造的（与 intelligence 连用，构成 artificial intelligence，意为“人工智能”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "人造的；人工的；非天然的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "虚假的；做作的；不自然的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "人为的；非自然发生的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213863764
+  },
+  "nowadays": {
+    "lemma": "nowadays",
+    "ipa": "/ˈnaʊədeɪz/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "如今；当今；现在（指当前这个时代）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "如今；现在；现今（与过去相对）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "如今；当今；现在（指当前这个时代）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "如今；现在；现今（与过去相对）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213864092
+  },
+  "living": {
+    "lemma": "living",
+    "ipa": "/ˈlɪvɪŋ/",
+    "contextual_meaning": {
+      "pos": "v.-ing（动名词）",
+      "meaning": "与人工智能共同生活、相处；指适应并共存于AI时代",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "活着的；有生命的；现存的；现役的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "生计；生活方式；生活",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "live的现在分词：居住；生活；活着",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.-ing（动名词）",
+        "meaning": "与人工智能共同生活、相处；指适应并共存于AI时代",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "活着的；有生命的；现存的；现役的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "生计；生活方式；生活",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "live的现在分词：居住；生活；活着",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213865976
+  },
+  "word": {
+    "lemma": "word",
+    "ipa": "/wɜːrd/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "词语；字眼（指科幻电影中出现的说法）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "单词；词；词语",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "话语；言辞",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "消息；信息",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "词语；字眼（指科幻电影中出现的说法）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "单词；词；词语",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "话语；言辞",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "消息；信息",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213867871
+  },
+  "science": {
+    "lemma": "science",
+    "ipa": "/ˈsaɪəns/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "科学（与 fiction 构成 science fiction，意为“科幻”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "科学；科学研究",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "学科；学问",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（通过观察、实验等获得的）知识",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "科学（与 fiction 构成 science fiction，意为“科幻”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "科学；科学研究",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "学科；学问",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（通过观察、实验等获得的）知识",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213868560
+  },
+  "intelligence": {
+    "lemma": "intelligence",
+    "ipa": "/ɪnˈtelɪdʒəns/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "智能（此处与 artificial 构成 artificial intelligence，即“人工智能”，指机器模拟人类智能的能力）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "智力；智慧；理解力",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "智能",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "情报；情报工作",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "智能（此处与 artificial 构成 artificial intelligence，即“人工智能”，指机器模拟人类智能的能力）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "智力；智慧；理解力",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "智能",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "情报；情报工作",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213869905
+  },
+  "longer": {
+    "lemma": "longer",
+    "ipa": "/ˈlɔːŋɡər/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "不再；已不（用于 no longer 短语中）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "更长的（long 的比较级）",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "更久地；较长地（long 的比较级）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "不再；已不（用于 no longer 短语中）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "更长的（long 的比较级）",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "更久地；较长地（long 的比较级）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213870992
+  },
+  "become": {
+    "lemma": "become",
+    "ipa": "/bɪˈkʌm/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "成为；变成（指人工智能已成为日常生活中的有益伙伴）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "变成；成为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "开始变得；逐渐处于某种状态",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "适合；与……相称",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "成为；变成（指人工智能已成为日常生活中的有益伙伴）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "变成；成为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "开始变得；逐渐处于某种状态",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "适合；与……相称",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213872695
+  },
+  "movies": {
+    "lemma": "movie",
+    "ipa": "/ˈmuːvi/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "电影（复数形式，此处指科幻电影）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "电影；影片",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "电影院（美式英语）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "电影（复数形式，此处指科幻电影）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "电影；影片",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "电影院（美式英语）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213872930
+  },
+  "fiction": {
+    "lemma": "fiction",
+    "ipa": "/ˈfɪkʃən/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "虚构文学作品；小说（此处与 science 连用构成 science fiction，意为“科幻小说/科幻作品”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "小说；虚构的文学作品",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "虚构的事；杜撰；想象",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（法律上的）拟制；假定",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "虚构文学作品；小说（此处与 science 连用构成 science fiction，意为“科幻小说/科幻作品”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "小说；虚构的文学作品",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "虚构的事；杜撰；想象",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（法律上的）拟制；假定",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213873322
+  },
+  "already": {
+    "lemma": "already",
+    "ipa": "/ɔːlˈredi/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "已经（表示人工智能在现在之前已成为日常生活中的有用伙伴）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "已经，早已",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "（用于强调某事发生得早或比预期早）早就，都已经",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "已经（表示人工智能在现在之前已成为日常生活中的有用伙伴）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "已经，早已",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "（用于强调某事发生得早或比预期早）早就，都已经",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213873679
+  },
+  "daily": {
+    "lemma": "daily",
+    "ipa": "/ˈdeɪli/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "日常的；每天的（指人们日常生活中）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "每日的；日常的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "每天；天天",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "日报",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "日常的；每天的（指人们日常生活中）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "每日的；日常的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "每天；天天",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "日报",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213875187
+  },
+  "helpful": {
+    "lemma": "helpful",
+    "ipa": "/ˈhelpfəl/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "有用的；有益的（此处指人工智能在日常生活中能提供帮助的伙伴）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "有帮助的；有益的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "乐于助人的；愿意帮忙的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "有用的；实用的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "有用的；有益的（此处指人工智能在日常生活中能提供帮助的伙伴）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "有帮助的；有益的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "乐于助人的；愿意帮忙的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "有用的；实用的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213875731
+  },
+  "partner": {
+    "lemma": "partner",
+    "ipa": "/ˈpɑːrtnər/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "（日常生活中的）得力伙伴；帮手",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "伙伴；搭档",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "合伙人；合作者",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "伴侣；配偶",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "（日常生活中的）得力伙伴；帮手",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "伙伴；搭档",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "合伙人；合作者",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "伴侣；配偶",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213875761
+  },
+  "lives": {
+    "lemma": "life",
+    "ipa": "/laɪvz/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "生活；日常生活（life 的复数形式，指人们日常的活动与经历）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "生命；生活；人生；生物；寿命（life 的复数形式）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "居住；生活；活着（live 的第三人称单数形式）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "生活；日常生活（life 的复数形式，指人们日常的活动与经历）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "生命；生活；人生；生物；寿命（life 的复数形式）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "居住；生活；活着（live 的第三人称单数形式）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213876950
+  },
+  "helper": {
+    "lemma": "helper",
+    "ipa": "/ˈhelpər/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "（学习上的）得力助手、好帮手（此处指 AI 工具）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "助手；帮手；有帮助的人或事物",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "（学习上的）得力助手、好帮手（此处指 AI 工具）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "助手；帮手；有帮助的人或事物",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213878974
+  },
+  "first": {
+    "lemma": "first",
+    "ipa": "/fɜːrst/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "首先；第一（用于列举理由或观点）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "第一的；首要的；最初的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "首先；第一；最初",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "第一个人或事物；开始",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "首先；第一（用于列举理由或观点）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "第一的；首要的；最初的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "首先；第一；最初",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "第一个人或事物；开始",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213879182
+  },
+  "great": {
+    "lemma": "great",
+    "ipa": "/ɡreɪt/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "极好的；很棒的；出色的（此处指 AI 是学习上很好的帮手）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "伟大的；杰出的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "极好的；很棒的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "大的；巨大的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "极好的；很棒的；出色的（此处指 AI 是学习上很好的帮手）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "伟大的；杰出的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "极好的；很棒的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "大的；巨大的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213879487
+  },
+  "study": {
+    "lemma": "study",
+    "ipa": "/ˈstʌdi/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "学习；学业（此处指学习方面的事情）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "学习；研究；调查；书房",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "学习；研究；攻读；仔细察看",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "学习；学业（此处指学习方面的事情）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "学习；研究；调查；书房",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "学习；研究；攻读；仔细察看",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213882045
+  },
+  "difficult": {
+    "lemma": "difficult",
+    "ipa": "/ˈdɪfɪkəlt/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "难以理解的；难懂的（指英语文章读起来不容易理解）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "困难的；艰难的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "难懂的；难以理解的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "难对付的；难相处的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "难以理解的；难懂的（指英语文章读起来不容易理解）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "困难的；艰难的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "难懂的；难以理解的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "难对付的；难相处的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213883362
+  },
+  "articles": {
+    "lemma": "article",
+    "ipa": "/ˈɑːrtɪkəl/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "英语文章；英语短文",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "文章；短文；论文",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "物品；物件",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "条款；条文",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "英语文章；英语短文",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "文章；短文；论文",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "物品；物件",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "条款；条文",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213884387
+  },
+  "english": {
+    "lemma": "english",
+    "ipa": "/ˈɪŋɡlɪʃ/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "英语的；英文的（此处修饰 articles，指用英语写成的文章）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "英语的；英格兰的；英国人的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "英语；英国人（总称）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "英语的；英文的（此处修饰 articles，指用英语写成的文章）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "英语的；英格兰的；英国人的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "英语；英国人（总称）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213885041
+  },
+  "read": {
+    "lemma": "read",
+    "ipa": "/riːd/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "阅读；读（英文文章）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "阅读；读懂；朗读；查阅；理解；显示；写着",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "阅读；读物；阅读时间",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "阅读；读（英文文章）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "阅读；读懂；朗读；查阅；理解；显示；写着",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "阅读；读物；阅读时间",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213885065
+  },
+  "tools": {
+    "lemma": "tool",
+    "ipa": "/tuːl/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "AI工具（此处指辅助英语阅读、翻译生词和解释语法的人工智能软件功能）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "工具；器具；手段；方法",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "用工具加工；用工具做",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "AI工具（此处指辅助英语阅读、翻译生词和解释语法的人工智能软件功能）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "工具；器具；手段；方法",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "用工具加工；用工具做",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213887461
+  },
+  "new": {
+    "lemma": "new",
+    "ipa": "/njuː/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "不熟悉的；未学过的（new words 指“生词”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "新的；新鲜的；新近的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "陌生的；不熟悉的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "新任的；新发现的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "不熟悉的；未学过的（new words 指“生词”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "新的；新鲜的；新近的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "陌生的；不熟悉的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "新任的；新发现的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213887718
+  },
+  "translate": {
+    "lemma": "translate",
+    "ipa": "/trænzˈleɪt/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "翻译（生词）；把生词译成可理解的语言",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "翻译；译成",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "转化；转变为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "解释；理解（某事物）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "翻译（生词）；把生词译成可理解的语言",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "翻译；译成",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "转化；转变为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "解释；理解（某事物）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213888394
+  },
+  "explain": {
+    "lemma": "explain",
+    "ipa": "/ɪkˈspleɪn/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "解释；讲解（语法）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "解释；说明；阐明",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "讲解；使清楚易懂",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "为……辩解；说明……的理由",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "解释；讲解（语法）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "解释；说明；阐明",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "讲解；使清楚易懂",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "为……辩解；说明……的理由",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213890175
+  },
+  "grammar": {
+    "lemma": "grammar",
+    "ipa": "/ˈɡræmər/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "语法；语言规则体系（此处指英语语法规则）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "语法；语法规则",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "语法学",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "语言规则体系",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "语法；语言规则体系（此处指英语语法规则）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "语法；语法规则",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "语法学",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "语言规则体系",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213890735
+  },
+  "few": {
+    "lemma": "few",
+    "ipa": "/fjuː/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "几个的；少数的（此处与 a 连用，修饰 seconds，表示“几秒钟”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "很少的；几乎没有的；少数的",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "少数人；少数物",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "少数",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "几个的；少数的（此处与 a 连用，修饰 seconds，表示“几秒钟”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "很少的；几乎没有的；少数的",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "少数人；少数物",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "少数",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213891002
+  },
+  "seconds": {
+    "lemma": "second",
+    "ipa": "/ˈsekəndz/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "秒（时间单位）；此处复数表示“几秒钟”",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "秒；片刻，瞬间；第二（序数）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "支持，赞成；附议",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "第二的；次要的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "秒（时间单位）；此处复数表示“几秒钟”",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "秒；片刻，瞬间；第二（序数）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "支持，赞成；附议",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "第二的；次要的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213891940
+  },
+  "gives": {
+    "lemma": "give",
+    "ipa": "/ɡɪvz/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "提供；给出（清晰的解题步骤）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "给；给予",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "提供；供给",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "赠送；捐赠",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "提供；给出（清晰的解题步骤）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "给；给予",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "提供；供给",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "赠送；捐赠",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213894245
+  },
+  "about": {
+    "lemma": "about",
+    "ipa": "/əˈbaʊt/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "关于；对于（我的作业相关问题）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "关于；对于",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "大约；左右",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……附近；在……周围",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "关于；对于（我的作业相关问题）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "关于；对于",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "大约；左右",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……附近；在……周围",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213894639
+  },
+  "homework": {
+    "lemma": "homework",
+    "ipa": "/ˈhoʊmwɜːrk/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "家庭作业；老师布置给学生课后完成的学习任务",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "家庭作业；课外作业",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（为会议、讨论、决策等做的）准备工作，调研",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "家庭作业；老师布置给学生课后完成的学习任务",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "家庭作业；课外作业",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（为会议、讨论、决策等做的）准备工作，调研",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213894711
+  },
+  "questions": {
+    "lemma": "question",
+    "ipa": "/ˈkwestʃənz/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "（关于作业的）疑问，问题",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "问题；疑问；询问；试题；议题；怀疑",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "询问；质疑；怀疑",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "（关于作业的）疑问，问题",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "问题；疑问；询问；试题；议题；怀疑",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "询问；质疑；怀疑",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213895395
+  },
+  "solve": {
+    "lemma": "solve",
+    "ipa": "/sɒlv/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "解答（作业中的疑问）；解决（问题）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "解决；处理（问题、困难等）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "解答；破解（谜题、数学题等）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "解答（作业中的疑问）；解决（问题）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "解决；处理（问题、困难等）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "解答；破解（谜题、数学题等）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213897353
+  },
+  "clear": {
+    "lemma": "clear",
+    "ipa": "/klɪr/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "清晰易懂的；条理清楚的（指 AI 给出的解题步骤明白、不混乱）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "清楚的；明白易懂的；明确的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "清澈的；晴朗的；透明的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "畅通的；无障碍的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "清晰易懂的；条理清楚的（指 AI 给出的解题步骤明白、不混乱）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "清楚的；明白易懂的；明确的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "清澈的；晴朗的；透明的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "畅通的；无障碍的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213898307
+  },
+  "steps": {
+    "lemma": "step",
+    "ipa": "/steps/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "（解决问题的）步骤；程序；方法",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "步；脚步；步骤；台阶；措施",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "踏；踩；走",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "（解决问题的）步骤；程序；方法",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "步；脚步；步骤；台阶；措施",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "踏；踩；走",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213899519
+  },
+  "feels": {
+    "lemma": "feel",
+    "ipa": "/fiːlz/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "感觉像；仿佛有（一位耐心的老师在家）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "感觉，觉得；认为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "触摸，摸；摸索",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "感觉，感受；触觉；氛围",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "感觉像；仿佛有（一位耐心的老师在家）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "感觉，觉得；认为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "触摸，摸；摸索",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "感觉，感受；触觉；氛围",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213901986
+  },
+  "patient": {
+    "lemma": "patient",
+    "ipa": "/ˈpeɪʃnt/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "耐心的；有耐心的",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "耐心的；能忍耐的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "病人；患者",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "耐心的；有耐心的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "耐心的；能忍耐的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "病人；患者",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213903687
+  },
+  "teacher": {
+    "lemma": "teacher",
+    "ipa": "/ˈtiːtʃər/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "老师；指耐心指导学习的人（此处比喻AI像家庭教师）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "教师，老师",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "导师，指导者",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "老师；指耐心指导学习的人（此处比喻AI像家庭教师）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "教师，老师",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "导师，指导者",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213903929
+  },
+  "like": {
+    "lemma": "like",
+    "ipa": "/laɪk/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "像；如同（feel like doing 表示“感觉像……”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "像；如同",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "喜欢；喜爱",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "像……一样；如同",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "像；如同（feel like doing 表示“感觉像……”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "像；如同",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "喜欢；喜爱",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "像……一样；如同",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213904322
+  },
+  "having": {
+    "lemma": "have",
+    "ipa": "/ˈhævɪŋ/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "有；拥有（一位耐心的老师在家）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "有；拥有",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "吃；喝",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "进行；举办",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "有；拥有（一位耐心的老师在家）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "有；拥有",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "吃；喝",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "进行；举办",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213909545
+  },
+  "free": {
+    "lemma": "free",
+    "ipa": "/friː/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "空闲的；休闲的（未被占用、可用于放松娱乐的）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "自由的；不受拘束的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "免费的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "空闲的；有空的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "空闲的；休闲的（未被占用、可用于放松娱乐的）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "自由的；不受拘束的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "免费的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "空闲的；有空的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213911568
+  },
+  "second": {
+    "lemma": "second",
+    "ipa": "/ˈsekənd/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "第二；其次（用于列举观点，表示第二点）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "第二的；次等的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "秒；第二名；第二个人或物",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "支持；赞成（附议）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "第二；其次（用于列举观点，表示第二点）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "第二的；次等的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "秒；第二名；第二个人或物",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "支持；赞成（附议）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213912215
+  },
+  "home": {
+    "lemma": "home",
+    "ipa": "/hoʊm/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "在家里；在自己家中（指可随时获得像耐心老师一样的帮助）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "家；住宅；家庭；家乡；故乡",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "在家；回家；到家",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "家庭的；本国的；主场的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "在家里；在自己家中（指可随时获得像耐心老师一样的帮助）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "家；住宅；家庭；家乡；故乡",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "在家；回家；到家",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "家庭的；本国的；主场的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213913111
+  },
+  "makes": {
+    "lemma": "make",
+    "ipa": "/meɪks/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "使（我们的空闲时间）变得更有趣；使……更加有趣",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "做；制造；制作",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使变得；使成为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "赚得；获得",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "使（我们的空闲时间）变得更有趣；使……更加有趣",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "做；制造；制作",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使变得；使成为",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "赚得；获得",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213913664
+  },
+  "fun": {
+    "lemma": "fun",
+    "ipa": "/fʌn/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "有趣的；令人愉快的；好玩的",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "乐趣；娱乐；好玩的事",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "有趣的；令人愉快的；好玩的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "有趣的；令人愉快的；好玩的",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "乐趣；娱乐；好玩的事",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "有趣的；令人愉快的；好玩的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213915342
+  },
+  "more": {
+    "lemma": "more",
+    "ipa": "/mɔːr/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "更加；更（用于比较，修饰 fun，表示“更有趣”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "更；更加；更多地",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "更多的",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "更多的数量；更多的人或物",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "更加；更（用于比较，修饰 fun，表示“更有趣”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "更；更加；更多地",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "更多的",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "更多的数量；更多的人或物",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213915508
+  },
+  "time": {
+    "lemma": "time",
+    "ipa": "/taɪm/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "（free time）空闲时间；闲暇",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "时间；时刻；时候；次数；时代",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "计时；安排……的时间；把握时机",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "（free time）空闲时间；闲暇",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "时间；时刻；时候；次数；时代",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "计时；安排……的时间；把握时机",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213915520
+  },
+  "much": {
+    "lemma": "much",
+    "ipa": "/mʌtʃ/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "……得多；大大地（修饰比较级 more，表示程度加深）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "许多的；大量的",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "许多；大量",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "非常；很；……得多；差不多",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "……得多；大大地（修饰比较级 more，表示程度加深）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "许多的；大量的",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "许多；大量",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "非常；很；……得多；差不多",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213916671
+  },
+  "video": {
+    "lemma": "video",
+    "ipa": "/ˈvɪdioʊ/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "视频（指视频类应用中的视频内容/视频服务）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "视频；录像；录像带；视频文件",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "视频的；录像的",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "录制（视频）；制作……的录像",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "视频（指视频类应用中的视频内容/视频服务）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "视频；录像；录像带；视频文件",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "视频的；录像的",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "录制（视频）；制作……的录像",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213917729
+  },
+  "apps": {
+    "lemma": "app",
+    "ipa": "/æps/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "应用程序；应用软件（此处指音乐和视频类手机应用）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "应用程序；应用软件（application 的缩写）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "应用程序；应用软件（此处指音乐和视频类手机应用）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "应用程序；应用软件（application 的缩写）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213918376
+  },
+  "music": {
+    "lemma": "music",
+    "ipa": "/ˈmjuːzɪk/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "音乐（指音乐类应用提供的音乐内容或娱乐类别）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "音乐；音乐艺术",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "乐曲；音乐作品",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "乐谱",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "音乐（指音乐类应用提供的音乐内容或娱乐类别）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "音乐；音乐艺术",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "乐曲；音乐作品",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "乐谱",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213919960
+  },
+  "example": {
+    "lemma": "example",
+    "ipa": "/ɪɡˈzɑːmpəl/",
+    "contextual_meaning": {
+      "pos": "phr.",
+      "meaning": "例如；比如（用于举例说明）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "例子；实例",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "榜样；典范",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "样品；范例",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "phr.",
+        "meaning": "例如；比如（用于举例说明）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "例子；实例",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "榜样；典范",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "样品；范例",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213921654
+  },
+  "learn": {
+    "lemma": "learn",
+    "ipa": "/lɜːrn/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "了解；获知（用户的喜好）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "学习；学会",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "得知；获悉",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "记住；熟记",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "了解；获知（用户的喜好）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "学习；学会",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "得知；获悉",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "记住；熟记",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213923273
+  },
+  "recommend": {
+    "lemma": "recommend",
+    "ipa": "/ˌrekəˈmend/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "推荐（歌曲和电影）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "推荐；介绍",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "建议；劝告",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使受欢迎；使显得可取",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "推荐（歌曲和电影）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "推荐；介绍",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "建议；劝告",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使受欢迎；使显得可取",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213923577
+  },
+  "use": {
+    "lemma": "use",
+    "ipa": "/juːz/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "使用；利用（人工智能）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "使用；利用",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "消耗；耗费",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "对待；利用（人）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "使用；利用（人工智能）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "使用；利用",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "消耗；耗费",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "对待；利用（人）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213924029
+  },
+  "songs": {
+    "lemma": "song",
+    "ipa": "/sɔːŋz/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "歌曲（复数形式，指多首歌曲）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "歌曲；歌",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "歌唱；声乐",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（鸟等的）鸣叫声",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "歌曲（复数形式，指多首歌曲）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "歌曲；歌",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "歌唱；声乐",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（鸟等的）鸣叫声",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213924819
+  },
+  "speakers": {
+    "lemma": "speaker",
+    "ipa": "/ˈspiːkə(r)/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "扬声器；音箱（此处指智能音箱）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "说话者；发言者",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "演讲者",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "扬声器；音箱",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "扬声器；音箱（此处指智能音箱）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "说话者；发言者",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "演讲者",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "扬声器；音箱",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213927500
+  },
+  "many": {
+    "lemma": "many",
+    "ipa": "/ˈmeni/",
+    "contextual_meaning": {
+      "pos": "det.",
+      "meaning": "许多的，很多的（修饰可数名词复数 homes，表示数量多）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "det.",
+        "meaning": "许多的，大量的（修饰可数名词复数）",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "许多人；许多事物；许多",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "许多的，很多的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "det.",
+        "meaning": "许多的，很多的（修饰可数名词复数 homes，表示数量多）",
+        "is_contextual": true
+      },
+      {
+        "pos": "det.",
+        "meaning": "许多的，大量的（修饰可数名词复数）",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "许多人；许多事物；许多",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "许多的，很多的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213927575
+  },
+  "smart": {
+    "lemma": "smart",
+    "ipa": "/smɑːt/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "智能的（指音箱等设备具有语音交互、自动处理等智能功能）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "聪明的；机敏的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "智能的；自动化的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "整洁的；漂亮的；时髦的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "智能的（指音箱等设备具有语音交互、自动处理等智能功能）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "聪明的；机敏的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "智能的；自动化的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "整洁的；漂亮的；时髦的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213928010
+  },
+  "play": {
+    "lemma": "play",
+    "ipa": "/pleɪ/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "播放（音乐）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "玩；玩耍",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "参加（比赛或游戏）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "演奏；播放",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "播放（音乐）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "玩；玩耍",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "参加（比赛或游戏）",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "演奏；播放",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213929603
+  },
+  "set": {
+    "lemma": "set",
+    "ipa": "/set/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "设置（闹钟）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "放置；设置；使处于；确定；落下；凝结",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "一套；一组；集合；布景",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "固定的；确定的；规定的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "设置（闹钟）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "放置；设置；使处于；确定；落下；凝结",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "一套；一组；集合；布景",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "固定的；确定的；规定的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213929703
+  },
+  "also": {
+    "lemma": "also",
+    "ipa": "/ˈɔːlsəʊ/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "也；还（表示智能音箱除其他功能外，还能播放音乐、设闹钟或报天气）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "也；同样地",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "而且；此外；另外",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "也；还（表示智能音箱除其他功能外，还能播放音乐、设闹钟或报天气）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "也；同样地",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "而且；此外；另外",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213929853
+  },
+  "alarms": {
+    "lemma": "alarm",
+    "ipa": "/əˈlɑːrm/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "闹钟；闹铃（此处指智能音箱可设定闹钟/提醒）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "警报；闹钟；惊恐；忧虑",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使惊恐；使担忧；向……报警",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "闹钟；闹铃（此处指智能音箱可设定闹钟/提醒）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "警报；闹钟；惊恐；忧虑",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "使惊恐；使担忧；向……报警",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213930738
+  },
+  "my": {
+    "lemma": "my",
+    "ipa": "/maɪ/",
+    "contextual_meaning": {
+      "pos": "det.",
+      "meaning": "我的（用于名词前，表示所属关系，此处指“我的主题”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "det.",
+        "meaning": "我的（形容词性物主代词，表示所属关系）",
+        "is_contextual": false
+      },
+      {
+        "pos": "interj.",
+        "meaning": "（旧时用于表示惊讶）哎呀",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "det.",
+        "meaning": "我的（用于名词前，表示所属关系，此处指“我的主题”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "det.",
+        "meaning": "我的（形容词性物主代词，表示所属关系）",
+        "is_contextual": false
+      },
+      {
+        "pos": "interj.",
+        "meaning": "（旧时用于表示惊讶）哎呀",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213931007
+  },
+  "is": {
+    "lemma": "be",
+    "ipa": "/ɪz/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "是（系动词，连接主语“my topic”和表语“Living with AI”，表示“我的主题是……”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "是",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "存在；在",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "成为",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "是（系动词，连接主语“my topic”和表语“Living with AI”，表示“我的主题是……”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "是",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "存在；在",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "成为",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213932116
+  },
+  "with": {
+    "lemma": "with",
+    "ipa": "/wɪð/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "与（人工智能）共同生活、共处；和……一起",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "和……一起；同……一道",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "带有；具有",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "用；以；借助",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "与（人工智能）共同生活、共处；和……一起",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "和……一起；同……一道",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "带有；具有",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "用；以；借助",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213932265
+  },
+  "ai": {
+    "lemma": "ai",
+    "ipa": "/ˌeɪˈaɪ/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "人工智能；此处指与人工智能技术或系统共同生活",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "人工智能（artificial intelligence 的缩写）",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "人工授精（artificial insemination 的缩写）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "人工智能；此处指与人工智能技术或系统共同生活",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "人工智能（artificial intelligence 的缩写）",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "人工授精（artificial insemination 的缩写）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213932487
+  },
+  "tell": {
+    "lemma": "tell",
+    "ipa": "/tel/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "告诉，告知；（智能音箱）向我们播报天气信息",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "告诉，告知",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "讲述，说",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "辨别，判断",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "告诉，告知；（智能音箱）向我们播报天气信息",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "告诉，告知",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "讲述，说",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "辨别，判断",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213932715
+  },
+  "voice": {
+    "lemma": "voice",
+    "ipa": "/vɔɪs/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "（人说话的）声音、语音；此处指用户发出的语音指令",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "嗓音；说话声；声音",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "发言权；表达意见的权利",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（语法）语态",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "（人说话的）声音、语音；此处指用户发出的语音指令",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "嗓音；说话声；声音",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "发言权；表达意见的权利",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（语法）语态",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213934388
+  },
+  "just": {
+    "lemma": "just",
+    "ipa": "/dʒʌst/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "仅仅；只是（不再仅仅是科幻电影里的一个词）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "刚刚；刚才；恰好；正好；仅仅；只是；确实；请",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "公正的；公平的；正义的；合理的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "仅仅；只是（不再仅仅是科幻电影里的一个词）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "刚刚；刚才；恰好；正好；仅仅；只是；确实；请",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "公正的；公平的；正义的；合理的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213935490
+  },
+  "or": {
+    "lemma": "or",
+    "ipa": "/ɔːr/",
+    "contextual_meaning": {
+      "pos": "conj.",
+      "meaning": "即；也就是（用于引出同义名称、缩写或解释说明）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "conj.",
+        "meaning": "或；或者",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "还是（用于疑问句）",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "否则；要不然",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "即；也就是（用于引出同义名称、缩写或解释说明）",
+        "is_contextual": true
+      },
+      {
+        "pos": "conj.",
+        "meaning": "或；或者",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "还是（用于疑问句）",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "否则；要不然",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213935776
+  },
+  "no": {
+    "lemma": "no",
+    "ipa": "/noʊ/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "（与 longer 连用）不再；不复",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "不；不是；没有；一点也不",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "没有的；无的；不是的；禁止的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "否定；拒绝；否决票",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "（与 longer 连用）不再；不复",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "不；不是；没有；一点也不",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "没有的；无的；不是的；禁止的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "否定；拒绝；否决票",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213935904
+  },
+  "listening": {
+    "lemma": "listen",
+    "ipa": "/ˈlɪsənɪŋ/",
+    "contextual_meaning": {
+      "pos": "v.（动名词/现在分词）",
+      "meaning": "听；聆听（通过听取我们的声音来让智能音箱执行操作）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "听，倾听；留心听；听从",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "倾听，聆听（listening 作名词时）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.（动名词/现在分词）",
+        "meaning": "听；聆听（通过听取我们的声音来让智能音箱执行操作）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "听，倾听；留心听；听从",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "倾听，聆听（listening 作名词时）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213936437
+  },
+  "tool": {
+    "lemma": "tool",
+    "ipa": "/tuːl/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "工具；手段（指供人使用、辅助人完成事情的事物，而非替代人脑）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "工具；器具",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "手段；方法",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（受他人利用的）工具，傀儡",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "工具；手段（指供人使用、辅助人完成事情的事物，而非替代人脑）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "工具；器具",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "手段；方法",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "（受他人利用的）工具，傀儡",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213937450
+  },
+  "replacement": {
+    "lemma": "replacement",
+    "ipa": "/rɪˈpleɪsmənt/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "替代物；取代者（此处指能够取代人脑的AI工具）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "替换，更换",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "替代品，代替物",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "接替者，取代者",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "替代物；取代者（此处指能够取代人脑的AI工具）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "替换，更换",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "替代品，代替物",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "接替者，取代者",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213938073
+  },
+  "human": {
+    "lemma": "human",
+    "ipa": "/ˈhjuːmən/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "人类的；人的（修饰 brains，指人类的大脑）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "人的；人类的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "有人性的；仁慈的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "人；人类",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "人类的；人的（修饰 brains，指人类的大脑）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "人的；人类的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "有人性的；仁慈的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "人；人类",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213938118
+  },
+  "a": {
+    "lemma": "a",
+    "ipa": "/ə/",
+    "contextual_meaning": {
+      "pos": "art.",
+      "meaning": "一个（用于非特指的单数可数名词前；此处“a word”意为“一个词”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "art.",
+        "meaning": "一（个）；某一；任一；每一",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "字母A；A等；A音",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "art.",
+        "meaning": "一个（用于非特指的单数可数名词前；此处“a word”意为“一个词”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "art.",
+        "meaning": "一（个）；某一；任一；每一",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "字母A；A等；A音",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213938155
+  },
+  "course": {
+    "lemma": "course",
+    "ipa": "/kɔːrs/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "用于短语 of course，表示“当然、自然”，用来肯定或强调前述说法",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "课程；过程；进程；路线；航向；场地；一道菜",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "奔流；快速流动；追逐",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "用于短语 of course，表示“当然、自然”，用来肯定或强调前述说法",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "课程；过程；进程；路线；航向；场地；一道菜",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "奔流；快速流动；追逐",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213939364
+  },
+  "think": {
+    "lemma": "think",
+    "ipa": "/θɪŋk/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "思考；动脑筋（此处指独立思考）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "思考；想；动脑筋",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "认为；以为；觉得",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "打算；想要",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "思考；动脑筋（此处指独立思考）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "思考；想；动脑筋",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "认为；以为；觉得",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "打算；想要",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213941337
+  },
+  "ourselves": {
+    "lemma": "ourselves",
+    "ipa": "/aʊəˈselvz/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "我们自己（反身代词，强调独立思考的主体是我们自身，而非依赖AI）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "我们自己",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我们亲自；我们本人（用于强调）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我们自己（反身代词，强调独立思考的主体是我们自身，而非依赖AI）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我们自己",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我们亲自；我们本人（用于强调）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213941681
+  },
+  "brains": {
+    "lemma": "brain",
+    "ipa": "/breɪnz/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "人脑；人类的智慧或思维能力（此处与人工智能相对，强调人的头脑与思考能力）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "脑；大脑",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "智力；智慧；思维能力",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "聪明人；有才智的人",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "人脑；人类的智慧或思维能力（此处与人工智能相对，强调人的头脑与思考能力）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "脑；大脑",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "智力；智慧；思维能力",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "聪明人；有才智的人",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213941721
+  },
+  "still": {
+    "lemma": "still",
+    "ipa": "/stɪl/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "仍然；依旧（表示尽管有 AI 辅助，我们仍应自己思考）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "仍然；还；依旧；更；静止地",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "静止的；平静的；不起泡的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "蒸馏器；剧照；平静",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "仍然；依旧（表示尽管有 AI 辅助，我们仍应自己思考）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "仍然；还；依旧；更；静止地",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "静止的；平静的；不起泡的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "蒸馏器；剧照；平静",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213942543
+  },
+  "easier": {
+    "lemma": "easy",
+    "ipa": "/ˈiːziər/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "更容易的；更轻松的",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "容易的；轻松的；舒适的；宽容的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "轻松地；小心地",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "更容易的；更轻松的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "容易的；轻松的；舒适的；宽容的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "轻松地；小心地",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213944857
+  },
+  "lazy": {
+    "lemma": "lazy",
+    "ipa": "/ˈleɪzi/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "懒惰的；懒于（学习）的，指不愿主动思考和学习",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "懒惰的；懒散的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "慵懒的；悠闲的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "慢吞吞的；无活力的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "懒惰的；懒于（学习）的，指不愿主动思考和学习",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "懒惰的；懒散的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "慵懒的；悠闲的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "慢吞吞的；无活力的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213945369
+  },
+  "never": {
+    "lemma": "never",
+    "ipa": "/ˈnevər/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "绝不；千万不要（强调不应变得太懒而不学习）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "从不，从来没有",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "绝不，永不",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "千万不，不要（用于劝告或禁止）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "绝不；千万不要（强调不应变得太懒而不学习）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "从不，从来没有",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "绝不，永不",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "千万不，不要（用于劝告或禁止）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213945507
+  },
+  "our": {
+    "lemma": "our",
+    "ipa": "/ˈaʊə(r)/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "我们的（指包括说话人和听者在内的人群所共同拥有的）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "我们的（第一人称复数形容词性物主代词）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我们的（指包括说话人和听者在内的人群所共同拥有的）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我们的（第一人称复数形容词性物主代词）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213946474
+  },
+  "it": {
+    "lemma": "it",
+    "ipa": "/ɪt/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "它（此处指代前文提到的人工智能AI）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "它；这；那",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "用作形式主语或形式宾语",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "用于表示时间、天气、距离等情况",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "它（此处指代前文提到的人工智能AI）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "它；这；那",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "用作形式主语或形式宾语",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "用于表示时间、天气、距离等情况",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213947925
+  },
+  "in": {
+    "lemma": "in",
+    "ipa": "/ɪn/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "在……中；在……里（此处指“在科幻电影中”）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "在……里；在……内；在……期间；处于……状态；用……方式",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "进入；在里面；向内",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "在里面的；流行的；执政的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "在……中；在……里（此处指“在科幻电影中”）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……里；在……内；在……期间；处于……状态；用……方式",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "进入；在里面；向内",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "在里面的；流行的；执政的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213949297
+  },
+  "has": {
+    "lemma": "have",
+    "ipa": "/hæz/",
+    "contextual_meaning": {
+      "pos": "aux. v.",
+      "meaning": "已经（与过去分词连用构成现在完成时，表示动作已完成并影响现在）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "有，拥有；持有",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "经历，进行；吃，喝",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "必须，不得不；使，让",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "aux. v.",
+        "meaning": "已经（与过去分词连用构成现在完成时，表示动作已完成并影响现在）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "有，拥有；持有",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "经历，进行；吃，喝",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "必须，不得不；使，让",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213955864
+  },
+  "short": {
+    "lemma": "short",
+    "ipa": "/ʃɔːrt/",
+    "contextual_meaning": {
+      "pos": "phr.",
+      "meaning": "用于固定短语 in short，表示“简而言之、总之”",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "短的；矮的；短暂的；不足的；简短的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "简短地；突然地；不足地",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "短裤（复数 shorts）；短片；短路；简讯",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "phr.",
+        "meaning": "用于固定短语 in short，表示“简而言之、总之”",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "短的；矮的；短暂的；不足的；简短的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "简短地；突然地；不足地",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "短裤（复数 shorts）；短片；短路；简讯",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213951019
+  },
+  "we": {
+    "lemma": "we",
+    "ipa": "/wiː/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "我们（此处泛指使用这些应用的用户，包括说话者在内）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "我们；咱们",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "人们；大家（泛指）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我们（此处泛指使用这些应用的用户，包括说话者在内）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我们；咱们",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "人们；大家（泛指）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213951104
+  },
+  "then": {
+    "lemma": "then",
+    "ipa": "/ðen/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "然后；接着（表示在前述情况之后发生的下一步或结果）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "那时；当时；然后；接着；那么；因此",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "当时的；那时的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "那时（常用于介词后）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "然后；接着（表示在前述情况之后发生的下一步或结果）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "那时；当时；然后；接着；那么；因此",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "当时的；那时的",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "那时（常用于介词后）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213951419
+  },
+  "what": {
+    "lemma": "what",
+    "ipa": "/wʌt/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "（引导宾语从句，作like的宾语）……的事物；我们喜欢的内容",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "什么；……的事物；多少",
+        "is_contextual": false
+      },
+      {
+        "pos": "det.",
+        "meaning": "什么；多么；何等",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "到什么程度；多么",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "（引导宾语从句，作like的宾语）……的事物；我们喜欢的内容",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "什么；……的事物；多少",
+        "is_contextual": false
+      },
+      {
+        "pos": "det.",
+        "meaning": "什么；多么；何等",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "到什么程度；多么",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213951884
+  },
+  "for": {
+    "lemma": "for",
+    "ipa": "/fɔːr/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "对于；在……方面（表示学习所涉及的对象或用途）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "为了；给；对；因为；持续达；用于；代表；交换",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "因为；由于",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "对于；在……方面（表示学习所涉及的对象或用途）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "为了；给；对；因为；持续达；用于；代表；交换",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "因为；由于",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213953766
+  },
+  "when": {
+    "lemma": "when",
+    "ipa": "/wen/",
+    "contextual_meaning": {
+      "pos": "conj.",
+      "meaning": "当……时；在……的时候（引导时间状语从句）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "conj.",
+        "meaning": "当……时；在……时候；虽然；然而；既然；如果",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "什么时候；何时；当时",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "什么时候",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "当……时；在……的时候（引导时间状语从句）",
+        "is_contextual": true
+      },
+      {
+        "pos": "conj.",
+        "meaning": "当……时；在……时候；虽然；然而；既然；如果",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "什么时候；何时；当时",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "什么时候",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213953908
+  },
+  "i": {
+    "lemma": "i",
+    "ipa": "/aɪ/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "我；指说话者或写作者本人",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "我",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "英语字母 I",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "罗马数字 1",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我；指说话者或写作者本人",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "英语字母 I",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "罗马数字 1",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213953949
+  },
+  "colorful": {
+    "lemma": "colorful",
+    "ipa": "/ˈkʌlərfəl/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "丰富多彩的；多姿多彩的",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "色彩丰富的；多彩的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "丰富多彩的；生动有趣的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "丰富多彩的；多姿多彩的",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "色彩丰富的；多彩的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "丰富多彩的；生动有趣的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213955595
+  },
+  "can": {
+    "lemma": "can",
+    "ipa": "/kæn; kən/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "能够；可以（表示能力，此处指 AI 工具具备翻译生词和解释语法的能力）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "能够，会，可以（情态动词，表示能力、许可或可能性）",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "罐头；罐子",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "把……装罐；解雇（非正式）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "能够；可以（表示能力，此处指 AI 工具具备翻译生词和解释语法的能力）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "能够，会，可以（情态动词，表示能力、许可或可能性）",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "罐头；罐子",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "把……装罐；解雇（非正式）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213956011
+  },
+  "right": {
+    "lemma": "right",
+    "ipa": "/raɪt/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "正确的；恰当的（方式）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "正确的；对的；右边的；正当的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "正好；向右；正确地",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "权利；右边；正确",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "正确的；恰当的（方式）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "正确的；对的；右边的；正当的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "正好；向右；正确地",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "权利；右边；正确",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213956391
+  },
+  "life": {
+    "lemma": "life",
+    "ipa": "/laɪf/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "生活（泛指日常生活）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "生命",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "生活；生存",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "人生",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "生活（泛指日常生活）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "生命",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "生活；生存",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "人生",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213956534
+  },
+  "they": {
+    "lemma": "they",
+    "ipa": "/ðeɪ/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "它们（指代前文提到的音乐和视频应用）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "他们；她们；它们",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "（泛指）人们",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "它们（指代前文提到的音乐和视频应用）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "他们；她们；它们",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "（泛指）人们",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213957642
+  },
+  "way": {
+    "lemma": "way",
+    "ipa": "/weɪ/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "方式；方法（指以正确的方式使用人工智能）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "方法；方式；手段",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "道路；路线；方向",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "习惯；作风；状态",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "方式；方法（指以正确的方式使用人工智能）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "方法；方式；手段",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "道路；路线；方向",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "习惯；作风；状态",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213958236
+  },
+  "have": {
+    "lemma": "have",
+    "ipa": "/hæv/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "有，遇到（问题或疑问）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "有，拥有",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "吃，喝",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "经历，遭受",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "有，遇到（问题或疑问）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "有，拥有",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "吃，喝",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "经历，遭受",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213958644
+  },
+  "us": {
+    "lemma": "us",
+    "ipa": "/ʌs/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "我们（宾格，此处作间接宾语，指代包括说话者在内的一群人）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "我们（we 的宾格形式，用作宾语）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我们（宾格，此处作间接宾语，指代包括说话者在内的一群人）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我们（we 的宾格形式，用作宾语）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213959591
+  },
+  "me": {
+    "lemma": "me",
+    "ipa": "/miː/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "我（第一人称单数宾格，在句中作间接宾语，指说话者本人）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "我（I 的宾格形式）",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我（口语中可用于表语或独立回答）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "我（第一人称单数宾格，在句中作间接宾语，指说话者本人）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我（I 的宾格形式）",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "我（口语中可用于表语或独立回答）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213959674
+  },
+  "and": {
+    "lemma": "and",
+    "ipa": "/ænd; ənd/",
+    "contextual_meaning": {
+      "pos": "conj.",
+      "meaning": "并且；并（连接“translate new words”和“explain grammar”两个并列动作）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "conj.",
+        "meaning": "和；与；同；又；并；而且",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "然后；接着",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "那么；因此；而",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "并且；并（连接“translate new words”和“explain grammar”两个并列动作）",
+        "is_contextual": true
+      },
+      {
+        "pos": "conj.",
+        "meaning": "和；与；同；又；并；而且",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "然后；接着",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "那么；因此；而",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213959886
+  },
+  "help": {
+    "lemma": "help",
+    "ipa": "/help/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "帮助；协助（使我们创造更光明的未来）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "帮助；协助",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "有助于；促进",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "帮助；援助",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "帮助；协助（使我们创造更光明的未来）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "帮助；协助",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "有助于；促进",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "帮助；援助",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213961247
+  },
+  "brighter": {
+    "lemma": "bright",
+    "ipa": "/ˈbraɪtər/",
+    "contextual_meaning": {
+      "pos": "adj.",
+      "meaning": "更光明的；更美好的（形容未来）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adj.",
+        "meaning": "明亮的；光线充足的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "鲜艳的；明亮的（颜色）",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "聪明的；机灵的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adj.",
+        "meaning": "更光明的；更美好的（形容未来）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adj.",
+        "meaning": "明亮的；光线充足的",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "鲜艳的；明亮的（颜色）",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "聪明的；机灵的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213961589
+  },
+  "future": {
+    "lemma": "future",
+    "ipa": "/ˈfjuːtʃər/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "未来；将来；前景（指我们将创造的光明未来）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "未来，将来；前途，前景",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "未来的，将来的",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "未来；将来；前景（指我们将创造的光明未来）",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "未来，将来；前途，前景",
+        "is_contextual": false
+      },
+      {
+        "pos": "adj.",
+        "meaning": "未来的，将来的",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213961713
+  },
+  "to": {
+    "lemma": "to",
+    "ipa": "/tuː/",
+    "contextual_meaning": {
+      "pos": "part.",
+      "meaning": "用于动词原形前构成不定式，表示目的或用途；此处修饰 steps，意为“用来解决（问题）的（步骤）”",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "到；向；朝；对于；至；达到（表示方向、目的地、对象、时间范围等）",
+        "is_contextual": false
+      },
+      {
+        "pos": "part.",
+        "meaning": "不定式符号，用于动词原形前",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "关着；虚掩着",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "part.",
+        "meaning": "用于动词原形前构成不定式，表示目的或用途；此处修饰 steps，意为“用来解决（问题）的（步骤）”",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "到；向；朝；对于；至；达到（表示方向、目的地、对象、时间范围等）",
+        "is_contextual": false
+      },
+      {
+        "pos": "part.",
+        "meaning": "不定式符号，用于动词原形前",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "关着；虚掩着",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213962630
+  },
+  "weather": {
+    "lemma": "weather",
+    "ipa": "/ˈweðər/",
+    "contextual_meaning": {
+      "pos": "n.",
+      "meaning": "天气",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "n.",
+        "meaning": "天气；气象",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "境况；处境",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "风化；褪色；侵蚀",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "n.",
+        "meaning": "天气",
+        "is_contextual": true
+      },
+      {
+        "pos": "n.",
+        "meaning": "天气；气象",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "境况；处境",
+        "is_contextual": false
+      },
+      {
+        "pos": "v.",
+        "meaning": "风化；褪色；侵蚀",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213963083
+  },
+  "by": {
+    "lemma": "by",
+    "ipa": "/baɪ/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "通过；凭借（表示方式或手段）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "由；被",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "通过；凭借；用",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……旁边；靠近",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "通过；凭借（表示方式或手段）",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "由；被",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "通过；凭借；用",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在……旁边；靠近",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213964166
+  },
+  "at": {
+    "lemma": "at",
+    "ipa": "/æt/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "在（家里）；与 home 连用构成 at home，表示“在家”",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "在（某地点或位置）",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在（某时间或时刻）",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "以（某种速度、价格、程度等）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "在（家里）；与 home 连用构成 at home，表示“在家”",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在（某地点或位置）",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "在（某时间或时刻）",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "以（某种速度、价格、程度等）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213964862
+  },
+  "the": {
+    "lemma": "the",
+    "ipa": "/ðə/",
+    "contextual_meaning": {
+      "pos": "art.",
+      "meaning": "定冠词，用于特指语境中明确的“天气”（the weather），本身不单独译出",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "art.",
+        "meaning": "定冠词，表示特指的人或事物",
+        "is_contextual": false
+      },
+      {
+        "pos": "art.",
+        "meaning": "定冠词，用于独一无二的事物前",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "用于比较级前，表示“越……越……”（如 the more, the better）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "art.",
+        "meaning": "定冠词，用于特指语境中明确的“天气”（the weather），本身不单独译出",
+        "is_contextual": true
+      },
+      {
+        "pos": "art.",
+        "meaning": "定冠词，表示特指的人或事物",
+        "is_contextual": false
+      },
+      {
+        "pos": "art.",
+        "meaning": "定冠词，用于独一无二的事物前",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "用于比较级前，表示“越……越……”（如 the more, the better）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213965036
+  },
+  "thank": {
+    "lemma": "thank",
+    "ipa": "/θæŋk/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "感谢；谢谢（此处用于“Thank you for listening!”中，礼貌地感谢听众聆听）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "感谢；道谢",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "感谢；谢意（通常用复数 thanks）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "感谢；谢谢（此处用于“Thank you for listening!”中，礼貌地感谢听众聆听）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "感谢；道谢",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "感谢；谢意（通常用复数 thanks）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213966315
+  },
+  "them": {
+    "lemma": "them",
+    "ipa": "/ðəm, ðem/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "它们；指代前句中的“questions”（作业问题）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "他们；她们；它们（they 的宾格形式）",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "（泛指）人们；那些人",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "它们；指代前句中的“questions”（作业问题）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "他们；她们；它们（they 的宾格形式）",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "（泛指）人们；那些人",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213968206
+  },
+  "of": {
+    "lemma": "of",
+    "ipa": "/əv/",
+    "contextual_meaning": {
+      "pos": "prep.",
+      "meaning": "用于固定短语 of course，表示“当然”",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "prep.",
+        "meaning": "……的（表示所属关系）",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "关于，对于",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "由……制成（表示材料）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "prep.",
+        "meaning": "用于固定短语 of course，表示“当然”",
+        "is_contextual": true
+      },
+      {
+        "pos": "prep.",
+        "meaning": "……的（表示所属关系）",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "关于，对于",
+        "is_contextual": false
+      },
+      {
+        "pos": "prep.",
+        "meaning": "由……制成（表示材料）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213973164
+  },
+  "not": {
+    "lemma": "not",
+    "ipa": "/nɒt/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "不是；而非（用于否定“a replacement”，表示AI并非人脑的替代品）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "不；没有；并非",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "（用于否定后面的词或短语）不",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "不是；而非（用于否定“a replacement”，表示AI并非人脑的替代品）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "不；没有；并非",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "（用于否定后面的词或短语）不",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796213972834
+  },
+  "too": {
+    "lemma": "too",
+    "ipa": "/tuː/",
+    "contextual_meaning": {
+      "pos": "adv.",
+      "meaning": "过于；太（表示程度过分，此处修饰 lazy，构成 too...to... 结构）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "adv.",
+        "meaning": "也；还",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "太；过于",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "非常；很",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "adv.",
+        "meaning": "过于；太（表示程度过分，此处修饰 lazy，构成 too...to... 结构）",
+        "is_contextual": true
+      },
+      {
+        "pos": "adv.",
+        "meaning": "也；还",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "太；过于",
+        "is_contextual": false
+      },
+      {
+        "pos": "adv.",
+        "meaning": "非常；很",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796274642818
+  },
+  "will": {
+    "lemma": "will",
+    "ipa": "/wɪl/",
+    "contextual_meaning": {
+      "pos": "modal v.",
+      "meaning": "将；会（表示将来）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "modal v.",
+        "meaning": "将，会（表示将来）",
+        "is_contextual": false
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "愿意，决心（表示意愿）",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "意志；决心；遗嘱",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "modal v.",
+        "meaning": "将；会（表示将来）",
+        "is_contextual": true
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "将，会（表示将来）",
+        "is_contextual": false
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "愿意，决心（表示意愿）",
+        "is_contextual": false
+      },
+      {
+        "pos": "n.",
+        "meaning": "意志；决心；遗嘱",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796274643423
+  },
+  "if": {
+    "lemma": "if",
+    "ipa": "/ɪf/",
+    "contextual_meaning": {
+      "pos": "conj.",
+      "meaning": "如果；假如（引导条件状语从句，表示在正确使用人工智能的前提下）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "conj.",
+        "meaning": "如果；假如",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "是否",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "即使；虽然",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "conj.",
+        "meaning": "如果；假如（引导条件状语从句，表示在正确使用人工智能的前提下）",
+        "is_contextual": true
+      },
+      {
+        "pos": "conj.",
+        "meaning": "如果；假如",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "是否",
+        "is_contextual": false
+      },
+      {
+        "pos": "conj.",
+        "meaning": "即使；虽然",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796274643979
+  },
+  "should": {
+    "lemma": "should",
+    "ipa": "/ʃʊd/",
+    "contextual_meaning": {
+      "pos": "modal v.",
+      "meaning": "应该；应当（表示建议、责任或义务，此处指我们仍应自己思考）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "modal v.",
+        "meaning": "应该；应当（表示义务、责任或建议）",
+        "is_contextual": false
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "应该会；可能会（表示预期、推测）",
+        "is_contextual": false
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "万一；如果（用于条件句或虚拟语气）",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "modal v.",
+        "meaning": "应该；应当（表示建议、责任或义务，此处指我们仍应自己思考）",
+        "is_contextual": true
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "应该；应当（表示义务、责任或建议）",
+        "is_contextual": false
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "应该会；可能会（表示预期、推测）",
+        "is_contextual": false
+      },
+      {
+        "pos": "modal v.",
+        "meaning": "万一；如果（用于条件句或虚拟语气）",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796274644304
+  },
+  "create": {
+    "lemma": "create",
+    "ipa": "/kriˈeɪt/",
+    "contextual_meaning": {
+      "pos": "v.",
+      "meaning": "创造；开创（更美好的未来）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "v.",
+        "meaning": "创造；创作；创建；造成",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "v.",
+        "meaning": "创造；开创（更美好的未来）",
+        "is_contextual": true
+      },
+      {
+        "pos": "v.",
+        "meaning": "创造；创作；创建；造成",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796274645855
+  },
+  "you": {
+    "lemma": "you",
+    "ipa": "/juː/",
+    "contextual_meaning": {
+      "pos": "pron.",
+      "meaning": "你/你们（此处指正在听讲的听众）",
+      "is_contextual": true
+    },
+    "word_meanings": [
+      {
+        "pos": "pron.",
+        "meaning": "你；你们；您",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "（泛指）任何人",
+        "is_contextual": false
+      }
+    ],
+    "definitions": [
+      {
+        "pos": "pron.",
+        "meaning": "你/你们（此处指正在听讲的听众）",
+        "is_contextual": true
+      },
+      {
+        "pos": "pron.",
+        "meaning": "你；你们；您",
+        "is_contextual": false
+      },
+      {
+        "pos": "pron.",
+        "meaning": "（泛指）任何人",
+        "is_contextual": false
+      }
+    ],
+    "updated_at": 1796274647028
+  }
+}

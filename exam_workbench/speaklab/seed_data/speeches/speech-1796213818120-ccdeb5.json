@@ -1,0 +1,265 @@
+{
+  "id": "speech-1796213818120-ccdeb5",
+  "title": "Unit 2: Living with AI",
+  "created_at": 1796213818120,
+  "updated_at": 1796293683756,
+  "sentences": [
+    {
+      "id": "s1-07f4",
+      "en": "Good morning, everyone.",
+      "zh": "大家早上好。",
+      "paragraph_idx": 0,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s2-687d",
+      "en": "Today, my topic is \"Living with AI.\"",
+      "zh": "今天，我的主题是“与AI一起生活”。",
+      "paragraph_idx": 0,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s3-f4ce",
+      "en": "Nowadays, artificial intelligence, or AI, is no longer just a word in science fiction movies.",
+      "zh": "如今，人工智能，也就是AI，不再只是科幻电影里的一个词。",
+      "paragraph_idx": 1,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s4-4e02",
+      "en": "It has already become a helpful partner in our daily lives.",
+      "zh": "它已经成为我们日常生活中得力的伙伴。",
+      "paragraph_idx": 1,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s5-4534",
+      "en": "First, AI is a great helper for my study.",
+      "zh": "首先，AI是我学习上的好帮手。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s6-ab55",
+      "en": "When I read difficult English articles, AI tools can translate new words and explain grammar in a few seconds.",
+      "zh": "当我读难懂的英语文章时，AI工具能在几秒钟内翻译生词并解释语法。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s7-f65b",
+      "en": "When I have questions about my homework, AI gives me clear steps to solve them.",
+      "zh": "当我对作业有疑问时，AI会给我清晰的解题步骤。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s8-31cf",
+      "en": "It feels like having a patient teacher at home.",
+      "zh": "感觉就像家里有一位耐心的老师。",
+      "paragraph_idx": 2,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s9-181a",
+      "en": "Second, AI makes our free time much more fun.",
+      "zh": "其次，AI让我们的闲暇时光更有趣。",
+      "paragraph_idx": 3,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s10-5b2c",
+      "en": "For example, music and video apps use AI to learn what we like.",
+      "zh": "比如，音乐和视频应用利用AI了解我们喜欢什么。",
+      "paragraph_idx": 3,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s11-21a2",
+      "en": "Then they recommend great songs and movies to us.",
+      "zh": "然后它们会向我们推荐好听的歌曲和好看的电影。",
+      "paragraph_idx": 3,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s12-4885",
+      "en": "In many homes, smart speakers can also play music, set alarms, or tell us the weather just by listening to our voice.",
+      "zh": "在许多家庭里，智能音箱还能只需听到我们的声音，就播放音乐、设置闹钟或告诉我们天气。",
+      "paragraph_idx": 3,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s13-aa80",
+      "en": "Of course, AI is just a tool, not a replacement for human brains.",
+      "zh": "当然，AI只是一个工具，并不能取代人脑。",
+      "paragraph_idx": 4,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s14-749e",
+      "en": "We should still think by ourselves and never become too lazy to learn.",
+      "zh": "我们仍然应该自己思考，永远不要懒得学习。",
+      "paragraph_idx": 4,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s15-6aaa",
+      "en": "In short, living with AI makes our study easier and our life more colorful.",
+      "zh": "总之，与AI共同生活让我们的学习更轻松，生活更多彩。",
+      "paragraph_idx": 5,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s16-19e4",
+      "en": "If we use it in the right way, AI will help us create a brighter future.",
+      "zh": "如果我们以正确的方式使用它，人工智能将帮助我们创造一个更美好的未来。",
+      "paragraph_idx": 5,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    },
+    {
+      "id": "s17-afeb",
+      "en": "Thank you for listening!",
+      "zh": "感谢大家的聆听！",
+      "paragraph_idx": 6,
+      "best_score": null,
+      "attempts": 0,
+      "has_saved_audio": false
+    }
+  ],
+  "sentence_archives": {
+    "Good morning, everyone.": {
+      "en": "Good morning, everyone.",
+      "zh": "大家早上好。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "Today, my topic is \"Living with AI.\"": {
+      "en": "Today, my topic is \"Living with AI.\"",
+      "zh": "今天，我的主题是“与AI一起生活”。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "Nowadays, artificial intelligence, or AI, is no longer just a word in science fiction movies.": {
+      "en": "Nowadays, artificial intelligence, or AI, is no longer just a word in science fiction movies.",
+      "zh": "如今，人工智能，也就是AI，不再只是科幻电影里的一个词。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "It has already become a helpful partner in our daily lives.": {
+      "en": "It has already become a helpful partner in our daily lives.",
+      "zh": "它已经成为我们日常生活中得力的伙伴。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "First, AI is a great helper for my study.": {
+      "en": "First, AI is a great helper for my study.",
+      "zh": "首先，AI是我学习上的好帮手。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "When I read difficult English articles, AI tools can translate new words and explain grammar in a few seconds.": {
+      "en": "When I read difficult English articles, AI tools can translate new words and explain grammar in a few seconds.",
+      "zh": "当我读难懂的英语文章时，AI工具能在几秒钟内翻译生词并解释语法。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "When I have questions about my homework, AI gives me clear steps to solve them.": {
+      "en": "When I have questions about my homework, AI gives me clear steps to solve them.",
+      "zh": "当我对作业有疑问时，AI会给我清晰的解题步骤。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "It feels like having a patient teacher at home.": {
+      "en": "It feels like having a patient teacher at home.",
+      "zh": "感觉就像家里有一位耐心的老师。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "Second, AI makes our free time much more fun.": {
+      "en": "Second, AI makes our free time much more fun.",
+      "zh": "其次，AI让我们的闲暇时光更有趣。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "For example, music and video apps use AI to learn what we like.": {
+      "en": "For example, music and video apps use AI to learn what we like.",
+      "zh": "比如，音乐和视频应用利用AI了解我们喜欢什么。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "Then they recommend great songs and movies to us.": {
+      "en": "Then they recommend great songs and movies to us.",
+      "zh": "然后它们会向我们推荐好听的歌曲和好看的电影。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "In many homes, smart speakers can also play music, set alarms, or tell us the weather just by listening to our voice.": {
+      "en": "In many homes, smart speakers can also play music, set alarms, or tell us the weather just by listening to our voice.",
+      "zh": "在许多家庭里，智能音箱还能只需听到我们的声音，就播放音乐、设置闹钟或告诉我们天气。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "Of course, AI is just a tool, not a replacement for human brains.": {
+      "en": "Of course, AI is just a tool, not a replacement for human brains.",
+      "zh": "当然，AI只是一个工具，并不能取代人脑。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "We should still think by ourselves and never become too lazy to learn.": {
+      "en": "We should still think by ourselves and never become too lazy to learn.",
+      "zh": "我们仍然应该自己思考，永远不要懒得学习。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "In short, living with AI makes our study easier and our life more colorful.": {
+      "en": "In short, living with AI makes our study easier and our life more colorful.",
+      "zh": "总之，与AI共同生活让我们的学习更轻松，生活更多彩。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "If we use it in the right way, AI will help us create a brighter future.": {
+      "en": "If we use it in the right way, AI will help us create a brighter future.",
+      "zh": "如果我们以正确的方式使用它，人工智能将帮助我们创造一个更美好的未来。",
+      "is_key": false,
+      "updated_at": 1796293683756
+    },
+    "Thank you for listening!": {
+      "en": "Thank you for listening!",
+      "zh": "感谢大家的聆听！",
+      "is_key": false,
+      "updated_at": 1796293683756
+    }
+  }
+}
